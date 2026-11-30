@@ -661,7 +661,7 @@ async function openVisit0(id) {
     <div class="f"><span class="lb">Bilde pēc darba${C.photoReq ? ' · obligāta' : ''}</span><div class="photos" id="phA"></div></div>
     <div class="f"><label for="vNote">Piezīme vadītājam</label><input id="vNote" placeholder="Piem. bojāts…" value="${esc(P.note || '')}"></div>
     <div class="f"><span class="lb">${esc(DONE.cantL || 'Nevar izpildīt? Adrese pārcelsies pati')}</span><div class="chips" id="why">${whys.map(w => `<button type="button" data-w="${w}">${w}</button>`).join('')}</div></div>
-    <div class="acts"><button class="btn-rose" id="vCant">Nevar</button><button class="btn-dk" id="vDone">${esc(APP.doneBtn)}</button></div><button type="button" class="btn-lt" id="vBoj" style="width:100%;margin-top:10px">${tr('Pamanīju bojājumu', 'Заметил повреждение')}</button>`);
+    <div class="acts"><button class="btn-rose" id="vCant">Nevar</button><button class="btn-dk" id="vDone">${esc(APP.doneBtn)}</button></div><button type="button" class="btn-lt" id="vBoj" style="width:100%;min-height:48px;margin-top:10px">${tr('Pamanīju bojājumu', 'Заметил повреждение')}</button>`);
   s.parentElement.dataset.keep = '1';   // fona pieskāriens neaizver darba logu
   DONE.bindTools(s, x); DONE.bind(s, x, o, od, rd); thrBlock(x, s);
   if (P.why) s.querySelectorAll('#why button').forEach(z => z.classList.toggle('on', z.dataset.w === P.why));
