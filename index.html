@@ -292,7 +292,8 @@ details.u-card summary{list-style:none}details.u-card summary::-webkit-details-m
  </div>
 </main>
 
-<script src="https://vaitkevix.cloud/sh/ui/sh-i18n.js?v=1"></script>
+<script>try{localStorage.setItem('sh_lang','lv')}catch(e){}/* tikai latviešu (2026-12-08) */</script>
+<script src="https://vaitkevix.cloud/sh/ui/sh-i18n.js?v=2"></script>
 <script>
 'use strict';
 /* Lietotnes iestatījumi */
@@ -1232,7 +1233,6 @@ function menuSheet(title, items, top) {
 function mainMenu() {
   const D = S.D, M = can('vaditajs'), dark = document.documentElement.dataset.theme === 'dark', l = LG();
   const top = `<p class="u-sub" style="margin:-6px 0 12px">${esc(D.me.name)} · ${esc(roleL())}</p>
-    <div class="u-seg" id="mLang" style="margin:0 0 10px">${[['lv', 'LV'], ['ru', 'RU'], ['en', 'EN']].map(([k, t]) => `<button type="button" data-l="${k}" aria-pressed="${l === k}">${t}</button>`).join('')}</div>
     <div class="u-card" style="margin:0 0 10px"><label class="u-switch"><span class="u-t"><b>Tumšais režīms</b></span><input type="checkbox" id="mDark" ${dark ? 'checked' : ''}></label></div>`;
   const R = routes(), mine = !M ? myKeys(R.map(r => r.k)) : [];
   const G = S.tab === 'objs' ? (D.groups || []) : [];
