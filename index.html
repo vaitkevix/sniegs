@@ -1052,7 +1052,8 @@ async function drawMap(v) {
 function drawRules(v) {
   const C = S.D.cfg; $('hdTitle').textContent = 'Noteikumi';
   const fld = (id, l, val, attrs) => `<div class="f"><label for="${id}">${l}</label><input id="${id}" value="${esc(val)}" ${attrs || 'type="number"'}></div>`;
-  const veidi = `<div class="card f"><span class="lb">Darbu saraksts (atzīmē pēc darba, ar komatu)</span><input id="cV" value="${esc((C.veidi || []).join(', '))}" style="width:100%;height:48px;border:0;border-radius:var(--r-lg,20px);background:var(--surf2);padding:0 16px;font-size:16px;font-weight:700"></div>`;
+  const VOPT = [...new Set(['Brauktuve', 'Stāvlaukums', 'Ietves', 'Kaisīts'].concat(C.veidi || []))], von = new Set(C.veidi || []);
+  const veidi = `<div class="card f checks" id="cV"><span class="lb" style="margin:8px 12px 2px">Ko traktorists atzīmē pēc darba</span>${VOPT.map(w => `<label><input type="checkbox" data-v="${esc(w)}" ${von.has(w) ? 'checked' : ''}> ${esc(w)}</label>`).join('')}</div>`;
   const main = SNOW ? `<div class="card sky" style="margin:0 0 12px"><b style="font-size:15px;font-weight:800">Ik 3 stundas sistēma pārbauda sniega prognozi</b>
       <p style="margin:4px 0 0;font-size:13px;font-weight:700;color:var(--ink2)">Ja šodien vai rīt prognozē ≥ slieksni, izveidojas izsaukums. Ar apstiprināšanu — vadītājs to apstiprina vai atceļ; bez — traktoristi maršrutus saņem uzreiz. Vadītājs var izsaukt arī ar pogu.</p></div>
       <div class="card f"><span class="lb">Sniegs</span><div class="row2">${fld('cSn', 'Izsaukt, ja sniegs ≥ (cm/dienā)', C.snowCm, 'type="number" step="0.5" min="0.5"')}</div></div>
@@ -1074,7 +1075,7 @@ function drawRules(v) {
   $('cSave').onclick = async (e) => { busy(e.target, '…');
     const val = (id) => { const el = $(id); return el ? el.value.trim() : undefined; }, chk = (id) => { const el = $(id); return el ? el.checked : undefined; };
     try { const cfg = { rainMm: val('cR'), wetDays: val('cW'), frostC: val('cF'), noticeDays: val('cN'), maxQty: val('cM'), interval: val('cI'), snowCm: val('cSn'), photoReq: chk('cPh'), auto: chk('cAu'), approve: chk('cAp'), ice: chk('cIc'),
-        veidi: val('cV').split(',').map(x => x.trim()).filter(Boolean) };
+        veidi: [...document.querySelectorAll('#cV input:checked')].map(i => i.dataset.v) };
       if (!SNOW) { cfg.season = [val('cS1'), val('cS2')]; cfg.workdays = [...wd.querySelectorAll('.on')].map(b => +b.dataset.w); }
       const r = await api('saveCfg', { cfg }); toast('Saglabāts' + (SNOW ? '' : ' · +' + r.added + ' jauni, ' + r.moved + ' pārcelti')); await load(); } catch (err) { toast(err.message, 'err'); } finally { unbusy(e.target); } };
 }
