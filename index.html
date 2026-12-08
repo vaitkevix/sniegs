@@ -94,7 +94,7 @@ button{cursor:pointer}
 .f{margin:0 0 12px}.f label,.f .lb{display:block;font-size:13px;font-weight:800;color:var(--ink2);margin:0 0 6px 4px}
 .f input,.f select,.f textarea{width:100%;height:48px;border:0;border-radius:var(--r-lg,20px);background:var(--surf);padding:0 16px;font-size:16px;font-weight:700}
 .f textarea{height:auto;min-height:80px;padding:12px 16px}
-.row2{display:flex;gap:8px}.row2>*{flex:1;min-width:0}
+.row2{display:flex;gap:8px}.row2>*{flex:1;min-width:0}.row2 .pill.big{white-space:normal;line-height:1.2;padding:8px 14px}
 .photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .photos .ph{aspect-ratio:1;border-radius:var(--r-lg,20px);background:var(--surf) center/cover no-repeat;position:relative}
 .photos .add{aspect-ratio:1;border-radius:var(--r-lg,20px);border:2px dashed #c9d3ce;background:var(--surf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:800}
@@ -129,6 +129,32 @@ button{cursor:pointer}
 .top .lg{background:var(--frost)}
 .stop .st{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .chip.w{background:var(--sand);color:var(--warn)}.chip.ok{background:var(--mint);color:var(--ok)}.chip.bad{background:var(--rose);color:var(--bad)}
+.rtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:0 0 14px}
+.rt{position:relative;display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 16px 18px;border:0;border-radius:var(--r-lg,20px);background:var(--surf);color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden}
+.rt.on{outline:2px solid var(--ink);outline-offset:-2px}.rt .rc{width:14px;height:14px;border-radius:50%;flex:none}
+.rt .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rt .tx b{font-size:15.5px;font-weight:800}.rt .tx span{font-size:13px;font-weight:700;color:var(--ink2)}
+.rt .bar{position:absolute;left:16px;right:16px;bottom:8px;height:4px;border-radius:4px;background:var(--surf2)}.rt .bar i{display:block;height:100%;border-radius:4px;background:var(--ok)}
+.leaflet-tooltip.seqtip{background:none;border:0;box-shadow:none;color:#fff;font-weight:800;font-size:11px;padding:0}.leaflet-tooltip.seqtip::before{display:none}
+.rtsum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.board{-webkit-user-select:none;user-select:none}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:700px){.bgrid{grid-template-columns:repeat(3,1fr)}}@media (min-width:1100px){.bgrid{grid-template-columns:repeat(4,1fr)}}
+.bc{background:var(--surf);border:1.5px solid transparent;border-radius:var(--r-md,14px);padding:8px 7px 7px;min-width:0;transition:background .15s,border-color .15s,opacity .15s}
+.bc.on{border-color:var(--ink)}
+.bc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin:0 2px 5px;width:100%;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.bc-h b{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;line-height:1.2;min-width:0}
+.bc-h b i{width:10px;height:10px;border-radius:50%;flex:none}
+.bc-h small{display:block;font-size:11.5px;font-weight:700;color:var(--ink2);margin-top:2px}
+.bc-n{flex:0 0 auto;font-size:11.5px;font-weight:800;border-radius:7px;padding:2px 7px;background:var(--surf2)}
+.bc-n.ok{background:var(--mint);color:var(--ok)}.bc-n.w{background:var(--sand);color:var(--warn)}.bc-n.bad{background:var(--rose);color:var(--bad)}
+.bc .bar{height:4px;border-radius:4px;background:var(--surf2);margin:0 2px 4px}.bc .bar i{display:block;height:100%;border-radius:4px;background:var(--ok)}
+.bj{display:flex;align-items:center;gap:6px;min-width:0;padding:7px 8px;margin-top:4px;border-radius:7px;background:var(--surf2);border-left:3px solid var(--mc,transparent);font-size:12.5px;font-weight:700;line-height:1.25;cursor:pointer;touch-action:manipulation}
+.bj>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bj small{display:block;font-weight:600;color:var(--ink2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.bj .bd{width:9px;height:9px;border-radius:50%;flex:none;background:#b9c2bd}.bj .bd.done{background:#3f7d5a}.bj .bd.cant{background:#b3263e}.bj .bd.go{background:#c98a00}
+.bc-free{font-size:11.5px;color:var(--ink2);text-align:center;padding:7px 0;border:1.5px dashed var(--surf2);border-radius:7px}
+.board.dragging .bc{opacity:.55}.board.dragging .bc.over{opacity:1;border-color:var(--ink)}
+.bj.src{opacity:.3}.bghost{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-60%) rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:220px;background:var(--surf)}
 .crew{margin:0 0 14px}.crew h3{margin:0 0 8px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .call{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.call .tx{flex:1 1 220px;min-width:0}
 .call .tx b{display:block;font-size:16px;font-weight:800}.call .tx span{font-size:13px;font-weight:700;color:var(--ink2)}
@@ -457,6 +483,26 @@ function wxStrip() {
   const D = S.D, days = Object.keys(D.wx || {}).sort().filter(d => d >= addDays(D.today, -1)).slice(0, 6);
   return days.length ? `<div class="wxrow">${days.map(d => { const w = wx(d), hi = (w.s || 0) >= D.cfg.snowCm; return `<div class="${hi ? 'hi' : ''}"><b>${d === D.today ? 'Šodien' : WD[dow(d) - 1] + ' ' + lvS(d)}</b>${(+w.s || 0).toFixed(1)} cm${w.t != null ? ' · ' + Math.round(w.t) + '°' : ''}${D.ice && D.ice[d] ? ' · 🧊' : ''}</div>`; }).join('')}</div>` : '';
 }
+/* Maršruti: objekti pa traktoristiem / maršrutiem (brigade), krāsa kartei, stundas no piezīmes «~X h» */
+const RT_COL = ['#2f6fb5', '#c8553d', '#2e8b57', '#8e44ad', '#c99400', '#16a2a8', '#b8487a', '#5d6d1e', '#e07b28', '#3c4fa0', '#7a4a2a', '#1f9e6e', '#a83246', '#6b8ec2', '#8f7a00', '#4a7d8c', '#c06fb0'];
+const KB = 'Bez traktorista';
+const hOf = (p) => { let t = 0; String(p || '').replace(/~(\d+)(?::(\d+))? h/g, (m, a, b) => { t += +a + (+b || 0) / 60; }); return t; };
+const hTxt = (h) => h ? '~' + (Math.round(h * 10) / 10).toLocaleString('lv-LV') + ' h' : '';
+function routes() {
+  const M = {}, D = S.D; D.objects.filter(active).forEach(o => { const k = o.brigade || KB; (M[k] = M[k] || []).push(o); });
+  return Object.keys(M).sort((a, b) => (a === KB) - (b === KB) || a.localeCompare(b, 'lv', { numeric: true })).map((k, i) => ({ k,
+    objs: M[k].sort((a, b) => (a.seq || 0) - (b.seq || 0) || a.adrese.localeCompare(b.adrese, 'lv')), col: k === KB ? '#8a948f' : RT_COL[i % RT_COL.length], h: M[k].reduce((n, o) => n + hOf(o.piezime), 0) }));
+}
+function rtSt(c, vs) {
+  if (!c) return ['Nav izsaukuma', ''];
+  if (c.statuss === 'gaida') return ['Gaida apstiprinājumu', 'w'];
+  if (c.statuss === 'atcelts') return ['Atcelts', 'bad'];
+  if (!vs.length) return ['Nav adrešu', ''];
+  const dn = vs.filter(x => x.statuss === 'done').length, cant = vs.filter(x => x.statuss === 'cant').length, go = vs.some(x => x.sakums && x.statuss !== 'done');
+  if (dn + cant === vs.length) return [cant ? 'Pabeigts · ' + cant + ' nevar' : 'Pabeigts', cant ? 'w' : 'ok'];
+  if (dn || go) return ['Notiek · ' + dn + ' / ' + vs.length, 'w'];
+  return [c.statuss === 'beigts' ? 'Nav tīrīts' : 'Nav sākts', c.statuss === 'beigts' ? 'bad' : ''];
+}
 function drawRoute(v) {
   const D = S.D, c = D.calls.find(x => x.id === S.call), mine = D.me.company || (role() === 'izpilditajs');
   $('hdTitle').textContent = c ? (c.datums === D.today ? 'Šodien' : lvLong(c.datums)) : 'Sniega tīrīšana';
@@ -473,24 +519,71 @@ function drawRoute(v) {
       : `<div class="card empty">${D.cfg.auto ? 'Izsaukums izveidosies pats, kad prognozēs ≥ ' + D.cfg.snowCm + ' cm sniega.' : 'Automātiskie izsaukumi izslēgti.'}</div>`}
     ${can('vaditajs') && !(c && c.datums === D.today && (c.statuss === 'aktivs' || c.statuss === 'gaida')) ? '<div class="row2" style="margin:0 0 12px"><button class="pill dk big" id="cNow">Izsaukt tīrīšanu šodien</button><button class="pill big" id="cIce">Izsaukt kaisīšanu</button></div>' : ''}
     ${c && c.statuss === 'gaida' ? `<p class="copy" style="margin:0 0 12px;font-size:13px">Maršruti traktoristiem parādīsies pēc apstiprināšanas.</p>` : ''}
+    ${(() => { const R = routes(), byK = {}; R.forEach(r => byK[r.k] = r);
+      keys.forEach(k => { if (!byK[k]) { const r = { k, objs: [], col: RT_COL[R.length % RT_COL.length], h: 0 }; R.push(r); byK[k] = r; } });
+      if (S.rt && !byK[S.rt]) S.rt = '';
+      if (!S.rt && mine && byK[D.me.name]) S.rt = D.me.name;
+      S.rtCol = {}; R.forEach(r => S.rtCol[r.k] = r.col);
+      if (!R.length) return '';
+      const st = R.map(r => rtSt(c, crews[r.k] || [])), cnt = (cl) => st.filter(x => x[1] === cl).length;
+      const sum = c && c.statuss !== 'gaida' ? `<div class="rtsum"><span class="chip ok">Pabeigti ${st.filter(x => /^Pabeigts/.test(x[0])).length}</span><span class="chip w">Notiek ${st.filter(x => /^Notiek/.test(x[0])).length}</span><span class="chip">Nav sākti ${st.filter(x => /^Nav (sākts|tīrīts)/.test(x[0])).length}</span></div>` : '';
+      const ob = (x, o, from) => { const d = x ? (x.statuss === 'done' ? 'done' : x.statuss === 'cant' ? 'cant' : x.sakums ? 'go' : '') : '';
+        const sub = x ? (x.statuss === 'done' ? (x.sakums ? x.sakums + '–' : '') + x.laiks : x.statuss === 'cant' ? x.iemesls : x.sakums ? 'tīra no ' + x.sakums : String((o && o.piezime) || '').split(' · ').slice(-1)[0]) : String((o && o.piezime) || '');
+        return `<div class="bj" data-${x ? 'v' : 'oa'}="${esc(x ? x.id : o.anorm)}" data-ba="${esc((x || o).anorm)}" data-from="${esc(from)}" style="--mc:${S.rtCol[from] || 'transparent'}"><i class="bd ${d}"></i><span>${esc((x || o).adrese)}<small>${esc(sub)}</small></span></div>`; };
+      const cards = R.map((r, i) => { const xs = (crews[r.k] || []).slice().sort((a, b) => a.seq - b.seq || a.adrese.localeCompare(b.adrese, 'lv')), dn = xs.filter(x => x.statuss === 'done').length, n = xs.length || r.objs.length;
+        return `<div class="bc ${S.rt === r.k ? 'on' : ''}" data-drop="${esc(r.k)}"><button type="button" class="bc-h" data-rt="${esc(r.k)}" aria-pressed="${S.rt === r.k}"><span style="min-width:0"><b><i style="background:${r.col}"></i>${esc(r.k)}${r.k === D.me.name ? ' · jūsu' : ''}</b><small>${esc(st[i][0])}${r.h ? ' · ' + hTxt(r.h) : ''}</small></span><span class="bc-n ${st[i][1]}">${xs.length ? dn + '/' + xs.length : n}</span></button>
+          ${xs.length ? `<div class="bar"><i style="width:${Math.round(dn / xs.length * 100)}%"></i></div>` : ''}
+          ${xs.length ? xs.map(x => ob(x, null, r.k)).join('') : r.objs.length ? r.objs.map(o => ob(null, o, r.k)).join('') : '<div class="bc-free">tukšs</div>'}</div>`; }).join('');
+      return `<div class="crew"><h3><span>Maršruti</span><span class="chip">${R.length}</span></h3>${sum}<div class="board" id="board"><div class="bgrid">${cards}</div></div>${can('vaditajs') ? '<p class="copy" style="margin:8px 2px 0;font-size:12.5px">Turiet un velciet adresi uz citu maršrutu. Uzspiediet maršruta nosaukumu — secība, karte.</p>' : ''}</div>`; })()}
+    ${S.rt ? (() => { const k = S.rt;
+      if (crews[k]) return [k].map(k => { const xs = crews[k].sort((a, b) => a.seq - b.seq || a.adrese.localeCompare(b.adrese, 'lv')), dn = xs.filter(x => x.statuss === 'done').length;
+      return `<div class="crew"><h3><span><i class=\"rc\" style=\"display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${S.rtCol[k]}\"></i>${esc(k)}${k === D.me.name ? ' · jūsu maršruts' : ''}</span><span style="display:flex;gap:6px;align-items:center">${can('vaditajs') && xs.length > 1 ? `<button type="button" class="pill" data-ord="${esc(k)}">Secība</button>` : ''}<button type="button" class="pill" data-rmap="${esc(k)}">Kartē</button><span class="chip">${dn} / ${xs.length}</span></span></h3><div class="list">${xs.map((x, i) => {
+        const st = x.statuss === 'done' ? 'done' : x.statuss === 'cant' ? 'cant' : x.sakums ? 'moved' : 'plan', o = S.objBy[x.anorm] || {};
+        const chip = x.statuss === 'done' ? `<span class="chip ok">${esc(x.sakums ? x.sakums + '–' : '')}${esc(x.laiks)}</span>` : x.statuss === 'cant' ? `<span class="chip bad">${esc(x.iemesls)}</span>` : x.sakums ? `<span class="chip w">Tīra no ${esc(x.sakums)}</span>` : `<span class="chip">${can('izpilditajs') && c.statuss === 'aktivs' ? 'Sākt' : 'Gaida'}</span>`;
+        return `<button type="button" class="stop s-${st}" data-v="${x.id}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(x.adrese)}</b><span>${o.piezime ? esc(o.piezime) : o.piekluve ? 'piekļuve' : esc(x.izpilditajs || '')}${thrN(x)}</span></span><span class="st">${chip}</span></button>`; }).join('')}</div></div>`; }).join('');
+      const r = routes().find(x => x.k === k); if (!r) return '';
+      return `<div class="crew"><h3><span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${r.col}"></i>${esc(k)}</span><span style="display:flex;gap:6px;align-items:center">${can('vaditajs') && r.objs.length > 1 ? `<button type="button" class="pill" data-ord="${esc(k)}">Secība</button>` : ''}<button type="button" class="pill" data-rmap="${esc(k)}">Kartē</button><span class="chip">${r.objs.length}${r.h ? ' · ' + hTxt(r.h) : ''}</span></span></h3><div class="list" data-objl="1">${r.objs.map((o, i) => `<button type="button" class="stop s-plan" data-oa="${esc(o.anorm)}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(o.adrese)}</b><span>${esc(o.piezime || '')}</span></span><span class="st"><span class="chip">${c ? 'Nav izsaukumā' : 'Plānā'}</span></span></button>`).join('')}</div></div>`; })() : ''}
     ${reqs.length || can('vaditajs') ? `<div class="crew"><h3><span>Pieteikumi</span>${can('vaditajs') ? '<button class="pill dk" id="btnReq">+ Pieteikums</button>' : `<span class="chip">${reqs.length}</span>`}</h3><div class="list">${reqs.map((x, i) => {
         const st = x.statuss === 'done' ? 'done' : x.statuss === 'cant' ? 'cant' : x.sakums ? 'moved' : 'plan', d = J(x.dati);
         return `<button type="button" class="stop s-${st}" data-v="${x.id}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(x.adrese)}</b><span>${[(d.veidi || []).join(', '), x.brigade].filter(Boolean).map(esc).join(' · ')}${d.zona ? ' · ⚠ riska zona' : ''}${thrN(x)}</span></span><span class="st">${x.steidzami ? '<span class="chip bad">Steidzami</span>' : ''}<span class="chip ${x.statuss === 'done' ? 'ok' : ''}">${x.statuss === 'done' ? esc(x.laiks) : x.statuss === 'cant' ? 'Nevar' : x.sakums ? 'Tīra' : lvS(x.datums)}</span></span></button>`; }).join('') || '<div class="card empty">Nav pieteikumu</div>'}</div></div>` : ''}
-    ${keys.map(k => { const xs = crews[k].sort((a, b) => a.seq - b.seq || a.adrese.localeCompare(b.adrese, 'lv')), dn = xs.filter(x => x.statuss === 'done').length;
-      return `<div class="crew"><h3><span>${esc(k)}${k === D.me.name ? ' · jūsu maršruts' : ''}</span><span style="display:flex;gap:6px;align-items:center">${can('vaditajs') && xs.length > 1 ? `<button type="button" class="pill" data-ord="${esc(k)}">Secība</button>` : ''}<span class="chip">${dn} / ${xs.length}</span></span></h3><div class="list">${xs.map((x, i) => {
-        const st = x.statuss === 'done' ? 'done' : x.statuss === 'cant' ? 'cant' : x.sakums ? 'moved' : 'plan', o = S.objBy[x.anorm] || {};
-        const chip = x.statuss === 'done' ? `<span class="chip ok">${esc(x.sakums ? x.sakums + '–' : '')}${esc(x.laiks)}</span>` : x.statuss === 'cant' ? `<span class="chip bad">${esc(x.iemesls)}</span>` : x.sakums ? `<span class="chip w">Tīra no ${esc(x.sakums)}</span>` : `<span class="chip">${can('izpilditajs') && c.statuss === 'aktivs' ? 'Sākt' : 'Gaida'}</span>`;
-        return `<button type="button" class="stop s-${st}" data-v="${x.id}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(x.adrese)}</b><span>${o.piezime ? esc(o.piezime) : o.piekluve ? 'piekļuve' : esc(x.izpilditajs || '')}${thrN(x)}</span></span><span class="st">${chip}</span></button>`; }).join('')}</div></div>`; }).join('')}
     ${c && !vs.length && c.statuss !== 'gaida' ? '<div class="card empty">Nav objektu sniega tīrīšanā — pievienojiet tos cilnē «Objekti».</div>' : ''}`;
   const sg = v.querySelector('.seg'); if (sg) sg.onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { S.call = b.dataset.c; draw(); } };
   const rq = $('btnReq'); if (rq) rq.onclick = () => reqSheet();
-  v.querySelectorAll('.list').forEach(l => l.onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) openVisit(b.dataset.v); });
+  v.querySelectorAll('.list').forEach(l => l.onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) return openVisit(b.dataset.v); const o = e.target.closest('[data-oa]'); if (o) objCard(S.objBy[o.dataset.oa]); });
+  const bd = $('board'); if (bd) bd.onclick = (e) => { if (S.dragged) return; const h = e.target.closest('[data-rt]'); if (h) { S.rt = S.rt === h.dataset.rt ? '' : h.dataset.rt; draw(); if (S.rt) { const d = [...v.querySelectorAll('.crew')].pop(); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+    const j = e.target.closest('.bj'); if (j) { if (j.dataset.v) openVisit(j.dataset.v); else objCard(S.objBy[j.dataset.oa]); } };
+  v.querySelectorAll('[data-rmap]').forEach(b => b.onclick = () => { S.mrt = b.dataset.rmap; S.tab = 'map'; drawTabs(); draw(); scrollTo(0, 0); });
   const act = (id, a, msg, conf) => { const b = $(id); if (b) b.onclick = async () => { if (conf && !confirm(conf)) return; busy(b, '…'); try { const r = await api(a, { id: S.call }); toast(msg + (r.added ? ' · ' + r.added + ' adreses' : '')); await load(); } catch (err) { toast(err.message, 'err'); unbusy(b); } }; };
   act('cOk', 'approve', 'Apstiprināts — traktoristi redz maršrutus'); act('cCancel', 'cancel', 'Izsaukums atcelts', 'Atcelt šo izsaukumu?'); act('cFin', 'finish', 'Izsaukums pabeigts', 'Pabeigt izsaukumu? Nenotīrītās adreses paliks atzīmētas.');
   const ci = $('cIce'); if (ci) ci.onclick = async () => { if (!confirm('Izsaukt kaisīšanu (apledojums) šodien visiem objektiem?')) return; busy(ci, '…'); try { const r = await api('callNow', { veids: 'kaisisana' }); S.call = ''; toast('Kaisīšana izsaukta · ' + r.added + ' adreses'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(ci); } };
-  v.querySelectorAll('[data-ord]').forEach(b => b.onclick = () => orderSheet(b.dataset.ord, crews[b.dataset.ord] || []));
+  v.querySelectorAll('[data-ord]').forEach(b => b.onclick = () => orderSheet(b.dataset.ord, crews[b.dataset.ord] || ((routes().find(r => r.k === b.dataset.ord) || {}).objs || [])));
   const n = $('cNow'); if (n) n.onclick = async () => { if (!confirm('Izsaukt sniega tīrīšanu šodien visiem objektiem?')) return; busy(n, '…'); try { const r = await api('callNow', {}); S.call = ''; toast('Izsaukts · ' + r.added + ' adreses'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(n); } };
 }
+/* Tāfele: turēt un vilkt adresi uz citu maršrutu (kā Aizvietošanā) → saveObj ar jauno brigade, secība — beigās */
+async function moveObj(an, to) {
+  const o = S.objBy[an]; if (!o || (o.brigade || KB) === to) return;
+  const seq = Math.max(0, ...S.D.objects.filter(x => active(x) && (x.brigade || KB) === to).map(x => +x.seq || 0)) + 1;
+  const nb = to === KB ? '' : to, old = [o.brigade, o.seq]; o.brigade = nb; o.seq = seq; S.D.visits.forEach(x => { if (x.anorm === an && x.statuss === 'plan' && !x.sakums) { x.brigade = nb; x.seq = seq; } }); draw();
+  try { await api('saveObj', { adrese: o.adrese, aktivs: true, brigade: nb, piezime: o.piezime || '', seq, dati: J(o.dati) }); toast(o.adrese + ' → ' + to); await load(); }
+  catch (err) { o.brigade = old[0]; o.seq = old[1]; toast(err.message, 'err'); await load(); }
+}
+(function boardDnD() {
+  let st = null;
+  const end = () => { if (!st) return; clearTimeout(st.timer); if (st.ghost) st.ghost.remove(); st.el.classList.remove('src'); const bd = $('board'); if (bd) { bd.classList.remove('dragging'); bd.querySelectorAll('.over').forEach(x => x.classList.remove('over')); } cancelAnimationFrame(st.raf); st = null; };
+  const place = () => { st.ghost.style.left = st.x + 'px'; st.ghost.style.top = st.y + 'px'; };
+  const hit = () => { const t = document.elementFromPoint(st.x, st.y)?.closest('#board [data-drop]'); if (t !== st.over) { if (st.over) st.over.classList.remove('over'); st.over = t || null; if (t && t.dataset.drop !== st.from) t.classList.add('over'); } };
+  const startDrag = () => { st.drag = true; st.el.classList.add('src'); $('board').classList.add('dragging'); const g = st.el.cloneNode(true); g.classList.add('bghost'); g.classList.remove('src'); document.body.appendChild(g); st.ghost = g; place(); if (navigator.vibrate) navigator.vibrate(15);
+    const scroll = () => { if (!st) return; const h = innerHeight; if (st.y < 90) scrollBy(0, -Math.ceil((90 - st.y) / 6)); else if (st.y > h - 110) scrollBy(0, Math.ceil((st.y - h + 110) / 6)); hit(); st.raf = requestAnimationFrame(scroll); }; st.raf = requestAnimationFrame(scroll); };
+  document.addEventListener('pointerdown', (e) => { const el = e.target.closest('#board .bj'); if (!el || e.button > 0 || !can('vaditajs')) return; if (el.dataset.v) { const x = S.D.visits.find(y => y.id === el.dataset.v); if (!x || x.statuss !== 'plan' || x.sakums) return; }
+    end(); st = { el, an: el.dataset.ba, from: el.dataset.from, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, pid: e.pointerId, drag: false }; st.timer = setTimeout(() => st && startDrag(), e.pointerType === 'mouse' ? 150 : 300); });
+  document.addEventListener('pointermove', (e) => { if (!st || e.pointerId !== st.pid) return; st.x = e.clientX; st.y = e.clientY;
+    if (!st.drag) { if (Math.hypot(st.x - st.x0, st.y - st.y0) > 9) { if (e.pointerType === 'mouse') { clearTimeout(st.timer); startDrag(); } else end(); } return; } e.preventDefault(); place(); hit(); }, { passive: false });
+  document.addEventListener('touchmove', (e) => { if (st && st.drag) e.preventDefault(); }, { passive: false });
+  document.addEventListener('pointerup', (e) => { if (!st || e.pointerId !== st.pid) return; const s = st, to = s.drag && s.over ? s.over.dataset.drop : null; end();
+    if (s.drag) { S.dragged = true; setTimeout(() => { S.dragged = false; }, 50); if (to && to !== s.from) moveObj(s.an, to); } });
+  document.addEventListener('pointercancel', () => end());
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest('#board .bj')) e.preventDefault(); });
+})();
 /* F-sniegs(3): maršruta secība — vilkšana sarakstā vai pogas ↑↓ (pieejamība); saglabā objekta secību (seq) un aktīvajā izsaukumā */
 function orderSheet(k, xs) {
   const L = xs.slice().sort((a, b) => a.seq - b.seq || a.adrese.localeCompare(b.adrese, 'lv')).map(x => ({ anorm: x.anorm, adrese: x.adrese }));
@@ -830,26 +923,31 @@ async function drawMap(v) {
   const D = S.D, d = S.day; $('hdTitle').textContent = 'Karte';
   const day = SNOW ? D.visits.filter(x => x.izs === S.call) : D.visits.filter(x => x.datums === d), byA = {}; day.forEach(x => byA[x.anorm] = x);
   const objs = D.objects.filter(active), withC = objs.filter(o => o.lat), noC = objs.filter(o => o.lat == null).length;
-  const seg = SNOW ? '' : `<div class="seg" style="margin:0 0 12px">${[0, 1, 2].map(i => addDays(D.today, i)).concat(D.visits.some(x => x.datums === d) && [0, 1, 2].every(i => addDays(D.today, i) !== d) ? [d] : []).map(x => `<button type="button" data-d="${x}" class="${x === d ? 'on' : ''}">${x === D.today ? 'Šodien' : x === addDays(D.today, 1) ? 'Rīt' : WD[dow(x) - 1] + ' ' + lvS(x)}</button>`).join('')}</div>`;
+  const RR = SNOW ? routes() : [], rcol = {}; RR.forEach(r => rcol[r.k] = r.col); if (S.mrt && !rcol[S.mrt]) S.mrt = '';
+  const rsel = SNOW && RR.length ? `<div class="f" style="margin:0 0 12px;max-width:420px"><label for="mRt">Maršruts</label><select id="mRt"><option value="">Visi maršruti (${RR.length})</option>${RR.map(r => `<option value="${esc(r.k)}" ${S.mrt === r.k ? 'selected' : ''}>${esc(r.k)} · ${r.objs.length} adreses${r.h ? ' · ' + hTxt(r.h) : ''}</option>`).join('')}</select></div>` : '';
+  const seg = SNOW ? rsel : `<div class="seg" style="margin:0 0 12px">${[0, 1, 2].map(i => addDays(D.today, i)).concat(D.visits.some(x => x.datums === d) && [0, 1, 2].every(i => addDays(D.today, i) !== d) ? [d] : []).map(x => `<button type="button" data-d="${x}" class="${x === d ? 'on' : ''}">${x === D.today ? 'Šodien' : x === addDays(D.today, 1) ? 'Rīt' : WD[dow(x) - 1] + ' ' + lvS(x)}</button>`).join('')}</div>`;
   v.innerHTML = `${seg}<div class="grid2"><div class="main"><div id="map" style="height:min(62vh,620px);border-radius:var(--r-xl,28px);overflow:hidden;background:var(--surf)"></div>
-      <div class="legend"><span><i style="background:#3f7d5a;border-radius:50%"></i>${esc(APP.doneL)}</span><span><i style="background:#17201c;border-radius:50%"></i>${SNOW ? 'Maršrutā' : 'Ieplānots šai dienai'}</span><span><i style="background:#c98a00;border-radius:50%"></i>${SNOW ? 'Tīra tagad' : 'Pārcelts'}</span><span><i style="background:#b9c2bd;border-radius:50%"></i>Citi objekti</span></div></div>
+      <div class="legend"><span><i style="background:#3f7d5a;border-radius:50%"></i>${esc(APP.doneL)}</span><span><i style="background:#17201c;border-radius:50%"></i>${SNOW ? 'Maršrutā' : 'Ieplānots šai dienai'}</span><span><i style="background:#c98a00;border-radius:50%"></i>${SNOW ? 'Tīra tagad' : 'Pārcelts'}</span><span><i style="background:#b9c2bd;border-radius:50%"></i>Citi objekti</span>${SNOW ? '<span><i style="background:linear-gradient(90deg,#2f6fb5,#c8553d,#2e8b57);height:4px;border-radius:2px"></i>Maršruta līnija (krāsa = maršruts)</span>' : ''}</div></div>
       <div class="side"><div class="card" style="margin:0 0 8px"><b style="font-weight:800">${day.length} ${SNOW ? 'adreses izsaukumā' : 'izbraukumi · ' + qf(day.reduce((n, x) => n + (+((S.objBy[x.anorm] || {}).qty) || 0), 0))}</b>
         <p style="margin:4px 0 0;font-size:13px;font-weight:700;color:var(--ink2)">${withC.length} no ${objs.length} objektiem uz kartes${noC ? ' · ' + noC + ' vēl bez koordinātām' : ''}</p>
         ${noC && can('vaditajs') ? '<button class="pill dk" id="mGeo" style="margin-top:10px">Atrast koordinātas</button>' : ''}</div>
-        <div class="list">${day.slice().sort((a, b) => SNOW ? String(a.brigade).localeCompare(String(b.brigade), 'lv') || a.seq - b.seq : 0).map((x, i) => `<button type="button" class="stop s-${x.statuss === 'done' ? 'done' : x.statuss === 'cant' ? 'cant' : x.prio || x.sakums ? 'moved' : 'plan'}" data-v="${x.id}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(x.adrese)}</b><span>${SNOW ? esc(x.brigade || '—') : qf((S.objBy[x.anorm] || {}).qty)}</span></span></button>`).join('') || '<div class="card empty">Nav izbraukumu</div>'}</div></div></div>`;
+        <div class="list">${day.filter(x => !S.mrt || (x.brigade || KB) === S.mrt).slice().sort((a, b) => SNOW ? String(a.brigade).localeCompare(String(b.brigade), 'lv') || a.seq - b.seq : 0).map((x, i) => `<button type="button" class="stop s-${x.statuss === 'done' ? 'done' : x.statuss === 'cant' ? 'cant' : x.prio || x.sakums ? 'moved' : 'plan'}" data-v="${x.id}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(x.adrese)}</b><span>${SNOW ? esc(x.brigade || '—') : qf((S.objBy[x.anorm] || {}).qty)}</span></span></button>`).join('') || (SNOW ? RR.filter(r => !S.mrt || r.k === S.mrt).map(r => `<button type="button" class="obj" data-mr="${esc(r.k)}"><span class="tx"><b><i style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${r.col}"></i>${esc(r.k)}</b><span>${r.objs.length} adreses${r.h ? ' · ' + hTxt(r.h) : ''}</span></span><span class="chip">${S.mrt === r.k ? 'Visi' : 'Rādīt'}</span></button>`).join('') : '') || '<div class="card empty">Nav izbraukumu</div>'}</div></div></div>`;
   const sg = v.querySelector('.seg'); if (sg) sg.onclick = (e) => { const b = e.target.closest('[data-d]'); if (b) { S.day = b.dataset.d; drawMap(v); } };
-  v.querySelector('.list').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) openVisit(b.dataset.v); };
+  v.querySelector('.list').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) return openVisit(b.dataset.v); const r = e.target.closest('[data-mr]'); if (r) { S.mrt = S.mrt === r.dataset.mr ? '' : r.dataset.mr; drawMap(v); } };
+  const ms = $('mRt'); if (ms) ms.onchange = () => { S.mrt = ms.value; drawMap(v); };
   const g = $('mGeo'); if (g) g.onclick = async () => { busy(g, 'Meklē… (~15 s)'); try { const r = await api('geo'); toast('Atrastas ' + r.found + (r.left ? ' · vēl ' + r.left + ' — spiediet vēlreiz' : '')); await load(); } catch (err) { toast(err.message, 'err'); unbusy(g); } };
   try { await leaflet(); } catch (err) { $('map').innerHTML = `<div class="empty">${esc(err.message)}</div>`; return; }
   if (S.map) { S.map.remove(); S.map = null; }
   const m = S.map = L.map('map', { zoomControl: true, attributionControl: true });
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m);
-  const pts = [];
-  withC.forEach(o => { const x = byA[o.anorm], col = !x ? '#b9c2bd' : x.statuss === 'done' ? '#3f7d5a' : x.prio || x.sakums ? '#c98a00' : '#17201c';
-    const mk = L.circleMarker([o.lat, o.lng], { radius: x ? 9 : 6, color: '#fff', weight: 2, fillColor: col, fillOpacity: 1 }).addTo(m);
-    mk.bindTooltip(o.adrese + (x && x.brigade ? ' · ' + x.brigade : ''));
-    mk.on('click', () => x ? openVisit(x.id) : objCard(o)); if (x) pts.push([o.lat, o.lng]); });
-  const all = pts.length ? pts : withC.map(o => [o.lat, o.lng]);
+  const pts = [], inR = (o) => !SNOW || !S.mrt || (o.brigade || KB) === S.mrt, shown = withC.filter(inR);
+  if (SNOW) RR.filter(r => !S.mrt || r.k === S.mrt).forEach(r => { const ll = r.objs.filter(o => o.lat).map(o => [o.lat, o.lng]); if (ll.length > 1) L.polyline(ll, { color: r.col, weight: S.mrt ? 5 : 3.5, opacity: .8 }).addTo(m); });
+  shown.forEach(o => { const x = byA[o.anorm], rc = SNOW ? rcol[o.brigade || KB] : '', col = !x ? (rc || '#b9c2bd') : x.statuss === 'done' ? '#3f7d5a' : x.prio || x.sakums ? '#c98a00' : x.statuss === 'cant' ? '#b3263e' : (rc || '#17201c');
+    const mk = L.circleMarker([o.lat, o.lng], { radius: x || rc ? 9 : 6, color: x && rc ? rc : '#fff', weight: x && rc ? 3 : 2, fillColor: col, fillOpacity: 1 }).addTo(m);
+    if (SNOW && S.mrt && o.seq) mk.bindTooltip(String(o.seq), { permanent: true, direction: 'center', className: 'seqtip' });
+    else mk.bindTooltip(o.adrese + (SNOW ? ' · ' + (o.brigade || KB) + (o.seq ? ' · Nr. ' + o.seq : '') : x && x.brigade ? ' · ' + x.brigade : ''));
+    mk.on('click', () => x ? openVisit(x.id) : objCard(o)); if (x || (SNOW && S.mrt)) pts.push([o.lat, o.lng]); });
+  const all = pts.length ? pts : shown.map(o => [o.lat, o.lng]);
   if (all.length) m.fitBounds(all, { padding: [30, 30], maxZoom: 15 }); else m.setView([56.95, 24.11], 11);
 }
 
