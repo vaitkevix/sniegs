@@ -155,6 +155,7 @@ button{cursor:pointer}
 .bc-free{font-size:11.5px;color:var(--ink2);text-align:center;padding:7px 0;border:1.5px dashed var(--surf2);border-radius:7px}
 .board.dragging .bc{opacity:.55}.board.dragging .bc.over{opacity:1;border-color:var(--ink)}
 .bj.src{opacity:.3}.bghost{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-60%) rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:220px;background:var(--surf)}
+.steps{list-style:none;display:flex;gap:6px;margin:0 0 12px;padding:0}.steps li{flex:1;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:14px;background:var(--surf2);font-weight:800;font-size:13px;color:var(--ink3)}.steps li i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surf);font-size:12px}.steps li.on{background:var(--ink);color:var(--bg)}.steps li.on i{background:var(--bg);color:var(--ink)}.steps li.ok{color:var(--ink)}.steps li.ok i{background:#3f7d5a;color:#fff}
 .crew{margin:0 0 14px}.crew h3{margin:0 0 8px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;row-gap:10px}.crew h3>span:last-child{flex-wrap:wrap}
 .call{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.call .tx{flex:1 1 220px;min-width:0}
 .call .tx b{display:block;font-size:16px;font-weight:800}.call .tx span{font-size:13px;font-weight:700;color:var(--ink2)}
@@ -213,7 +214,7 @@ button,.chip,.tab{-webkit-user-select:none;user-select:none;touch-action:manipul
 <script>
 'use strict';
 /* Lietotnes iestatījumi */
-const APP = {"svc": "sniegs", "mode": "snow", "name": "Sniega tīrīšana", "acc": "lilac", "unit": "adr.", "qtyL": "", "qtyPh": "", "doneL": "Notīrīts", "doneBtn": "Notīrīts", "lower": "tīrīšana", "weather": ["snow"], "wxL": "", "maxInt": 1, "notice": false, "veidiObj": false, "actL": "Tīrīt sniegu šajā objektā", "notePh": "Piem. sniegu krāt pie žoga, ne uz zāliena", "objHelp": "Iestatiet katram objektam traktoristu (vai SIA) un secību maršrutā. Pēc sniega prognozes izveidojas izsaukums.", "whys": ["Aizstāvēts", "Nav piekļuves", "Tehnika", "Cits"], "cantDone": "Atzīmēts — vadītājs redzēs"};
+const APP = {"svc": "sniegs", "mode": "snow", "name": "Sniega tīrīšana", "acc": "lilac", "unit": "adr.", "qtyL": "", "qtyPh": "", "doneL": "Notīrīts", "doneBtn": "Pabeidzām", "lower": "tīrīšana", "weather": ["snow"], "wxL": "", "maxInt": 1, "notice": false, "veidiObj": false, "actL": "Tīrīt sniegu šajā objektā", "notePh": "Piem. sniegu krāt pie žoga, ne uz zāliena", "objHelp": "Iestatiet katram objektam traktoristu (vai SIA) un secību maršrutā. Pēc sniega prognozes izveidojas izsaukums.", "whys": ["Aizstāvēts", "Nav piekļuves", "Tehnika", "Cits"], "cantDone": "Atzīmēts — vadītājs redzēs"};
 const API = 'https://vaitkevix.cloud/sh/api/' + APP.svc, IMG = 'https://vaitkevix.cloud/sh/api/img?sz=w400&id=';
 const SNOW = APP.mode === 'snow', PINK = 'shd_pin';
 const $ = (id) => document.getElementById(id);
@@ -335,9 +336,10 @@ function nextSheet(x) {
   if (!S.D || !can('izpilditajs')) return; const n = nextStop(x);
   if (!n) { toast('Maršruts pabeigts ✓'); return; }
   const o = S.objBy[n.anorm] || {}, tt = document.querySelector('.toast:not(.err)'), msg = tt ? tt.textContent : ''; if (tt) tt.remove();   // paziņojums sheet iekšā, lai nepārklāj pogas
-  const s = sheet(`${msg ? `<p class="nxok">${esc(msg)}</p>` : ''}<div class="hd"><h3>Nākamā adrese</h3>${X}</div><p class="nxa">${esc(n.adrese)}</p>${o.piezime ? `<p style="margin:0 0 12px;font-weight:700;color:var(--ink2)">${esc(o.piezime)}</p>` : ''}
-    <div class="nx"><a class="pill dk big" href="${wazeU(o, n.adrese)}" target="_blank" rel="noopener">Braukt</a><button type="button" class="pill big" id="nxOpen">Atvērt</button></div>`);
-  ruDom(s); s.querySelector('#nxOpen').onclick = () => openVisit(n.id);
+  const s = sheet(`${msg ? `<p class="nxok">${esc(msg)}</p>` : ''}<div class="hd"><h3>Braukt uz nākamo objektu?</h3>${X}</div><p class="nxa">${n.seq ? n.seq + '. ' : ''}${esc(n.adrese)}</p>${o.piezime ? `<p style="margin:0 0 12px;font-weight:700;color:var(--ink2)">${esc(o.piezime)}</p>` : ''}
+    <div class="nx"><button type="button" class="pill dk big" id="nxYes">Jā</button><button type="button" class="pill big" id="nxNo">Nē</button></div>`);
+  ruDom(s); s.querySelector('#nxNo').onclick = () => closeSheet();
+  s.querySelector('#nxYes').onclick = async (e) => { busy(e.target, '…'); try { await act('go', { id: n.id }); const d = J(n.dati); if (!d.brauc) { d.brauc = nowHM(); n.dati = JSON.stringify(d); } } catch (err) { toast(err.message, 'err'); } openVisit(n.id); };
 }
 
 /* ---------- Bilžu melnraksts (B7): kamēr nav nosūtīts, glabājas telefonā (IndexedDB sh_offline, atslēga draft:<app>:<id>) ---------- */
@@ -376,6 +378,7 @@ async function applyQ(r) {
   const Q = await qAll(); S.qn = Q.length;
   Q.forEach(x => { const v = (r.visits || []).find(z => z.id === x.data.id); if (!v) return;
     if (x.action === 'start' && !v.sakums) v.sakums = new Date(x.ts).toTimeString().slice(0, 5);
+    if (x.action === 'go') { const d = J(v.dati); if (!d.brauc) { d.brauc = new Date(x.ts).toTimeString().slice(0, 5); v.dati = JSON.stringify(d); } }
     if (x.action === 'done') { v.statuss = 'done'; v.laiks = 'gaida internetu'; v.izpilditajs = (r.me || {}).name || ''; v.pending = 1; }
     if (x.action === 'cant') { v.statuss = 'cant'; v.iemesls = (x.data.iemesls || '') + ' · gaida internetu'; v.pending = 1; } });
 }
@@ -526,6 +529,7 @@ function drawRoute(v) {
       keys.forEach(k => { if (!byK[k]) { const r = { k, objs: [], col: RT_COL[R.length % RT_COL.length], h: 0 }; R.push(r); byK[k] = r; } });
       if (S.rt && !byK[S.rt]) S.rt = '';
       if (!S.rt && mine && byK[D.me.name]) S.rt = D.me.name;
+      if (!S.rt && D.me.company) { const f = R.find(r => r.k !== KB); if (f) S.rt = f.k; }   // SIA — uzreiz savs maršruts ar secību
       S.rtCol = {}; R.forEach(r => S.rtCol[r.k] = r.col);
       if (!R.length) return '';
       const st = R.map(r => rtSt(c, crews[r.k] || [])), cnt = (cl) => st.filter(x => x[1] === cl).length;
@@ -534,18 +538,18 @@ function drawRoute(v) {
         const sub = x ? (x.statuss === 'done' ? (x.sakums ? x.sakums + '–' : '') + x.laiks : x.statuss === 'cant' ? x.iemesls : x.sakums ? 'tīra no ' + x.sakums : String((o && o.piezime) || '').split(' · ').slice(-1)[0]) : [o && o.piezime, o && objH(o) ? hTxt(objH(o)) : ''].filter(Boolean).join(' · ');
         return `<div class="bj" data-${x ? 'v' : 'oa'}="${esc(x ? x.id : o.anorm)}" data-ba="${esc((x || o).anorm)}" data-from="${esc(from)}" style="--mc:${S.rtCol[from] || 'transparent'}"><i class="bd ${d}"></i><span>${esc((x || o).adrese)}<small>${esc(sub)}</small></span></div>`; };
       const cards = R.map((r, i) => { const xs = (crews[r.k] || []).slice().sort((a, b) => a.seq - b.seq || a.adrese.localeCompare(b.adrese, 'lv')), dn = xs.filter(x => x.statuss === 'done').length, n = xs.length || r.objs.length;
-        return `<div class="bc ${S.rt === r.k ? 'on' : ''}" data-drop="${esc(r.k)}"><button type="button" class="bc-h" data-rt="${esc(r.k)}" aria-pressed="${S.rt === r.k}"><span style="min-width:0"><b><i style="background:${r.col}"></i>${esc(r.k)}${r.k === D.me.name ? ' · jūsu' : ''}</b><small>${esc(st[i][0])}${r.h ? ' · ' + hTxt(r.h) : ''}</small></span><span class="bc-n ${st[i][1]}">${xs.length ? dn + '/' + xs.length : n}</span></button>
+        return `<div class="bc ${S.rt === r.k ? 'on' : ''}" data-drop="${esc(r.k)}"><button type="button" class="bc-h" data-rt="${esc(r.k)}" aria-pressed="${S.rt === r.k}"><span style="min-width:0"><b><i style="background:${r.col}"></i>${esc(r.k)}${r.k === D.me.name ? ' · jūsu' : ''}</b><small>${D.own && D.own[r.k] ? esc(D.own[r.k]) + ' · ' : ''}${esc(st[i][0])}${r.h ? ' · ' + hTxt(r.h) : ''}</small></span><span class="bc-n ${st[i][1]}">${xs.length ? dn + '/' + xs.length : n}</span></button>
           ${xs.length ? `<div class="bar"><i style="width:${Math.round(dn / xs.length * 100)}%"></i></div>` : ''}
           ${xs.length ? xs.map(x => ob(x, null, r.k)).join('') : r.objs.length ? r.objs.map(o => ob(null, o, r.k)).join('') : '<div class="bc-free">tukšs</div>'}</div>`; }).join('');
       return `<div class="crew"><h3><span>Maršruti</span>${can('vaditajs') ? '<button type="button" class="pill dk" id="rtNew">+ Jauns maršruts</button>' : `<span class="chip">${R.length}</span>`}</h3>${sum}<div class="board" id="board"><div class="bgrid">${cards}</div></div>${can('vaditajs') ? '<p class="copy" style="margin:8px 2px 0;font-size:12.5px">Turiet un velciet adresi uz citu maršrutu. Uzspiediet maršruta nosaukumu — secība, karte.</p>' : ''}</div>`; })()}
     ${S.rt ? (() => { const k = S.rt;
       if (crews[k]) return [k].map(k => { const xs = crews[k].sort((a, b) => a.seq - b.seq || a.adrese.localeCompare(b.adrese, 'lv')), dn = xs.filter(x => x.statuss === 'done').length;
-      return `<div class="crew"><h3><span><i class=\"rc\" style=\"display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${S.rtCol[k]}\"></i>${esc(k)}${k === D.me.name ? ' · jūsu maršruts' : ''}</span><span style="display:flex;gap:6px;align-items:center">${can('vaditajs') && xs.length > 1 && k !== KB ? `<button type="button" class="pill dk" data-opt="${esc(k)}">Optimizēt</button>` : ''}${can('vaditajs') && xs.length > 1 ? `<button type="button" class="pill" data-ord="${esc(k)}">Secība</button>` : ''}<button type="button" class="pill" data-rmap="${esc(k)}">Kartē</button><span class="chip">${dn} / ${xs.length}</span></span></h3><div class="list">${xs.map((x, i) => {
+      return `<div class="crew"><h3><span><i class=\"rc\" style=\"display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${S.rtCol[k]}\"></i>${esc(k)}${k === D.me.name ? ' · jūsu maršruts' : ''}</span><span style="display:flex;gap:6px;align-items:center">${can('vaditajs') && xs.length > 1 && k !== KB ? `<button type="button" class="pill dk" data-opt="${esc(k)}">Optimizēt</button>` : ''}${can('vaditajs') && xs.length > 1 ? `<button type="button" class="pill" data-ord="${esc(k)}">Secība</button>` : ''}<button type="button" class="pill" data-rmap="${esc(k)}">Kartē</button><span class="chip">${dn} / ${xs.length}</span></span></h3>${ownSel(k)}<div class="list">${xs.map((x, i) => {
         const st = x.statuss === 'done' ? 'done' : x.statuss === 'cant' ? 'cant' : x.sakums ? 'moved' : 'plan', o = S.objBy[x.anorm] || {};
         const chip = x.statuss === 'done' ? `<span class="chip ok">${esc(x.sakums ? x.sakums + '–' : '')}${esc(x.laiks)}</span>` : x.statuss === 'cant' ? `<span class="chip bad">${esc(x.iemesls)}</span>` : x.sakums ? `<span class="chip w">Tīra no ${esc(x.sakums)}</span>` : `<span class="chip">${can('izpilditajs') && c.statuss === 'aktivs' ? 'Sākt' : 'Gaida'}</span>`;
         return `<button type="button" class="stop s-${st}" data-v="${x.id}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(x.adrese)}</b><span>${o.piezime ? esc(o.piezime) : o.piekluve ? 'piekļuve' : esc(x.izpilditajs || '')}${thrN(x)}</span></span><span class="st">${chip}</span></button>`; }).join('')}</div></div>`; }).join('');
       const r = routes().find(x => x.k === k); if (!r) return '';
-      return `<div class="crew"><h3><span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${r.col}"></i>${esc(k)}</span><span style="display:flex;gap:6px;align-items:center">${can('vaditajs') && k !== KB ? `<button type="button" class="pill dk" data-radd="${esc(k)}">+ Adreses</button>` : ''}${can('vaditajs') && r.objs.length > 1 && k !== KB ? `<button type="button" class="pill dk" data-opt="${esc(k)}">Optimizēt</button>` : ''}${can('vaditajs') && r.objs.length > 1 ? `<button type="button" class="pill" data-ord="${esc(k)}">Secība</button>` : ''}<button type="button" class="pill" data-rmap="${esc(k)}">Kartē</button><span class="chip">${r.objs.length}${r.h ? ' · ' + hTxt(r.h) : ''}</span></span></h3><div class="list" data-objl="1">${r.objs.map((o, i) => `<button type="button" class="stop s-plan" data-oa="${esc(o.anorm)}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(o.adrese)}</b><span>${esc([o.piezime, objH(o) ? hTxt(objH(o)) : ''].filter(Boolean).join(' · '))}</span></span><span class="st"><span class="chip">${c ? 'Nav izsaukumā' : 'Plānā'}</span></span></button>`).join('')}</div></div>`; })() : ''}
+      return `<div class="crew"><h3><span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${r.col}"></i>${esc(k)}</span><span style="display:flex;gap:6px;align-items:center">${can('vaditajs') && k !== KB ? `<button type="button" class="pill dk" data-radd="${esc(k)}">+ Adreses</button>` : ''}${can('vaditajs') && r.objs.length > 1 && k !== KB ? `<button type="button" class="pill dk" data-opt="${esc(k)}">Optimizēt</button>` : ''}${can('vaditajs') && r.objs.length > 1 ? `<button type="button" class="pill" data-ord="${esc(k)}">Secība</button>` : ''}<button type="button" class="pill" data-rmap="${esc(k)}">Kartē</button><span class="chip">${r.objs.length}${r.h ? ' · ' + hTxt(r.h) : ''}</span></span></h3>${ownSel(k)}<div class="list" data-objl="1">${r.objs.map((o, i) => `<button type="button" class="stop s-plan" data-oa="${esc(o.anorm)}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(o.adrese)}</b><span>${esc([o.piezime, objH(o) ? hTxt(objH(o)) : ''].filter(Boolean).join(' · '))}</span></span><span class="st"><span class="chip">${c ? 'Nav izsaukumā' : 'Plānā'}</span></span></button>`).join('')}</div></div>`; })() : ''}
     ${c && !vs.length && c.statuss !== 'gaida' ? '<div class="card empty">Nav objektu sniega tīrīšanā — pievienojiet tos cilnē «Objekti».</div>' : ''}`;
   const sg = v.querySelector('.seg'); if (sg) sg.onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { S.call = b.dataset.c; draw(); } };
   const rq = $('btnReq'); if (rq) rq.onclick = () => reqSheet();
@@ -559,8 +563,15 @@ function drawRoute(v) {
   v.querySelectorAll('[data-ord]').forEach(b => b.onclick = () => orderSheet(b.dataset.ord, crews[b.dataset.ord] || ((routes().find(r => r.k === b.dataset.ord) || {}).objs || [])));
   const rn = $('rtNew'); if (rn) rn.onclick = () => rtSheet('');
   v.querySelectorAll('[data-radd]').forEach(b => b.onclick = () => rtSheet(b.dataset.radd));
+  v.querySelectorAll('[data-own]').forEach(sl => sl.onchange = async () => { sl.disabled = true; try { const r = await api('setOwner', { brigade: sl.dataset.own, sia: sl.value }); S.D.own = r.own; toast(sl.dataset.own + ' → ' + (sl.value || 'bez izpildītāja')); await load(); } catch (err) { toast(err.message, 'err'); sl.disabled = false; } });
   v.querySelectorAll('[data-opt]').forEach(b => b.onclick = async () => { busy(b, 'Optimizē…'); try { const r = await api('optimize', { brigade: b.dataset.opt }); toast(r.after < r.before ? 'Optimizēts · pārbraucieni ' + r.before + ' → ' + r.after + ' min' : 'Secība jau ir īsākā · ' + r.after + ' min pārbraucieni'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(b); } });
   const n = $('cNow'); if (n) n.onclick = async () => { if (!confirm('Izsaukt sniega tīrīšanu šodien visiem objektiem?')) return; busy(n, '…'); try { const r = await api('callNow', {}); S.call = ''; toast('Izsaukts · ' + r.added + ' adreses'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(n); } };
+}
+/* Maršruta izpildītājs (SIA) — redz tikai savus maršrutus; piešķir vadītājs */
+function ownSel(k) {
+  if (!can('vaditajs') || k === KB || S.D.me.company) return '';
+  const cur = (S.D.own || {})[k] || '', L = [...new Set((S.D.crews || []).concat(cur ? [cur] : []))].sort((a, b) => a.localeCompare(b, 'lv'));
+  return `<div class="f" style="margin:0 0 10px;max-width:420px"><label for="own_${esc(k)}">Izpildītājs (SIA) — redz tikai savus maršrutus</label><select id="own_${esc(k)}" data-own="${esc(k)}"><option value="">— nav piešķirts —</option>${L.map(c => `<option value="${esc(c)}" ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>`;
 }
 /* Jauns maršruts / adrešu pievienošana: nosaukums + atzīmē adreses bez maršruta (vai no cita maršruta) */
 function rtSheet(k) {
@@ -772,20 +783,28 @@ async function openVisit0(id) {
   }
   const P = await draftLoad(id, { before: [], after: [], why: '', note: '' }), sv = () => draftSave(id, P);   // nejauši aizverot vai pārlādējot lapu, bildes nepazūd (IndexedDB)
   const whys = APP.whys || ['Nav piekļuves', 'Tehnika', 'Nepaspēju'];
-  const s = sheet(head + tools + (DONE.start ? (x.sakums ? `<p style="font-weight:800;margin:0 0 10px" id="vStarted">Sākts ${esc(x.sakums)}</p>` : `<button class="pill dk big" id="vStart" style="width:100%;margin:0 0 12px">${esc(DONE.startL || 'Sākt darbu')}</button>`) : '') + `
+  const brauc = J(x.dati).brauc || '', stp = x.sakums ? 3 : brauc ? 2 : 1;   // 3 soļi: Dodamies → Sākām tīrīt → Pabeidzām
+  const steps = `<ol class="steps" aria-label="Soļi">${['Dodamies', 'Tīrām', 'Pabeidzām'].map((t, i) => `<li class="${i + 1 < stp ? 'ok' : i + 1 === stp ? 'on' : ''}"><i>${i + 1}</i>${t}</li>`).join('')}</ol>`
+    + (stp === 1 ? `<button class="pill dk big" id="vGo" style="width:100%;margin:0 0 10px">Dodamies uz objektu</button>`
+      : stp === 2 ? `<p style="font-weight:800;margin:0 0 8px;color:var(--ink2)">Ceļā kopš ${esc(brauc)}</p><button class="pill dk big" id="vStart" style="width:100%;margin:0 0 10px">Sākām tīrīt</button>`
+      : `<p style="font-weight:800;margin:0 0 10px" id="vStarted">Tīra kopš ${esc(x.sakums)}${brauc ? ' · ceļā no ' + esc(brauc) : ''}</p>`)
+    + (stp < 3 ? `<button type="button" class="pill" id="vNo" style="width:100%;margin:0 0 10px">Nevar notīrīt?</button>` : '');
+  const s = sheet(head + tools + steps + `<div id="vForm" ${stp < 3 ? 'hidden' : ''}>
     ${DONE.before ? `<div class="f"><span class="lb">Bilde pirms darba${C.photoBefore ? ' · obligāta' : ''}</span><div class="photos" id="phB"></div></div>` : ''}
     ${DONE.fields(x, o, od, rd)}
     ${chkHtml(veidiOf(x, o))}
     <div class="f"><span class="lb">Bilde pēc darba${C.photoReq ? ' · obligāta' : ''}</span><div class="photos" id="phA"></div></div>
     <div class="f"><label for="vNote">Piezīme vadītājam</label><input id="vNote" placeholder="Piem. bojāts…" value="${esc(P.note || '')}"></div>
     <div class="f"><span class="lb">${esc(DONE.cantL || 'Nevar izpildīt? Adrese pārcelsies pati')}</span><div class="chips" id="why">${whys.map(w => `<button type="button" data-w="${w}">${w}</button>`).join('')}</div></div>
-    <div class="acts"><button class="btn-rose" id="vCant">Nevar</button><button class="btn-dk" id="vDone">${esc(APP.doneBtn)}</button></div><button type="button" class="btn-lt" id="vBoj" style="width:100%;min-height:48px;margin-top:10px">${tr('Pamanīju bojājumu', 'Заметил повреждение')}</button>`);
+    <div class="acts"><button class="btn-rose" id="vCant">Nevar</button><button class="btn-dk" id="vDone">${esc(APP.doneBtn)}</button></div><button type="button" class="btn-lt" id="vBoj" style="width:100%;min-height:48px;margin-top:10px">${tr('Pamanīju bojājumu', 'Заметил повреждение')}</button></div>`);
   s.parentElement.dataset.keep = '1';   // fona pieskāriens neaizver darba logu
   DONE.bindTools(s, x); DONE.bind(s, x, o, od, rd); thrBlock(x, s);
   if (P.why) s.querySelectorAll('#why button').forEach(z => z.classList.toggle('on', z.dataset.w === P.why));
   if (DONE.before) photoBox(s, '#phB', P.before, 4, sv); photoBox(s, '#phA', P.after, 4, sv);
   s.querySelector('#vNote').oninput = (e) => { P.note = e.target.value; sv(); };
-  const st = s.querySelector('#vStart'); if (st) st.onclick = async () => { busy(st, '…'); try { await act('start', { id }); x.sakums = nowHM(); st.outerHTML = `<p style="font-weight:800;margin:0 0 10px">Sākts ${esc(x.sakums)}</p>`; toast('Sākts'); DONE.onStart && DONE.onStart(s, x); } catch (err) { toast(err.message, 'err'); unbusy(st); } };
+  const st = s.querySelector('#vStart'); if (st) st.onclick = async () => { busy(st, '…'); try { await act('start', { id }); x.sakums = nowHM(); toast('Sākām tīrīt'); openVisit(id); } catch (err) { toast(err.message, 'err'); unbusy(st); } };
+  const gb = s.querySelector('#vGo'); if (gb) gb.onclick = async () => { busy(gb, '…'); try { await act('go', { id }); x.dati = JSON.stringify(Object.assign(J(x.dati), { brauc: nowHM() })); toast('Ceļā'); openVisit(id); } catch (err) { toast(err.message, 'err'); unbusy(gb); } };
+  const nb = s.querySelector('#vNo'); if (nb) nb.onclick = () => { s.querySelector('#vForm').hidden = false; nb.remove(); s.querySelector('#why').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   s.querySelector('#why').onclick = (e) => { const b = e.target.closest('[data-w]'); if (!b) return; P.why = P.why === b.dataset.w ? '' : b.dataset.w; s.querySelectorAll('#why button').forEach(z => z.classList.toggle('on', z.dataset.w === P.why)); sv(); };
   s.querySelector('#vDone').onclick = async (e) => {
     if (DONE.before && C.photoBefore && !P.before.length && !x.foto_pirms) return toast('Pievienojiet bildi pirms darba', 'err');
