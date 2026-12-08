@@ -945,6 +945,14 @@ function loadLeaflet() {
   return new Promise((res, rej) => { const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(c);
     const j = document.createElement('script'); j.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; j.onload = res; j.onerror = () => rej(new Error('Karte neielādējās')); document.head.appendChild(j); });
 }
+/* Maršruta līnija pa brauktuvēm: vispirms pelēka raustīta (pa taisno), tad ceļa līnija no Worker (OSRM, kešs) */
+const RL = {};
+function roadLine(m, ll, col, w) {
+  const key = ll.map(x => x.join(',')).join(';'), draw = (line) => { if (S.map !== m) return; L.polyline(line, { color: col, weight: w, opacity: .85, lineJoin: 'round' }).addTo(m); };
+  if (RL[key]) return draw(RL[key]);
+  const tmp = L.polyline(ll, { color: col, weight: 2, opacity: .5, dashArray: '4 6' }).addTo(m);
+  api('roads', { pts: ll }).then(r => { const line = r && r.line && r.line.length > 1 ? r.line : ll; RL[key] = line; if (S.map === m) { m.removeLayer(tmp); draw(line); } }).catch(() => {});
+}
 async function drawMap(v) {
   const D = S.D, d = S.day; $('hdTitle').textContent = 'Karte';
   const day = SNOW ? D.visits.filter(x => x.izs === S.call) : D.visits.filter(x => x.datums === d), byA = {}; day.forEach(x => byA[x.anorm] = x);
@@ -967,7 +975,7 @@ async function drawMap(v) {
   const m = S.map = L.map('map', { zoomControl: true, attributionControl: true });
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m);
   const pts = [], inR = (o) => !SNOW || !S.mrt || (o.brigade || KB) === S.mrt, shown = withC.filter(inR);
-  if (SNOW) RR.filter(r => !S.mrt || r.k === S.mrt).forEach(r => { const ll = r.objs.filter(o => o.lat).map(o => [o.lat, o.lng]); if (ll.length > 1) L.polyline(ll, { color: r.col, weight: S.mrt ? 5 : 3.5, opacity: .8 }).addTo(m); });
+  if (SNOW) RR.filter(r => !S.mrt || r.k === S.mrt).forEach(r => { const ll = r.objs.filter(o => o.lat).map(o => [o.lat, o.lng]); if (ll.length > 1) roadLine(m, ll, r.col, S.mrt ? 5 : 3.5); });
   shown.forEach(o => { const x = byA[o.anorm], rc = SNOW ? rcol[o.brigade || KB] : '', col = !x ? (rc || '#b9c2bd') : x.statuss === 'done' ? '#3f7d5a' : x.prio || x.sakums ? '#c98a00' : x.statuss === 'cant' ? '#b3263e' : (rc || '#17201c');
     const mk = L.circleMarker([o.lat, o.lng], { radius: x || rc ? 9 : 6, color: x && rc ? rc : '#fff', weight: x && rc ? 3 : 2, fillColor: col, fillOpacity: 1 }).addTo(m);
     if (SNOW && S.mrt && o.seq) mk.bindTooltip(String(o.seq), { permanent: true, direction: 'center', className: 'seqtip' });
