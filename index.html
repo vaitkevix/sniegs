@@ -486,6 +486,7 @@ function wxStrip() {
 /* Maršruti: objekti pa traktoristiem / maršrutiem (brigade), krāsa kartei, stundas no piezīmes «~X h» */
 const RT_COL = ['#2f6fb5', '#c8553d', '#2e8b57', '#8e44ad', '#c99400', '#16a2a8', '#b8487a', '#5d6d1e', '#e07b28', '#3c4fa0', '#7a4a2a', '#1f9e6e', '#a83246', '#6b8ec2', '#8f7a00', '#4a7d8c', '#c06fb0'];
 const KB = 'Bez traktorista';
+const objH = (o) => +J(o.dati).stundas || hOf(o.piezime);
 const hOf = (p) => { let t = 0; String(p || '').replace(/~(\d+)(?::(\d+))? h/g, (m, a, b) => { t += +a + (+b || 0) / 60; }); return t; };
 const hTxt = (h) => h ? '~' + (Math.round(h * 10) / 10).toLocaleString('lv-LV') + ' h' : '';
 function newRts() { try { return JSON.parse(localStorage.getItem('sn_newrt') || '[]'); } catch (e) { return []; } }
@@ -493,7 +494,7 @@ function routes() {
   const M = {}, D = S.D; D.objects.filter(active).forEach(o => { const k = o.brigade || KB; (M[k] = M[k] || []).push(o); });
   const nr = newRts().filter(k => !M[k]); localStorage.setItem('sn_newrt', JSON.stringify(nr)); nr.forEach(k => M[k] = []);
   return Object.keys(M).sort((a, b) => (a === KB) - (b === KB) || a.localeCompare(b, 'lv', { numeric: true })).map((k, i) => ({ k,
-    objs: M[k].sort((a, b) => (a.seq || 0) - (b.seq || 0) || a.adrese.localeCompare(b.adrese, 'lv')), col: k === KB ? '#8a948f' : RT_COL[i % RT_COL.length], h: M[k].reduce((n, o) => n + hOf(o.piezime), 0) }));
+    objs: M[k].sort((a, b) => (a.seq || 0) - (b.seq || 0) || a.adrese.localeCompare(b.adrese, 'lv')), col: k === KB ? '#8a948f' : RT_COL[i % RT_COL.length], h: M[k].reduce((n, o) => n + objH(o), 0) }));
 }
 function rtSt(c, vs) {
   if (!c) return ['Nav izsaukuma', ''];
@@ -530,7 +531,7 @@ function drawRoute(v) {
       const st = R.map(r => rtSt(c, crews[r.k] || [])), cnt = (cl) => st.filter(x => x[1] === cl).length;
       const sum = c && c.statuss !== 'gaida' ? `<div class="rtsum"><span class="chip ok">Pabeigti ${st.filter(x => /^Pabeigts/.test(x[0])).length}</span><span class="chip w">Notiek ${st.filter(x => /^Notiek/.test(x[0])).length}</span><span class="chip">Nav sākti ${st.filter(x => /^Nav (sākts|tīrīts)/.test(x[0])).length}</span></div>` : '';
       const ob = (x, o, from) => { const d = x ? (x.statuss === 'done' ? 'done' : x.statuss === 'cant' ? 'cant' : x.sakums ? 'go' : '') : '';
-        const sub = x ? (x.statuss === 'done' ? (x.sakums ? x.sakums + '–' : '') + x.laiks : x.statuss === 'cant' ? x.iemesls : x.sakums ? 'tīra no ' + x.sakums : String((o && o.piezime) || '').split(' · ').slice(-1)[0]) : String((o && o.piezime) || '');
+        const sub = x ? (x.statuss === 'done' ? (x.sakums ? x.sakums + '–' : '') + x.laiks : x.statuss === 'cant' ? x.iemesls : x.sakums ? 'tīra no ' + x.sakums : String((o && o.piezime) || '').split(' · ').slice(-1)[0]) : [o && o.piezime, o && objH(o) ? hTxt(objH(o)) : ''].filter(Boolean).join(' · ');
         return `<div class="bj" data-${x ? 'v' : 'oa'}="${esc(x ? x.id : o.anorm)}" data-ba="${esc((x || o).anorm)}" data-from="${esc(from)}" style="--mc:${S.rtCol[from] || 'transparent'}"><i class="bd ${d}"></i><span>${esc((x || o).adrese)}<small>${esc(sub)}</small></span></div>`; };
       const cards = R.map((r, i) => { const xs = (crews[r.k] || []).slice().sort((a, b) => a.seq - b.seq || a.adrese.localeCompare(b.adrese, 'lv')), dn = xs.filter(x => x.statuss === 'done').length, n = xs.length || r.objs.length;
         return `<div class="bc ${S.rt === r.k ? 'on' : ''}" data-drop="${esc(r.k)}"><button type="button" class="bc-h" data-rt="${esc(r.k)}" aria-pressed="${S.rt === r.k}"><span style="min-width:0"><b><i style="background:${r.col}"></i>${esc(r.k)}${r.k === D.me.name ? ' · jūsu' : ''}</b><small>${esc(st[i][0])}${r.h ? ' · ' + hTxt(r.h) : ''}</small></span><span class="bc-n ${st[i][1]}">${xs.length ? dn + '/' + xs.length : n}</span></button>
@@ -544,7 +545,7 @@ function drawRoute(v) {
         const chip = x.statuss === 'done' ? `<span class="chip ok">${esc(x.sakums ? x.sakums + '–' : '')}${esc(x.laiks)}</span>` : x.statuss === 'cant' ? `<span class="chip bad">${esc(x.iemesls)}</span>` : x.sakums ? `<span class="chip w">Tīra no ${esc(x.sakums)}</span>` : `<span class="chip">${can('izpilditajs') && c.statuss === 'aktivs' ? 'Sākt' : 'Gaida'}</span>`;
         return `<button type="button" class="stop s-${st}" data-v="${x.id}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(x.adrese)}</b><span>${o.piezime ? esc(o.piezime) : o.piekluve ? 'piekļuve' : esc(x.izpilditajs || '')}${thrN(x)}</span></span><span class="st">${chip}</span></button>`; }).join('')}</div></div>`; }).join('');
       const r = routes().find(x => x.k === k); if (!r) return '';
-      return `<div class="crew"><h3><span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${r.col}"></i>${esc(k)}</span><span style="display:flex;gap:6px;align-items:center">${can('vaditajs') && k !== KB ? `<button type="button" class="pill dk" data-radd="${esc(k)}">+ Adreses</button>` : ''}${can('vaditajs') && r.objs.length > 1 ? `<button type="button" class="pill" data-ord="${esc(k)}">Secība</button>` : ''}<button type="button" class="pill" data-rmap="${esc(k)}">Kartē</button><span class="chip">${r.objs.length}${r.h ? ' · ' + hTxt(r.h) : ''}</span></span></h3><div class="list" data-objl="1">${r.objs.map((o, i) => `<button type="button" class="stop s-plan" data-oa="${esc(o.anorm)}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(o.adrese)}</b><span>${esc(o.piezime || '')}</span></span><span class="st"><span class="chip">${c ? 'Nav izsaukumā' : 'Plānā'}</span></span></button>`).join('')}</div></div>`; })() : ''}
+      return `<div class="crew"><h3><span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${r.col}"></i>${esc(k)}</span><span style="display:flex;gap:6px;align-items:center">${can('vaditajs') && k !== KB ? `<button type="button" class="pill dk" data-radd="${esc(k)}">+ Adreses</button>` : ''}${can('vaditajs') && r.objs.length > 1 ? `<button type="button" class="pill" data-ord="${esc(k)}">Secība</button>` : ''}<button type="button" class="pill" data-rmap="${esc(k)}">Kartē</button><span class="chip">${r.objs.length}${r.h ? ' · ' + hTxt(r.h) : ''}</span></span></h3><div class="list" data-objl="1">${r.objs.map((o, i) => `<button type="button" class="stop s-plan" data-oa="${esc(o.anorm)}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(o.adrese)}</b><span>${esc([o.piezime, objH(o) ? hTxt(objH(o)) : ''].filter(Boolean).join(' · '))}</span></span><span class="st"><span class="chip">${c ? 'Nav izsaukumā' : 'Plānā'}</span></span></button>`).join('')}</div></div>`; })() : ''}
     ${c && !vs.length && c.statuss !== 'gaida' ? '<div class="card empty">Nav objektu sniega tīrīšanā — pievienojiet tos cilnē «Objekti».</div>' : ''}`;
   const sg = v.querySelector('.seg'); if (sg) sg.onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { S.call = b.dataset.c; draw(); } };
   const rq = $('btnReq'); if (rq) rq.onclick = () => reqSheet();
@@ -843,8 +844,9 @@ const DONE = { before: false, start: true, startL: 'Sākt tīrīt', cantL: 'Neva
 const REPORT = (rows) => { const m = rows.reduce((a, r) => a + mins(r.sakums, r.laiks), 0), K = {}, kr = rows.reduce((a, r) => a + (+r.iz.kravas || 0), 0);
   rows.forEach(r => { if (r.iz.kaisits && r.iz.kaisits !== 'Nav') K[r.iz.kaisits] = (K[r.iz.kaisits] || 0) + (+r.iz.kg || 0); });
   return rows.length + ' adreses · ' + hf(m) + Object.keys(K).map(k => ' · ' + k + ' ' + K[k].toLocaleString('lv-LV') + ' kg').join('') + (kr ? ' · ' + kr + ' kravas' : ''); };
-const OBJX = { fields: (o) => `<div class="f"><span class="lb">Tehnika pēc noklusējuma</span><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:36px"><span class="chip" style="background:var(--surf)">${esc(J(o.dati).tehnika || 'Traktors')}</span><a href="/sh/#ml" target="_top" style="font-size:13px">Labot Mājas lietā</a></div></div>`,
-  bind: () => {}, read: (s, o) => J(o.dati) };
+const OBJX = { fields: (o) => `<div class="f"><span class="lb">Tehnika pēc noklusējuma</span><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:36px"><span class="chip" style="background:var(--surf)">${esc(J(o.dati).tehnika || 'Traktors')}</span><a href="/sh/#ml" target="_top" style="font-size:13px">Labot Mājas lietā</a></div></div>
+    <div class="f"><label for="eH">Stundas pie 15 cm sniega (cik aizņēma pagājušajā ziemā)</label><input id="eH" type="text" inputmode="decimal" maxlength="5" placeholder="Piem. 3" value="${+J(o.dati).stundas || hOf(o.piezime) || ''}"></div>`,
+  bind: () => {}, read: (s, o) => { const h = Math.round(Math.max(0, Math.min(48, +String(s.querySelector('#eH').value).replace(',', '.') || 0)) * 4) / 4; return Object.assign(J(o.dati), { stundas: h || undefined }); } };
 
 /* ---------- Objekti ---------- */
 function drawObjs(v) {
@@ -914,7 +916,7 @@ function editObj(o) {
       : `<div class="row2"><div class="f"><label for="eQ">${esc(APP.qtyL)}</label><input id="eQ" type="number" min="0" step="1" inputmode="numeric" value="${o.qty || ''}" placeholder="${esc(APP.qtyPh)}"></div>
       <div class="f"><label for="eInt">Ik cik dienām</label><input id="eInt" type="number" min="1" max="${APP.maxInt}" inputmode="numeric" value="${intOf(o)}"></div></div>`}
     ${crewField(o.brigade)}${veidiField(o.veidi)}${OBJX.fields(o)}
-    <div class="f"><label for="eNote">${SNOW ? 'Sniega piezīme (laiks)' : 'Piezīme izpildītājam'}</label><input id="eNote" value="${esc(o.piezime || '')}" placeholder="${esc(APP.notePh)}"></div>
+    <div class="f"><label for="eNote">${SNOW ? 'Sniega piezīme' : 'Piezīme izpildītājam'}</label><input id="eNote" value="${esc(o.piezime || '')}" placeholder="${esc(APP.notePh)}"></div>
     <div class="checks f"><label><input type="checkbox" id="eAct" ${o.aktivs === 0 || (o.aktivs == null && SNOW) ? '' : 'checked'}> ${esc(APP.actL)}</label></div>
     <p style="margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink2)">Adrese, vadītājs, piekļuve un pakalpojumi tiek laboti tikai Mājas lietā.</p>
     <div class="acts" style="grid-template-columns:1fr"><button class="btn-dk" id="eSave">Saglabāt</button></div>`);
@@ -938,7 +940,7 @@ function editGroup(g) {
 }
 
 /* ---------- Karte (OpenStreetMap) ---------- */
-function leaflet() {
+function loadLeaflet() {
   if (window.L) return Promise.resolve();
   return new Promise((res, rej) => { const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(c);
     const j = document.createElement('script'); j.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; j.onload = res; j.onerror = () => rej(new Error('Karte neielādējās')); document.head.appendChild(j); });
@@ -960,7 +962,7 @@ async function drawMap(v) {
   v.querySelector('.list').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) return openVisit(b.dataset.v); const r = e.target.closest('[data-mr]'); if (r) { S.mrt = S.mrt === r.dataset.mr ? '' : r.dataset.mr; drawMap(v); } };
   const ms = $('mRt'); if (ms) ms.onchange = () => { S.mrt = ms.value; drawMap(v); };
   const g = $('mGeo'); if (g) g.onclick = async () => { busy(g, 'Meklē… (~15 s)'); try { const r = await api('geo'); toast('Atrastas ' + r.found + (r.left ? ' · vēl ' + r.left + ' — spiediet vēlreiz' : '')); await load(); } catch (err) { toast(err.message, 'err'); unbusy(g); } };
-  try { await leaflet(); } catch (err) { $('map').innerHTML = `<div class="empty">${esc(err.message)}</div>`; return; }
+  try { await loadLeaflet(); } catch (err) { $('map').innerHTML = `<div class="empty">${esc(err.message)}</div>`; return; }
   if (S.map) { S.map.remove(); S.map = null; }
   const m = S.map = L.map('map', { zoomControl: true, attributionControl: true });
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m);
