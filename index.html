@@ -239,6 +239,29 @@ details.u-card summary{list-style:none}details.u-card summary::-webkit-details-m
 .toast{border-radius:12px;bottom:calc(96px + env(safe-area-inset-bottom))}
 .gate .card{border:1px solid var(--u-line)}
 #offBar{margin:0}
+/* Maršrutu tāfele */
+@media(min-width:1200px){html.rb-wide #vApp .u-wrap{max-width:1500px}}
+.rbar{display:flex;flex-direction:column;gap:10px}.rbacts .u-btn{min-height:52px;font-size:16px}
+.rbtool{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:700 14px/1.35 var(--u-font);color:var(--u-ink-3)}
+.rbtb{display:flex;gap:16px}.rbtb .lnk{font-size:15px;min-height:40px}.rbtb .lnk.on{background:var(--u-brand);color:#fff;border-radius:10px;padding:0 14px}
+.rb{display:flex;flex-direction:column;gap:10px}
+@media(min-width:700px){.rb{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));align-items:start}}
+.rbc{background:var(--u-surf);border:1px solid var(--u-line);border-radius:16px;overflow:hidden;min-width:0}
+.rbh{display:flex;align-items:stretch;border-bottom:1px solid var(--u-line)}.rbc.shut .rbh{border-bottom:0}.rbc.shut .rbl{display:none}
+.rbhb{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:12px 4px 12px 14px;border:0;background:none;text-align:left;color:inherit;font-family:var(--u-font);cursor:pointer}
+.rbn{display:flex;align-items:center;gap:8px;min-width:0}.rbn i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--rc)}.rbn b{font:800 17px/1.25 var(--u-font);overflow-wrap:anywhere}
+.rbhb small{font:600 13px/1.3 var(--u-font);color:var(--u-ink-3)}.rbhb small:empty{display:none}
+.rbp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:800 15px/1.2 var(--u-font)}.rbp>span:first-child{margin-right:auto}
+.rbbar{display:block;height:6px;border-radius:3px;background:var(--u-seg);overflow:hidden}.rbbar i{display:block;height:100%;background:var(--u-brand);border-radius:3px}
+.rbgo{flex:none;width:44px;border:0;background:none;color:var(--u-ink-3);cursor:pointer;display:grid;place-items:center}
+.rbi{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px 8px 14px;border:0;border-top:1px solid var(--u-line);background:none;text-align:left;color:inherit;font-family:var(--u-font);cursor:pointer}
+.rbl .rbi:first-child{border-top:0}.rbi .u-num{width:28px;height:28px;font-size:13px}.rbi .u-num svg{width:15px;height:15px}
+.rbt{flex:1;min-width:0}.rbt b{display:block;font:700 15px/1.3 var(--u-font);overflow-wrap:anywhere}.rbt small{display:block;font:800 12px/1.3 var(--u-font);color:var(--u-info)}
+.rbi .u-badge{max-width:48%;white-space:normal;text-align:right;display:inline-flex;align-items:center;gap:4px}.rbi .u-badge svg{flex:none}
+.rbi.cur{background:var(--u-info-bg);box-shadow:inset 4px 0 0 var(--u-info)}.rbi.s-done .rbt b{color:var(--u-ink-3)}
+.rb.rbe .rbi{cursor:grab;-webkit-user-select:none;user-select:none}.rb.dragging .rbc{opacity:.6}.rb.dragging .rbc.over{opacity:1;outline:2px dashed var(--u-brand);outline-offset:-2px}
+.rbi.src{opacity:.3}.rbi.bghost{width:280px;border:1px solid var(--u-line);border-radius:12px;background:var(--u-surf)}
+
 #vApp .u-copy{padding:8px 0 4px}
 @media(min-width:900px){#vApp .u-wrap{padding-top:24px}.umore{top:20px;right:28px}}
 </style>
@@ -590,8 +613,8 @@ function offBar() {
   const g = $('qGo'); if (g) g.onclick = flushQ;
 }
 /* Dzīvais režīms: aktīva izsaukuma laikā ik minūti atjauno Maršrutu un Karti (ne tad, kad atvērts logs) */
-setInterval(() => { if (!S.D || document.hidden || $('sheetBg') || busyScr() || !navigator.onLine || ['map', 'today'].indexOf(S.tab) === -1) return;
-  if (!S.D.calls.some(c => c.statuss === 'aktivs')) return; S.mapLive = S.tab === 'map'; load().catch(() => { S.mapLive = false; }); }, 60000);
+setInterval(() => { if (!S.D || document.hidden || $('sheetBg') || busyScr() || S.rbEdit || S.scr || !navigator.onLine || ['map', 'today'].indexOf(S.tab) === -1) return;
+  if (!S.D.calls.some(c => c.statuss === 'aktivs')) return; S.mapLive = S.tab === 'map'; load().catch(() => { S.mapLive = false; }); }, 30000);
 async function load() {
   const t = S.D ? S.D.today : '';
   let r; try { r = await api('boot', t ? { from: addDays(t, -7), to: addDays(t, 35) } : {}); S.off = 0; try { ls.set(BOOTK, JSON.stringify({ t: Date.now(), r })); } catch (e) {} }
@@ -771,12 +794,12 @@ async function moveObj(an, to) {
 }
 (function boardDnD() {
   let st = null;
-  const end = () => { if (!st) return; clearTimeout(st.timer); if (st.ghost) st.ghost.remove(); st.el.classList.remove('src'); const bd = $('board'); if (bd) { bd.classList.remove('dragging'); bd.querySelectorAll('.over').forEach(x => x.classList.remove('over')); } cancelAnimationFrame(st.raf); st = null; };
+  const end = () => { if (!st) return; clearTimeout(st.timer); if (st.ghost) st.ghost.remove(); st.el.classList.remove('src'); const bd = $('board'); if (bd) { bd.classList.remove('dragging'); bd.querySelectorAll('.src').forEach(x => x.classList.remove('src')); bd.querySelectorAll('.over').forEach(x => x.classList.remove('over')); } cancelAnimationFrame(st.raf); st = null; };
   const place = () => { st.ghost.style.left = st.x + 'px'; st.ghost.style.top = st.y + 'px'; };
   const hit = () => { const t = document.elementFromPoint(st.x, st.y)?.closest('#board [data-drop]'); if (t !== st.over) { if (st.over) st.over.classList.remove('over'); st.over = t || null; if (t && t.dataset.drop !== st.from) t.classList.add('over'); } };
   const startDrag = () => { st.drag = true; st.el.classList.add('src'); $('board').classList.add('dragging'); const g = st.el.cloneNode(true); g.classList.add('bghost'); g.classList.remove('src'); document.body.appendChild(g); st.ghost = g; place(); if (navigator.vibrate) navigator.vibrate(15);
     const scroll = () => { if (!st) return; const h = innerHeight; if (st.y < 90) scrollBy(0, -Math.ceil((90 - st.y) / 6)); else if (st.y > h - 110) scrollBy(0, Math.ceil((st.y - h + 110) / 6)); hit(); st.raf = requestAnimationFrame(scroll); }; st.raf = requestAnimationFrame(scroll); };
-  document.addEventListener('pointerdown', (e) => { const el = e.target.closest('#board .bj'); if (!el || e.button > 0 || !can('vaditajs')) return; if (el.dataset.v) { const x = S.D.visits.find(y => y.id === el.dataset.v); if (!x || x.statuss !== 'plan' || x.sakums) return; }
+  document.addEventListener('pointerdown', (e) => { const el = e.target.closest('#board .bj, #board.rbe .rbi'); if (!el || e.button > 0 || !can('vaditajs')) return; if (el.dataset.v) { const x = S.D.visits.find(y => y.id === el.dataset.v); if (!x || x.statuss !== 'plan' || x.sakums) return; }
     end(); st = { el, an: el.dataset.ba, from: el.dataset.from, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, pid: e.pointerId, drag: false }; st.timer = setTimeout(() => st && startDrag(), e.pointerType === 'mouse' ? 150 : 300); });
   document.addEventListener('pointermove', (e) => { if (!st || e.pointerId !== st.pid) return; st.x = e.clientX; st.y = e.clientY;
     if (!st.drag) { if (Math.hypot(st.x - st.x0, st.y - st.y0) > 9) { if (e.pointerType === 'mouse') { clearTimeout(st.timer); startDrag(); } else end(); } return; } e.preventDefault(); place(); hit(); }, { passive: false });
@@ -784,7 +807,7 @@ async function moveObj(an, to) {
   document.addEventListener('pointerup', (e) => { if (!st || e.pointerId !== st.pid) return; const s = st, to = s.drag && s.over ? s.over.dataset.drop : null; end();
     if (s.drag) { S.dragged = true; setTimeout(() => { S.dragged = false; }, 50); if (to && to !== s.from) moveObj(s.an, to); } });
   document.addEventListener('pointercancel', () => end());
-  document.addEventListener('contextmenu', (e) => { if (e.target.closest('#board .bj')) e.preventDefault(); });
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest('#board .bj, #board.rbe .rbi')) e.preventDefault(); });
 })();
 /* F-sniegs(3): maršruta secība — vilkšana sarakstā vai pogas ↑↓ (pieejamība); saglabā objekta secību (seq) un aktīvajā izsaukumā */
 function orderSheet(k, xs) {
@@ -1130,15 +1153,74 @@ function draw() { const r = draw0(); const t0 = () => ruDom($('vApp')); t0(); if
 const SCR = {};
 function draw0() {
   if (!S.D) return; const v = $('view'), s = S.scr, bk = $('uBack');
-  S.scrMenu = null; $('hdMain').hidden = !!s; $('btnMore').hidden = false;
+  S.scrMenu = null; $('hdMain').hidden = !!s; $('btnMore').hidden = false; document.documentElement.classList.remove('rb-wide');
   document.documentElement.classList.toggle('scr-w', !!s && /^(visit|cant|next|rules)$/.test(s.k));   // formu ekrāni uz balta fona (Figma 10.2–10.4, 10.9)
   if (s) { bk.hidden = !!s.nb; bk.querySelector('span').textContent = s.bl || 'Atpakaļ'; if (SCR[s.k]) return SCR[s.k](v, s); S.scr = null; }
   bk.hidden = inFrame; bk.querySelector('span').textContent = 'Lietotnes'; $('hdMain').hidden = false;
   if (S.tab === 'month') return drawCalls(v);
   if (S.tab === 'objs') return drawObjs(v);
   if (S.tab === 'map') return drawMap(v);
-  return isMgr() ? callBody(v, curCall(), false) : drawMine(v);
+  return isMgr() ? drawRb(v) : drawMine(v);
 }
+/* ---------- Maršrutu tāfele (vadītāja galvenais skats): katrs maršruts = kolonna ar visiem objektiem fiksētā secībā un stadiju.
+   Telefonā maršruti viens zem otra ar sakļaušanu, datorā kolonnas blakus. Pārvilkšana starp maršrutiem — tikai «Labot maršrutus» režīmā. ---------- */
+const CAMI = SV('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 14);
+const RB_PH = () => matchMedia('(max-width:699px)').matches;
+function rbStage(x, c, cur) {
+  if (!x) return [c && c.statuss === 'aktivs' ? L3('Nav izsaukumā', 'Не в вызове', 'Not in call-out') : L3('Gaida izsaukumu', 'Ждёт вызова', 'Awaiting call-out'), '', ''];
+  const d = J(x.dati);
+  if (x.statuss === 'done') return [(x.pending ? L3('Gaida internetu', 'Ждёт интернета', 'Waiting for internet') : L3('Notīrīts ', 'Очищено ', 'Cleared ') + (x.laiks || '')), 'ok', 'done', !!(x.foto || x.pending)];
+  if (x.statuss === 'cant') return [L3('Nevar: ', 'Нельзя: ', 'Can’t: ') + ruS(String(x.iemesls || '').replace(/ · gaida internetu$/, '')), 'bad', 'cant'];
+  if (x.sakums) return [L3('Tīra no ', 'Убирает с ', 'Clearing since ') + x.sakums, 'warn', 'tira'];
+  if (d.brauc) return [L3('Brauc', 'Едет', 'Driving') + ' · ' + d.brauc, 'info', 'brauc'];
+  return [L3('Gaida', 'Ждёт', 'Waiting'), '', 'gaida'];
+}
+function drawRb(v) {
+  const D = S.D, c = curCall(), cr = crewsOf(c), R = routes(), own = D.own || {}, M = can('vaditajs'), live = !!c && c.statuss === 'aktivs', ph = RB_PH();
+  const vs = c ? D.visits.filter(x => x.izs === c.id) : [], useV = vs.length > 0;
+  $('hdSub').textContent = roleL(); document.documentElement.classList.add('rb-wide');
+  const keys = [...new Set(R.filter(r => r.objs.length || r.k !== KB).map(r => r.k).concat(Object.keys(cr)))].filter(k => k !== KB || S.rbEdit || (cr[k] || []).length || (R.find(r => r.k === k) || {}).objs.length)
+    .sort((a, b) => (a === KB) - (b === KB) || a.localeCompare(b, 'lv', { numeric: true }));
+  const col = {}; R.forEach(r => col[r.k] = r.col);
+  S.rbOpen = S.rbOpen || {};
+  const cols = keys.map(k => {
+    const xs = useV ? (cr[k] || []) : [], objs = (R.find(r => r.k === k) || { objs: [] }).objs, items = xs.length ? xs : objs;
+    const dn = xs.filter(x => x.statuss === 'done').length, ct = xs.filter(x => x.statuss === 'cant').length, cl = xs.filter(x => { const q = clOf(x.id); return q && q.statuss === 'atverta'; }).length;
+    const started = xs.some(x => x.sakums || J(x.dati).brauc || !open_(x)), allDone = xs.length && xs.every(x => !open_(x));
+    const cur = live && xs.length ? xs.find(x => open_(x) && !x.pending) : null, lg = lagOf(c, xs);
+    const open = !ph || S.rbOpen[k] !== false;   // visas adreses redzamas uzreiz (kā vecajā tāfelē); sakļaut — tikai pēc izvēles
+    const prob = ct + cl, st = !xs.length ? '' : allDone ? badge('ok', L3('Gatavs', 'Готово', 'Done')) : lg ? badge('warn', L3('Atpaliek ~', 'Отстаёт ~', 'Behind ~') + lg + L3(' min', ' мин', ' min')) : started ? badge('info', L3('Notiek', 'Идёт', 'In progress')) : badge('', L3('Nav sācis', 'Не начал', 'Not started'));
+    const rows = items.map((it, i) => { const x = xs.length ? it : null, o = x ? (S.objBy[x.anorm] || {}) : it, [t, bc, sk, foto] = rbStage(x, c, cur);
+      return `<button type="button" class="rbi s-${sk || 'n'}${x && x === cur ? ' cur' : ''}" ${x ? `data-v="${esc(x.id)}"` : `data-oa="${esc(o.anorm)}"`} data-ba="${esc(o.anorm)}" data-from="${esc(k)}"><span class="u-num${sk === 'done' ? ' done' : sk === 'cant' ? ' bad' : ''}">${sk === 'done' ? NI.check : i + 1}</span><span class="rbt"><b>${esc(o.adrese)}</b>${x && x === cur ? `<small>${esc(L3('Tagad', 'Сейчас', 'Now'))}</small>` : ''}</span><span class="u-badge ${bc}">${foto ? CAMI : ''}${esc(t)}</span></button>`; }).join('');
+    return `<section class="rbc${open ? '' : ' shut'}" data-drop="${esc(k)}" style="--rc:${col[k] || '#8a948f'}">
+      <div class="rbh"><button type="button" class="rbhb" data-tg="${esc(k)}" aria-expanded="${open}"><span class="rbn"><i></i><b>${esc(ruS(k))}</b></span><small>${esc([own[k], xs.length ? '' : OBJN(objs.length)].filter(Boolean).join(' · ') || (k === KB ? '' : L3('traktorists', 'тракторист', 'tractor driver')))}</small>
+        ${xs.length ? `<span class="rbp"><span>${esc(dn + ' ' + L3('no', 'из', 'of') + ' ' + xs.length)}</span>${prob ? badge('bad', PLN(prob, ['problēma', 'problēmas'], ['проблема', 'проблемы', 'проблем'], ['problem', 'problems'])) : ''}${st}</span><span class="rbbar"><i style="width:${Math.round(dn / xs.length * 100)}%"></i></span>` : ''}</button>
+        <button type="button" class="rbgo" data-rgo="${esc(k)}" aria-label="${esc(L3('Atvērt maršrutu', 'Открыть маршрут', 'Open route'))}">${NI.chev}</button></div>
+      <div class="rbl">${rows || `<div class="u-empty">${esc(L3('Nav adrešu', 'Нет адресов', 'No addresses'))}</div>`}</div></section>`; }).join('');
+  const tot = vs.length, tdn = vs.filter(x => x.statuss === 'done').length, tct = vs.filter(x => x.statuss === 'cant').length;
+  const w0 = wx(D.today).s, w1 = wx(addDays(D.today, 1)).s;
+  const fc = L3('Prognoze: šodien ', 'Прогноз: сегодня ', 'Forecast: today ') + nf1(w0) + CM() + L3(', rīt ', ', завтра ', ', tomorrow ') + nf1(w1) + CM();
+  const wait = !c || c.statuss === 'beigts' || c.statuss === 'atcelts';
+  let bar = wait ? note('', esc(L3('Gaida izsaukumu', 'Ждёт вызова', 'Awaiting call-out') + ' · ' + fc)) : callNote(c), acts = '';
+  if (M && c && c.statuss === 'gaida') acts = btn('cCancel', 'line', NI.x, L3('Atcelt', 'Отменить', 'Cancel')) + btn('cOk', 'green', NI.ok, L3('Apstiprināt', 'Подтвердить', 'Approve'));
+  else if (M && live) acts = btn('cRep', 'line', NI.doc, L3('Atskaite', 'Отчёт', 'Report')) + btn('cFin', '', NI.ok, L3('Pabeigt izsaukumu', 'Завершить вызов', 'Finish call-out'));
+  if (M && !(c && (c.statuss === 'gaida' || (live && c.datums === D.today)))) acts += btn('cNew', live ? 'line' : '', NI.plus, L3('Izsaukt tīrīšanu tagad', 'Вызвать уборку сейчас', 'Call out clearing now'));
+  const old = $('board'), sl = old ? old.scrollLeft : 0;
+  v.innerHTML = `${claimNote()}<div class="rbar">${bar}${acts ? `<div class="u-btns rbacts">${acts}</div>` : ''}</div>
+    <div class="rbtool"><span>${tot ? esc(L3('Notīrīti ', 'Очищено ', 'Cleared ') + tdn + ' ' + L3('no', 'из', 'of') + ' ' + tot + (tct ? ' · ' + L3('nevar ', 'нельзя ', 'can’t ') + tct : '') + (live ? ' · ' + L3('atjaunojas pats', 'обновляется само', 'updates itself') : '')) : esc(PLN(keys.length, ['maršruts', 'maršruti'], ['маршрут', 'маршрута', 'маршрутов'], ['route', 'routes']))}</span>
+      <span class="rbtb">${ph ? `<button type="button" class="lnk" id="rbAll">${esc(keys.some(k => S.rbOpen[k] !== false && !(S.rbOpen[k] == null && !v.querySelector)) && Object.values(S.rbOpen).some(Boolean) ? L3('Sakļaut visus', 'Свернуть все', 'Collapse all') : L3('Izvērst visus', 'Развернуть все', 'Expand all'))}</button>` : ''}${M ? `<button type="button" class="lnk${S.rbEdit ? ' on' : ''}" id="rbEd">${esc(S.rbEdit ? L3('Gatavs', 'Готово', 'Done') : L3('Labot maršrutus', 'Изменить маршруты', 'Edit routes'))}</button>` : ''}</span></div>
+    ${S.rbEdit ? note('warn', esc(L3('Turiet un velciet adresi uz citu maršrutu. Secību maina maršruta ekrānā (›) → ⋯ → Secība.', 'Удерживайте и перетащите адрес в другой маршрут. Порядок меняется на экране маршрута (›) → ⋯ → Порядок.', 'Hold and drag an address to another route. Change the order on the route screen (›) → ⋯ → Order.'))) : ''}
+    <div class="rb${S.rbEdit ? ' rbe' : ''}" id="board">${cols || empty(L3('Maršrutu nav — pievienojiet objektus cilnē «Objekti».', 'Маршрутов нет — добавьте объекты во вкладке «Объекты».', 'No routes — add properties in the «Properties» tab.'))}</div>`;
+  const bd = $('board'); bd.scrollLeft = sl;
+  bd.onclick = (e) => { if (S.dragged) return; const tg = e.target.closest('[data-tg]'); if (tg) { if (!RB_PH()) return go({ k: 'route', rt: tg.dataset.tg, call: useV ? c.id : '' }); const k = tg.dataset.tg, s = tg.closest('.rbc'); S.rbOpen[k] = s.classList.contains('shut'); s.classList.toggle('shut', !S.rbOpen[k]); tg.setAttribute('aria-expanded', S.rbOpen[k]); return; }
+    const g = e.target.closest('[data-rgo]'); if (g) return go({ k: 'route', rt: g.dataset.rgo, call: useV ? c.id : '' });
+    const it = e.target.closest('.rbi'); if (it) return it.dataset.v ? go({ k: 'visit', id: it.dataset.v }) : go({ k: 'obj', a: it.dataset.oa }); };
+  const ea = $('rbAll'); if (ea) { const anyOpen = [...bd.querySelectorAll('.rbc')].some(s => !s.classList.contains('shut')); ea.textContent = anyOpen ? L3('Sakļaut visus', 'Свернуть все', 'Collapse all') : L3('Izvērst visus', 'Развернуть все', 'Expand all');
+    ea.onclick = () => { keys.forEach(k => S.rbOpen[k] = !anyOpen); draw(); }; }
+  const ed = $('rbEd'); if (ed) ed.onclick = () => { S.rbEdit = !S.rbEdit; if (S.rbEdit) keys.forEach(k => { if (S.rbOpen[k] == null) S.rbOpen[k] = true; }); draw(); };
+  bindCall(v, c);
+}
+
 
 /* ---------- ⋯ izvēlne ---------- */
 function menuSheet(title, items, top) {
@@ -1157,7 +1239,6 @@ function mainMenu() {
   const s = menuSheet(L3('Izvēlne', 'Меню', 'Menu'), [
     mine.length && R.find(r => r.k === (S.rt || mine[0])) ? ['Viss maršruts · Google Maps', () => { const r = R.find(z => z.k === (S.rt || mine[0])); const c = curCall(), xs = (crewsOf(c)[r.k] || []).filter(open_); window.open(routeUrl(xs.length ? xs : r.objs), '_blank', 'noopener'); }] : null,
     M ? ['Jauns maršruts', () => rtSheet('')] : null,
-    M ? ['Maršrutu tāfele', () => go({ k: 'board' }), 'Pārvietot adreses starp maršrutiem'] : null,
     M ? ['Atskaite', () => reportSheet()] : null,
     M ? ['Žurnāls', () => logSheet()] : null,
     can('admin') ? ['Noteikumi', () => go({ k: 'rules', bl: 'Sniega tīrīšana' }), 'Kad izsaukt un ko prasīt'] : null,
