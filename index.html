@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://vaitkevix.cloud/sh/ui/sh-ui.css?v=1">
 <!-- SH | Sniega tīrīšana — Sniega tīrīšanas izsaukumi pēc prognozes vai vadītāja, traktoristu maršruti, sākums/beigas, bildes. © VAITKEVIX -->
 <style>
 :root{--r-base:14px;--r-xs:calc(var(--r-base)*.5);--r-sm:calc(var(--r-base)*.72);--r-md:var(--r-base);--r-lg:calc(var(--r-base)*1.43);--r-xl:calc(var(--r-base)*2);--r-pill:999px}/*SH rādiusi: maini --r-base*/
@@ -184,6 +185,63 @@ button,.chip,.tab{-webkit-user-select:none;user-select:none;touch-action:manipul
 .gpw{display:block;margin:0 auto 10px;border:0;background:none;color:var(--ink3);font-weight:700;font-size:13px;min-height:44px;text-decoration:underline}
 @media (max-width:600px){.navb .pill,.nx .pill,.acts button,.pill.big{min-height:56px;font-size:16px}#why button{min-height:52px}}
 </style>
+<style id="u-sniegs">/* Figma «Portāls v2» sadaļa 10 — vienotais izskats (sh-ui.css) + vecās lapas (sheet) tajās pašās krāsās */
+:root,:root[data-theme="dark"]{--bg:var(--u-bg);--surf:var(--u-surf);--surf2:var(--u-field);--ink:var(--u-ink);--ink2:var(--u-ink-3);--ink3:var(--u-ink-3);--dark:var(--u-dark);--ondark:var(--u-on-dark);
+  --mint:var(--u-ok-bg);--sand:var(--u-warn-bg);--sky:var(--u-info-bg);--rose:var(--u-bad-bg);--ok:var(--u-ok);--warn:var(--u-warn);--bad:var(--u-bad);--r-base:12px;--r-xl:16px;--r-lg:12px;--r-md:12px;--r-pill:12px}
+html,body{background:var(--u-bg)}
+html.scr-w,html.scr-w body,html.scr-w .u-app{background:var(--u-surf)}html.scr-w .u-foot{background:linear-gradient(transparent,var(--u-surf) 30%)}
+#vApp .u-wrap{position:relative;min-height:100vh;min-height:100dvh;padding-top:calc(10px + env(safe-area-inset-top))}
+.hdm{display:flex;flex-direction:column;gap:14px}
+.umore{position:absolute;top:calc(4px + env(safe-area-inset-top));right:10px;z-index:6;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--u-ink);display:grid;place-items:center;cursor:pointer}
+.umore:hover{background:var(--u-seg)}
+#uBack:not([hidden])~.hdm .u-head{margin-top:0}
+.u-head .ht{flex:1;min-width:0;padding-right:40px}.u-head h1{overflow-wrap:anywhere}
+.u-back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:calc(100vw - 110px)}
+.uv{display:flex;flex-direction:column;gap:14px;flex:1}
+.u-h1{overflow-wrap:anywhere}.u-h2{margin:0;font:800 26px/1.2 var(--u-font);letter-spacing:-.02em}
+.u-note{text-align:left;border:0;width:100%;font-family:var(--u-font)}button.u-note{cursor:pointer}.u-note>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.u-row .u-t b{overflow-wrap:anywhere}.u-row.off{opacity:.55}
+.u-num svg{width:18px;height:18px}.u-num.bad{background:var(--u-bad-bg);border-color:transparent;color:var(--u-bad)}
+.u-empty{padding:22px 4px;text-align:center;font:700 15px/1.4 var(--u-font);color:var(--u-ink-3)}
+.u-mut{font:600 14px/1.4 var(--u-font);color:var(--u-ink-3)}
+.u-cap0{margin:0 0 10px;font:800 13px/1.3 var(--u-font);color:var(--u-ink-3)}
+.sgx{overflow-x:auto;scrollbar-width:none}.sgx::-webkit-scrollbar{display:none}.sgx button{flex:1 0 auto;min-width:86px;padding:0 12px;white-space:nowrap}
+.u-srch{position:relative;display:block}.u-srch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--u-ink-3);pointer-events:none}
+.u-srch .u-input{min-height:52px;padding-left:46px;background:var(--u-surf);font-weight:600}
+.lnk{border:0;background:none;padding:0;color:var(--u-brand);font:800 inherit/inherit var(--u-font);font-size:inherit;cursor:pointer;text-decoration:none}
+.u-note .lnk{flex:none;font-size:14px;min-height:32px;padding:0 4px}
+.u-kv .lnk{font:800 16px/1.3 var(--u-font)}.u-kv.acc b{text-align:left;font-size:17px;line-height:1.5}
+.u-kv span{flex:none}.u-kv b{min-width:0;overflow-wrap:anywhere}
+.u-photo .phl{position:relative;z-index:2;display:flex;align-items:center;gap:10px}.u-photo.has::after{content:'';position:absolute;inset:0;background:rgba(10,20,16,.35)}
+.vph{display:flex;flex-direction:column;gap:8px}.phx{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.phx .ph{width:60px;height:60px;border-radius:10px;background:center/cover no-repeat var(--u-field);position:relative}
+.phx .ph button{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:16px;line-height:1}
+.phx .lnk{font-size:15px;min-height:44px;padding:0 6px}
+.thumbs{flex-wrap:wrap}.thumbs img{width:88px;height:88px;border-radius:10px}
+.nx-sp{flex:1 1 0;min-height:16px;max-height:160px}
+.nxb small{overflow-wrap:anywhere}.nxb b.g{color:var(--u-brand);font-size:40px}.nxb b.w{color:var(--u-warn);font-size:40px}.nxb p{margin:6px 0 0;font:600 14px/1.35 var(--u-font);color:var(--u-ink-3)}
+.mapc{height:470px;border-radius:16px;overflow:hidden;background:#e4ebe6;border:1px solid var(--u-line)}@media(min-width:900px){.mapc{height:min(64vh,640px)}}
+.cap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font:800 13px/1.4 var(--u-font);color:var(--u-ink-3)}
+.msel{min-height:44px;border:1px solid var(--u-line);border-radius:12px;background:var(--u-surf);color:var(--u-ink);font:700 15px var(--u-font);padding:0 10px;max-width:100%}
+.u-foot .u-btn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u-btns>.u-btn{min-width:0}
+.u-chip{font-family:var(--u-font)}
+details.u-card summary{list-style:none}details.u-card summary::-webkit-details-marker{display:none}
+#chkHost .card{background:var(--u-surf);border:1px solid var(--u-line)}
+/* vecās lapas (sheet) un pogas — Figma krāsas, r12, bez melnām kapsulām */
+.sheet{background:var(--u-bg);border-radius:16px 16px 0 0;font-family:var(--u-font)}@media(min-width:700px){.sheet{border-radius:16px}}
+.sheet .u-card.mnu .u-row b{font-size:16px}.sheet .u-seg button{font-family:var(--u-font)}
+.pill{border-radius:12px;border:1px solid var(--u-line);font-family:var(--u-font)}.pill.dk{border-color:var(--u-dark)}
+.seg{border-radius:12px;background:var(--u-seg);padding:4px}.seg button{border-radius:10px}.seg button.on{background:var(--u-surf);color:var(--u-ink);box-shadow:0 1px 2px rgba(16,32,26,.08)}
+.chips button{border-radius:12px;border:1px solid var(--u-line)}.chips button.on{background:var(--u-dark);color:var(--u-on-dark)}
+.card{border-radius:16px}.f input,.f select,.f textarea{border-radius:12px;border:1px solid var(--u-line);background:var(--u-field)}
+.btn-dk,.btn-lt,.btn-rose,.acts button{border-radius:12px}.btn-lt{border:1px solid var(--u-line)}
+.toast{border-radius:12px;bottom:calc(96px + env(safe-area-inset-bottom))}
+.gate .card{border:1px solid var(--u-line)}
+#offBar{margin:0}
+#vApp .u-copy{padding:8px 0 4px}
+@media(min-width:900px){#vApp .u-wrap{padding-top:24px}.umore{top:20px;right:28px}}
+</style>
 </head>
 <body>
 <section class="gate" id="vGate" hidden>
@@ -198,20 +256,18 @@ button,.chip,.tab{-webkit-user-select:none;user-select:none;touch-action:manipul
   </form>
 </section>
 
-<main class="wrap" id="vApp" hidden>
-  <header class="top">
-    <span class="lg" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V10h7l2 3h5v4"/><path d="M12 10V6h3l2 7"/><circle cx="8" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/><path d="M10 17.5h4.5"/><path d="M2.5 9.5v9"/></svg></span>
-    <div class="t"><b class="bn">Sniega tīrīšana</b><small id="hdSub">Traktoristu maršruti</small></div>
-    <button class="ib" id="btnHelp" aria-label="Palīdzība un pamācība" title="Palīdzība un pamācība"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg></button>
-    <button class="ib" id="btnTheme" aria-label="Tumšais režīms"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
-    <button class="ib" id="btnRefresh" aria-label="Atjaunot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
-    <button class="ib dk" id="btnMe" aria-label="Profils">··</button>
-  </header>
-  <div class="ptrow"><h1 class="pt" id="hdTitle">Šodien</h1><button type="button" class="pill lgb" id="btnLang" aria-label="Русский язык">RU</button></div>
-  <div id="view"></div>
-  <p class="copy">© VAITKEVIX</p>
+<main class="u-app" id="vApp" hidden>
+ <div class="u-wrap" id="uWrap">
+  <button type="button" class="u-back" id="uBack" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Lietotnes</span></button>
+  <button type="button" class="umore" id="btnMore" aria-label="Izvēlne" title="Izvēlne"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+  <div class="hdm" id="hdMain">
+   <div class="u-head"><span class="u-tile" data-app="sniegs" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17V10h7l2 3h5v4"/><path d="M12 10V6h3l2 7"/><circle cx="8" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/><path d="M10 17.5h4.5"/><path d="M2.5 9.5v9"/></svg></span><div class="ht"><h1 id="hdTitle">Sniega tīrīšana</h1><p id="hdSub"></p></div></div>
+   <nav class="u-tabs" id="tabs" role="tablist" hidden></nav>
+  </div>
+  <div id="view" class="uv"></div>
+  <p class="u-copy">© VAITKEVIX</p>
+ </div>
 </main>
-<nav class="tabs" id="tabs" hidden></nav>
 
 <script src="https://vaitkevix.cloud/sh/ui/sh-i18n.js?v=1"></script>
 <script>
@@ -224,7 +280,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
 const S = { pin: ls.get(PINK) || '', tab: 'today', day: '', ym: '', month: null, q: '', grp: '', D: null, call: '' };
-const ROLE = { admin: 'Administrators', vaditajs: 'Pieteicējs', izpilditajs: 'Izpildītājs', skatitajs: 'Skatītājs' };
+const ROLE = { admin: 'Administrators', vaditajs: 'Vadītājs', izpilditajs: 'Izpildītājs', skatitajs: 'Skatītājs' };
 const APP_T = () => L3('Sniega tīrīšana', 'Уборка снега', 'Snow clearing');
 const addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const dow = (d) => { const w = new Date(d + 'T12:00:00Z').getUTCDay(); return w === 0 ? 7 : w; };
@@ -440,7 +496,6 @@ function syncLang() {
   TXMO.disconnect(); ruDom(document.body); TXMO.observe(document.body, TXOPT);
 }
 function relang() { syncLang(); if (S.D) { $('hdSub').textContent = S.D.me.name + ' · ' + (ROLE[S.D.me.role] || S.D.me.role); drawTabs(); draw(); } }
-$('btnLang').onclick = () => { const nx = { lv: 'ru', ru: 'en', en: 'lv' }[LG()]; if (window.SHI) SHI.set(nx); else { ls.set('sh_lang', nx); relang(); } };
 if (window.SHI) SHI.on(relang); else addEventListener('storage', (e) => { if (e.key === 'sh_lang') relang(); });
 syncLang();
 
@@ -529,51 +584,39 @@ async function applyQ(r) {
     if (x.action === 'cant') { v.statuss = 'cant'; v.iemesls = (x.data.iemesls || '') + ' · gaida internetu'; v.pending = 1; } });
 }
 function offBar() {
-  let b = $('offBar'); if (!b) { b = document.createElement('div'); b.id = 'offBar'; b.style.cssText = 'margin:0 0 12px;padding:10px 14px;border-radius:var(--r-lg,20px);background:var(--sand);font-weight:800;font-size:13.5px;display:flex;gap:10px;align-items:center;justify-content:space-between'; $('view').before(b); }
+  let b = $('offBar'); if (!b) { b = document.createElement('div'); b.id = 'offBar'; b.className = 'u-note warn'; b.style.cssText = 'justify-content:space-between'; $('view').before(b); }
   const t = [S.off ? L3('Bezsaistē · dati no ', 'Офлайн · данные от ', 'Offline · data from ') + new Date(S.off).toLocaleTimeString(LOC(), { hour: '2-digit', minute: '2-digit' }) : '', S.qn ? L3(S.qn + (S.qn === 1 ? ' atzīme gaida' : ' atzīmes gaida') + ' internetu', 'Ждут интернета: ' + S.qn, PLN(S.qn, [], [], ['mark', 'marks']) + ' waiting for internet') : ''].filter(Boolean).join(' · ');
   b.hidden = !t; b.innerHTML = t ? `<span>${esc(t)}</span>${S.qn && navigator.onLine ? '<button class="pill" id="qGo" style="min-height:36px">Sūtīt tagad</button>' : ''}` : '';
   const g = $('qGo'); if (g) g.onclick = flushQ;
 }
 /* Dzīvais režīms: aktīva izsaukuma laikā ik minūti atjauno Maršrutu un Karti (ne tad, kad atvērts logs) */
-setInterval(() => { if (!S.D || document.hidden || $('sheetBg') || !navigator.onLine || ['map', 'today'].indexOf(S.tab) === -1) return;
+setInterval(() => { if (!S.D || document.hidden || $('sheetBg') || busyScr() || !navigator.onLine || ['map', 'today'].indexOf(S.tab) === -1) return;
   if (!S.D.calls.some(c => c.statuss === 'aktivs')) return; S.mapLive = S.tab === 'map'; load().catch(() => { S.mapLive = false; }); }, 60000);
 async function load() {
   const t = S.D ? S.D.today : '';
   let r; try { r = await api('boot', t ? { from: addDays(t, -7), to: addDays(t, 35) } : {}); S.off = 0; try { ls.set(BOOTK, JSON.stringify({ t: Date.now(), r })); } catch (e) {} }
   catch (e) { const c = e.code === 'net' && JSON.parse(ls.get(BOOTK) || 'null'); if (!c) throw e; r = c.r; S.off = c.t; }
   await applyQ(r);
+  r.calls = (r.calls || []).filter(c => !(c.veids === 'kaisisana' && c.statuss === 'gaida'));   // kaisīšana pagaidām izslēgta — neapstiprinātos kaisīšanas izsaukumus nerāda (dati paliek)
   S.D = r; if (!S.day) S.day = r.today; if (!S.ym) S.ym = r.today.slice(0, 7);
   S.objBy = {}; r.objects.forEach(o => S.objBy[o.anorm] = o);
   if (SNOW && (!S.call || !r.calls.some(c => c.id === S.call))) { const c = r.calls.find(c => c.statuss === 'aktivs') || r.calls.find(c => c.statuss === 'gaida') || r.calls[0]; S.call = c ? c.id : ''; }
-  $('vGate').hidden = true; $('vApp').hidden = false; $('tabs').hidden = false;
+  $('vGate').hidden = true; $('vApp').hidden = false; 
   $('hdSub').textContent = r.me.name + ' · ' + (ROLE[r.me.role] || r.me.role);
-  $('btnMe').textContent = r.me.name.replace(/^SIA\s+/i, '').split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
   drawTabs(); if (S.tab === 'month') S.month = null; draw(); offBar(); if (window.SHXR && !S.tq) { S.tq = 1; SHXR.maybeTour(); }
 }
-function drawTabs() {
-  const T = [['today', SNOW ? 'Maršruts' : 'Šodien'], ['month', SNOW ? 'Izsaukumi' : 'Grafiks'], ['objs', 'Objekti'], ['map', 'Karte']].concat(can('admin') ? [['rules', 'Noteikumi']] : []);
-  if (!T.some(x => x[0] === S.tab)) S.tab = 'today';
-  $('tabs').innerHTML = T.map(([k, l]) => `<button type="button" data-t="${k}" class="${S.tab === k ? 'on' : ''}">${l}</button>`).join('');
-  $('tabs').hidden = T.length < 2; ruDom($('tabs'));
-}
-$('tabs').onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; S.tab = b.dataset.t; drawTabs(); draw(); scrollTo(0, 0); };
-$('btnRefresh').onclick = () => load().then(() => toast('Atjaunots')).catch(err => toast(err.message, 'err'));
 /* Tēma kopīga ar SH portālu (sh_theme) */
 function applyTheme(t) { document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; }
-$('btnTheme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(t); ls.set('sh_theme', t); };
 addEventListener('storage', (e) => { if (e.key === 'sh_theme') applyTheme(e.newValue); });
 addEventListener('message', (e) => { const m = e.data; if (e.origin === location.origin && m && m.sh === 'theme') applyTheme(m.t); });
-$('btnMe').onclick = () => { const s = sheet(`<div class="hd"><h3>${esc(S.D.me.name)}</h3>${X}</div><p style="font-weight:700;color:var(--ink2);margin:0 0 14px">${esc(ROLE[S.D.me.role] || '')}</p><button class="pill big" style="width:100%" id="mOut">Iziet</button>`);
-  s.querySelector('#mOut').onclick = logout; };
 
-function draw() { const r = draw0(); if (S.tab === 'today') claimBanner(); const tr0 = () => { ruDom($('view')); ruDom($('hdTitle')); }; tr0(); if (r && r.then) r.then(tr0, () => 0); return r; }   // krieviski visas cilnes
 /* ---------- E3 pretenzijas: vadītājs pie izpildīta darba «Pretenzija» (teksts + bilde) → izpildītājs «Labots» ar jaunu bildi. Kamēr atvērta — darbs neiet aktā/rēķinā ---------- */
 const clTh = (ids, alt) => String(ids || '').split(',').filter(Boolean).map(p => `<a href="${IMG.replace('w400', 'w1600') + encodeURIComponent(p)}" target="_blank" rel="noopener"><img src="${IMG + encodeURIComponent(p)}" loading="lazy" decoding="async" alt="${alt}"></a>`).join('');
 const clOf = (vid) => { const L = (S.D && S.D.claims) || []; return L.find(c => c.visit === vid && c.statuss === 'atverta') || L.find(c => c.visit === vid); };
 const clOpen = () => ((S.D && S.D.claims) || []).filter(c => c.statuss === 'atverta');
 function claimBlock(x, el) {
   if (!el) return; const c = clOf(x.id), d = document.createElement('div'); d.className = 'clm';
-  if (c) d.innerHTML = `<button type="button" class="card clmc ${c.statuss === 'atverta' ? 'open' : 'fixed'}" id="clView"><b>${c.statuss === 'atverta' ? '⚠ Pretenzija — jālabo' : '✓ Pretenzija atrisināta'}</b><span>${esc(c.teksts)}</span></button>`;
+  if (c) d.innerHTML = `<button type="button" class="card clmc ${c.statuss === 'atverta' ? 'open' : 'fixed'}" id="clView"><b>${c.statuss === 'atverta' ? 'Pretenzija — jālabo' : 'Pretenzija atrisināta'}</b><span>${esc(c.teksts)}</span></button>`;
   else if (can('vaditajs')) d.innerHTML = '<button type="button" class="btn-rose" id="clNew" style="width:100%">Pretenzija</button>';
   else return;
   el.appendChild(d);
@@ -611,23 +654,6 @@ function claimForm(x, c) {
     catch (err) { toast(err.message, 'err'); b.disabled = false; b.textContent = c ? 'Labots' : 'Iesniegt pretenziju'; }
   };
 }
-function claimBanner() {
-  const v = $('view'); if (!v || S.tab !== 'today' || !S.D) return; const old = v.querySelector('.clmb'); if (old) old.remove();
-  const L = clOpen(); if (!L.length || !(can('izpilditajs') || can('vaditajs'))) return;
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'card clmb'; b.innerHTML = `<b>⚠ Pretenzijas · ${L.length}</b><span>${ruS(can('vaditajs') ? 'Gaida izpildītāja labojumu' : 'Jālabo un jāpievieno bilde')}: ${esc(L.slice(0, 3).map(c => c.adrese).join(', '))}${L.length > 3 ? '…' : ''}</span>`;
-  b.onclick = () => { if (L.length === 1) return claimView(L[0]); sheet(`<div class="hd"><h3>Pretenzijas · ${L.length}</h3>${X}</div><div class="list">${L.map(c => `<button type="button" class="card clmc open" data-cl="${esc(c.id)}"><b>${esc(c.adrese)} · ${esc(lvS(c.datums))}</b><span>${esc(c.teksts)}</span></button>`).join('')}</div>`);
-    $('sheetBg').querySelectorAll('[data-cl]').forEach(x => x.onclick = () => claimView(L.find(c => c.id === x.dataset.cl))); };
-  v.insertBefore(b, v.firstChild);
-}
-
-function draw0() {
-  const v = $('view');
-  if (S.tab === 'today') return drawRoute(v);
-  if (S.tab === 'month') return drawCalls(v);
-  if (S.tab === 'objs') return drawObjs(v);
-  if (S.tab === 'rules') return drawRules(v);
-  if (S.tab === 'map') return drawMap(v);
-}
 
 /* ---------- Sniegs: izsaukums + maršruts pa traktoristiem ---------- */
 const CALL_L = { gaida: ['Gaida apstiprinājumu', 'w'], aktivs: ['Aktīvs', 'ok'], beigts: ['Pabeigts', ''], atcelts: ['Atcelts', 'bad'] };
@@ -658,22 +684,13 @@ function rtSt(c, vs) {
   if (dn || go) return ['Notiek · ' + dn + ' / ' + vs.length, 'w'];
   return [c.statuss === 'beigts' ? 'Nav tīrīts' : 'Nav sākts', c.statuss === 'beigts' ? 'bad' : ''];
 }
-function drawRoute(v) {
+function drawBoard(v) {
   const D = S.D, c = D.calls.find(x => x.id === S.call), mine = D.me.company || (role() === 'izpilditajs');
-  $('hdTitle').textContent = c ? (c.datums === D.today ? 'Šodien' : lvLong(c.datums)) : 'Sniega tīrīšana';
   const vs = c ? D.visits.filter(x => x.izs === c.id) : [], reqs = D.visits.filter(x => !x.izs);
   const crews = {}; vs.forEach(x => (crews[x.brigade || 'Bez traktorista'] = crews[x.brigade || 'Bez traktorista'] || []).push(x));
   const keys = Object.keys(crews).sort((a, b) => (a === D.me.name ? -1 : b === D.me.name ? 1 : a.localeCompare(b, 'lv')));
   const doneN = vs.filter(x => x.statuss === 'done').length, L = c ? CALL_L[c.statuss] || ['', ''] : null;
-  v.innerHTML = `${wxStrip()}
-    ${D.calls.length > 1 ? `<div class="seg" style="margin:0 0 12px">${D.calls.slice(0, 5).map(x => `<button type="button" data-c="${x.id}" class="${x.id === S.call ? 'on' : ''}">${x.datums === D.today ? 'Šodien' : WDA()[dow(x.datums) - 1] + ' ' + lvS(x.datums)}</button>`).join('')}</div>` : ''}
-    ${c ? `<div class="card ${c.statuss === 'gaida' ? 'sand' : APP.acc} call" style="margin:0 0 12px"><div class="tx"><b>${c.veids === 'kaisisana' ? 'Kaisīšana' : 'Izsaukums'} ${esc(lvS(c.datums))} · ${esc(L[0])}</b>
-        <span>${c.avots === 'prognoze' ? (c.veids === 'kaisisana' ? 'Apledojuma brīdinājums' + (D.ice && D.ice[c.datums] ? ': ' + esc(D.ice[c.datums]) : '') : 'Pēc prognozes ' + (+c.cm).toFixed(1) + ' cm') : 'Izsauca ' + esc(c.apstiprinaja)}${c.apstiprinaja && c.avots === 'prognoze' ? ' · apstiprināja ' + esc(c.apstiprinaja) : ''}${vs.length ? ' · ' + doneN + ' / ' + vs.length + ' notīrīti' : ''}</span></div>
-        ${can('vaditajs') && c.statuss === 'gaida' ? '<button class="pill" id="cCancel">Atcelt</button><button class="pill dk" id="cOk">Apstiprināt</button>' : ''}
-        ${can('vaditajs') && c.statuss === 'aktivs' ? '<button class="pill" id="cFin">Pabeigt</button>' : ''}</div>`
-      : `<div class="card empty">${D.cfg.auto ? 'Izsaukums izveidosies pats, kad prognozēs ≥ ' + D.cfg.snowCm + ' cm sniega.' : 'Automātiskie izsaukumi izslēgti.'}</div>`}
-    ${can('vaditajs') && !(c && c.datums === D.today && (c.statuss === 'aktivs' || c.statuss === 'gaida')) ? '<button class="pill dk big" id="cNew" style="width:100%;margin:0 0 12px">Izsaukt tīrīšanu</button>' : ''}
-    ${c && c.statuss === 'gaida' ? `<p class="copy" style="margin:0 0 12px;font-size:13px">Maršruti traktoristiem parādīsies pēc apstiprināšanas.</p>` : ''}
+  v.innerHTML = `
     ${(() => { const R = routes(), byK = {}; R.forEach(r => byK[r.k] = r);
       keys.forEach(k => { if (!byK[k]) { const r = { k, objs: [], col: RT_COL[R.length % RT_COL.length], h: 0 }; R.push(r); byK[k] = r; } });
       if (S.rt && !byK[S.rt]) S.rt = '';
@@ -706,7 +723,7 @@ function drawRoute(v) {
   v.querySelectorAll('.list').forEach(l => l.onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) return openVisit(b.dataset.v); const o = e.target.closest('[data-oa]'); if (o) objCard(S.objBy[o.dataset.oa]); });
   const bd = $('board'); if (bd) bd.onclick = (e) => { if (S.dragged) return; const h = e.target.closest('[data-rt]'); if (h) { S.rt = S.rt === h.dataset.rt ? '' : h.dataset.rt; draw(); if (S.rt) { const d = [...v.querySelectorAll('.crew')].pop(); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
     const j = e.target.closest('.bj'); if (j) { if (j.dataset.v) openVisit(j.dataset.v); else objCard(S.objBy[j.dataset.oa]); } };
-  v.querySelectorAll('[data-rmap]').forEach(b => b.onclick = () => { S.mrt = b.dataset.rmap; S.tab = 'map'; drawTabs(); draw(); scrollTo(0, 0); });
+  v.querySelectorAll('[data-rmap]').forEach(b => b.onclick = () => { S.mrt = b.dataset.rmap; S.tab = 'map'; S.scr = null; S.stk = []; drawTabs(); draw(); scrollTo(0, 0); });
   const act = (id, a, msg, conf) => { const b = $(id); if (b) b.onclick = async () => { if (conf && !confirm(ruS(conf))) return; busy(b, '…'); try { const r = await api(a, { id: S.call }); toast(msg + (r.added ? ' · ' + r.added + ' adreses' : '')); await load(); } catch (err) { toast(err.message, 'err'); unbusy(b); } }; };
   act('cOk', 'approve', 'Apstiprināts — traktoristi redz maršrutus'); act('cCancel', 'cancel', 'Izsaukums atcelts', 'Atcelt šo izsaukumu?'); act('cFin', 'finish', 'Izsaukums pabeigts', 'Pabeigt izsaukumu? Nenotīrītās adreses paliks atzīmētas.');
   v.querySelectorAll('[data-ord]').forEach(b => b.onclick = () => orderSheet(b.dataset.ord, crews[b.dataset.ord] || ((routes().find(r => r.k === b.dataset.ord) || {}).objs || [])));
@@ -794,21 +811,6 @@ function orderSheet(k, xs) {
   draw();
   s.querySelector('#ordSv').onclick = async (e) => { busy(e.target, '…'); try { await api('reorder', { brigade: k === 'Bez traktorista' ? '' : k, order: L.map(x => x.anorm) }); closeSheet(); toast('Secība saglabāta'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(e.target); } };
 }
-function drawCalls(v) {
-  const D = S.D; $('hdTitle').textContent = 'Izsaukumi';
-  const prog = (c) => { const vs = D.visits.filter(x => x.izs === c.id), dn = vs.filter(x => x.statuss === 'done').length; return vs.length ? dn + ' / ' + vs.length : ''; };
-  const row = (c) => { const L = CALL_L[c.statuss] || ['', ''], rts = [...new Set(D.visits.filter(x => x.izs === c.id).map(x => x.brigade || KB))];
-    return `<button type="button" class="obj" data-c="${c.id}"><span class="tx"><b>${c.datums === D.today ? 'Šodien' : WDA()[dow(c.datums) - 1] + ', ' + lvS(c.datums)} · ${c.veids === 'kaisisana' ? 'Kaisīšana' : 'Tīrīšana'}</b><span>${esc([rts.length ? rts.length + ' maršruti' : '', c.avots === 'prognoze' ? 'pēc prognozes' : c.apstiprinaja ? 'izsauca ' + c.apstiprinaja : ''].filter(Boolean).join(' · '))}</span></span><span class="st">${prog(c) ? `<span class="chip">${prog(c)}</span>` : ''}<span class="chip ${L[1]}">${esc(L[0])}</span></span></button>`; };
-  const now = D.calls.filter(c => c.statuss === 'aktivs' || c.statuss === 'gaida' || c.datums >= D.today), old = D.calls.filter(c => now.indexOf(c) === -1);
-  v.innerHTML = `${wxStrip()}${can('vaditajs') ? '<button class="pill dk big" id="cNew2" style="width:100%;margin:0 0 12px">Izsaukt tīrīšanu</button>' : ''}
-    <div class="list">${now.map(row).join('') || '<div class="card empty">Nav aktīvu izsaukumu</div>'}</div>
-    ${old.length ? `<details class="card" style="margin:12px 0;padding:12px 16px"><summary style="cursor:pointer;font-weight:800">Iepriekšējie (${old.length})</summary><div class="list" style="margin-top:10px">${old.map(row).join('')}</div></details>` : ''}
-    ${can('vaditajs') ? '<button class="pill" id="btnRep" style="margin:0 0 12px">Atskaite: stundas, kaisīšana, kravas</button>' : ''}
-    ${can('vaditajs') ? `<div class="sec"><h2>Žurnāls</h2></div><div class="log">${(D.logs || []).slice(0, 15).map(l => `<div><b>${esc(l.teksts)}</b><span>${esc(l.laiks)}</span></div>`).join('') || '<div><span>Tukšs</span></div>'}</div>` : ''}`;
-  const rb = $('btnRep'); if (rb) rb.onclick = () => reportSheet();
-  const cn = $('cNew2'); if (cn) cn.onclick = () => callSheet();
-  v.querySelectorAll('.list').forEach(l => l.onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { S.call = b.dataset.c; S.tab = 'today'; drawTabs(); draw(); scrollTo(0, 0); } });
-}
 /* Izsaukt: datums, veids un maršruti (visi vai atzīmētie) → traktoristiem push + SMS */
 function callSheet() {
   const D = S.D, R = routes().filter(r => r.k !== KB && r.objs.length), own = D.own || {}, dd = [0, 1, 2].map(i => addDays(D.today, i));
@@ -816,18 +818,17 @@ function callSheet() {
   const s = sheet(`<div class="hd"><h3>Izsaukt</h3>${X}</div>
     <div class="f"><span class="lb">Kad</span><div class="seg" id="clD">${dd.map((d, i) => `<button type="button" data-d="${d}" class="${i ? '' : 'on'}">${i === 0 ? 'Šodien' : i === 1 ? 'Rīt' : WDA()[dow(d) - 1] + ' ' + lvS(d)}</button>`).join('')}</div>
       <input type="date" id="clDt" value="${D.today}" min="${D.today}" max="${addDays(D.today, 14)}" style="margin-top:8px"></div>
-    <div class="f"><span class="lb">Ko</span><div class="seg" id="clV"><button type="button" data-v="sniegs" class="on">Tīrīšana</button><button type="button" data-v="kaisisana">Kaisīšana</button></div></div>
+    <!-- kaisīšana pagaidām izslēgta (lēmums 2026-12-08) — izsaukums vienmēr «Tīrīšana» -->
     <div class="f checks" id="clR"><label style="font-weight:900"><input type="checkbox" id="clAll" checked> Visi maršruti (${R.length})</label>${R.map(r => `<label><input type="checkbox" data-r="${esc(r.k)}" checked> <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:${r.col}"></i>${esc(r.k)}<small style="color:var(--ink2);font-weight:700"> · ${own[r.k] ? esc(own[r.k]) + ' · ' : ''}${r.objs.length}${L3(' adr.', ' адр.', ' addr.')}${r.h ? ' · ' + hTxt(r.h) : ''}</small></span></label>`).join('')}</div>
     <div class="acts"><button class="btn-lt" data-x>Atcelt</button><button class="btn-dk" id="clGo">Izsaukt</button></div>`);
   const sel = () => [...s.querySelectorAll('#clR [data-r]:checked')].map(i => i.dataset.r);
   const upd = () => { const n = sel().length; s.querySelector('#clGo').textContent = n ? 'Izsaukt · ' + n + (n === 1 ? ' maršruts' : ' maršruti') : 'Izvēlieties maršrutu'; s.querySelector('#clAll').checked = n === R.length; ruDom(s); };
   s.querySelector('#clD').onclick = (e) => { const b = e.target.closest('[data-d]'); if (!b) return; day = b.dataset.d; s.querySelector('#clDt').value = day; s.querySelectorAll('#clD button').forEach(x => x.classList.toggle('on', x === b)); };
   s.querySelector('#clDt').onchange = (e) => { day = e.target.value || D.today; s.querySelectorAll('#clD button').forEach(x => x.classList.toggle('on', x.dataset.d === day)); };
-  s.querySelector('#clV').onclick = (e) => { const b = e.target.closest('[data-v]'); if (!b) return; veids = b.dataset.v; s.querySelectorAll('#clV button').forEach(x => x.classList.toggle('on', x === b)); };
   s.querySelector('#clAll').onchange = (e) => { s.querySelectorAll('#clR [data-r]').forEach(i => i.checked = e.target.checked); upd(); };
   s.querySelectorAll('#clR [data-r]').forEach(i => i.onchange = upd); upd();
   s.querySelector('#clGo').onclick = async (e) => { const L = sel(); if (!L.length) return toast('Izvēlieties vismaz vienu maršrutu', 'err');
-    busy(e.target, '…'); try { const r = await api('callNow', { datums: day, veids, brigades: L }); closeSheet(); S.call = ''; S.tab = 'today'; drawTabs(); toast(L3('Izsaukts ', 'Вызвано ', 'Called out ') + (day === D.today ? L3('šodien', 'на сегодня', 'for today') : lvS(day)) + ' · ' + r.added + ' adreses'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(e.target); } };
+    busy(e.target, '…'); try { const r = await api('callNow', { datums: day, veids, brigades: L }); closeSheet(); S.call = ''; S.tab = 'today'; S.scr = null; S.stk = []; drawTabs(); toast(L3('Izsaukts ', 'Вызвано ', 'Called out ') + (day === D.today ? L3('šodien', 'на сегодня', 'for today') : lvS(day)) + ' · ' + r.added + ' adreses'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(e.target); } };
 }
 
 /* ---------- Izpilde ---------- */
@@ -917,7 +918,7 @@ async function thrBlock(x, host) {
     w.querySelector('#thrP').onclick = () => w.querySelector('#thrIn').click();
     w.querySelector('#thrIn').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { send([await shrink(f, 1400)]); } catch (err) { toast(err.message, 'err'); } }; }
 }
-const thrN = (x) => { const n = ((S.D && S.D.threadN) || {})[x.id]; return n ? ` · 💬 ${n}` : ''; };
+const thrN = (x) => { const n = ((S.D && S.D.threadN) || {})[x.id]; return n ? ' · ' + esc(PLN(n, ['komentārs', 'komentāri'], ['комментарий', 'комментария', 'комментариев'], ['comment', 'comments'])) : ''; };
 function chkEditor(host) {
   if (!host || !can('admin')) return;
   const L = (S.D.checklist || []).map(p => (p.req ? '*' : '') + (p.veids ? '[' + p.veids + '] ' : '') + p.t).join('\n');
@@ -930,73 +931,6 @@ function chkEditor(host) {
     try { const r = await api('chkSave', { list }); S.D.checklist = r.checklist; toast('Kontrolsaraksts saglabāts'); } catch (err) { toast(err.message, 'err'); } finally { e.target.disabled = false; } };
 }
 
-async function openVisit(id) { await openVisit0(id); const b = $('sheetBg'); if (b) ruDom(b); }
-async function openVisit0(id) {
-  const x = S.D.visits.find(v => v.id === id); if (!x) return;
-  const o = S.objBy[x.anorm] || {}, C = S.D.cfg, od = J(o.dati), rd = J(x.dati);
-  const head = `<div class="hd"><h3>${esc(x.adrese)}</h3>${X}</div>${reqLine(x)}${x.statuss !== 'done' ? navBtns(o, x.adrese) : ''}
-    <div class="card ${APP.acc}" style="margin:0 0 12px"><div style="display:flex;flex-wrap:wrap;gap:8px">${DONE.chips(x, o, od, rd)}${x.brigade ? `<span class="chip" style="background:var(--surf)">${esc(x.brigade)}</span>` : ''}
-      </div>${o.piezime ? `<p style="margin:10px 0 0;font-weight:700">${esc(o.piezime)}</p>` : ''}
-      ${o.piekluve ? `<details style="margin:10px 0 0" ${x.statuss !== 'done' && can('izpilditajs') ? 'open' : ''}><summary style="cursor:pointer;font-weight:800;font-size:14px">Piekļuve (kodi, atslēgas)</summary><p style="margin:6px 0 0;font-size:16px;font-weight:800;line-height:1.45">${accHtml(o.piekluve)}</p></details>` : ''}</div>`;
-  const tools = can('vaditajs') && x.statuss !== 'done' ? DONE.tools(x) : '';
-  if (x.statuss === 'done') {
-    const iz = J(x.izpilde);
-    sheet(head + `<p style="font-weight:800;margin:0 0 6px">${esc(ruS(APP.doneL))} ${esc(lvS(x.datums))} ${esc(x.sakums ? x.sakums + '–' : '')}${esc(x.laiks)} · ${esc(x.izpilditajs)}</p>
-      <div class="card f" style="font-weight:700;font-size:14px">${DONE.show(iz, x) || 'Bez papildu datiem'}</div>${x.piezime ? `<p style="font-weight:700;color:var(--ink2);margin:0 0 8px">${esc(x.piezime)}</p>` : ''}
-      ${x.foto_pirms ? `<span class="lb">Pirms</span><div class="thumbs" style="margin:0 0 10px">${thumbs(x.foto_pirms, 'Bilde pirms darba')}</div>` : ''}<span class="lb">Pēc</span><div class="thumbs">${thumbs(x.foto, 'Bilde pēc darba') || '<span style="font-weight:700;color:var(--ink3)">Bez bildes</span>'}</div>`);
-    claimBlock(x, document.querySelector('#sheetBg .sheet')); thrBlock(x, document.querySelector('#sheetBg .sheet'));
-    return;
-  }
-  if (x.statuss === 'cant') {
-    const s = sheet(head + `<p style="font-weight:800;margin:0 0 8px">${L3('Nevarēja', 'Не получилось', 'Could not')}: ${esc(ruS(x.iemesls))} · ${esc(x.izpilditajs)} ${esc(x.laiks)}</p>${can('vaditajs') ? '<div class="acts" style="grid-template-columns:1fr"><button class="btn-dk" id="vRe">Atgriezt maršrutā</button></div>' : ''}`);
-    const r = s.querySelector('#vRe'); if (r) r.onclick = async () => { busy(r, '…'); try { await api('reopen', { id }); closeSheet(); toast('Atgriezts maršrutā'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(r); } };
-    return;
-  }
-  if (!can('izpilditajs') || !DONE.canNow(x)) {
-    const s = sheet(head + tools + `<p style="font-weight:800;margin:0 0 8px">${esc(DONE.waitText(x))}</p>${!can('izpilditajs') ? '<p style="font-weight:700;color:var(--ink2);margin:0">Jums ir skatīšanās tiesības.</p>' : ''}<div class="acts" style="grid-template-columns:1fr"><button class="btn-lt" id="vObj">Objekta kartiņa</button></div>`);
-    DONE.bindTools(s, x); s.querySelector('#vObj').onclick = () => objCard(o); thrBlock(x, s); return;
-  }
-  const P = await draftLoad(id, { before: [], after: [], why: '', note: '' }), sv = () => draftSave(id, P);   // nejauši aizverot vai pārlādējot lapu, bildes nepazūd (IndexedDB)
-  const whys = APP.whys || ['Nav piekļuves', 'Tehnika', 'Nepaspēju'];
-  const brauc = J(x.dati).brauc || '', stp = x.sakums ? 3 : brauc ? 2 : 1;   // 3 soļi: Dodamies → Sākām tīrīt → Pabeidzām
-  const steps = `<ol class="steps" aria-label="Soļi">${['Dodamies', 'Tīrām', 'Pabeidzām'].map((t, i) => `<li class="${i + 1 < stp ? 'ok' : i + 1 === stp ? 'on' : ''}"><i>${i + 1}</i>${t}</li>`).join('')}</ol>`
-    + (stp === 1 ? `<button class="pill dk big" id="vGo" style="width:100%;margin:0 0 10px">Dodamies uz objektu</button>`
-      : stp === 2 ? `<p style="font-weight:800;margin:0 0 8px;color:var(--ink2)">Ceļā kopš ${esc(brauc)}</p><button class="pill dk big" id="vStart" style="width:100%;margin:0 0 10px">Sākām tīrīt</button>`
-      : `<p style="font-weight:800;margin:0 0 10px" id="vStarted">${L3('Tīra kopš', 'Убирает с', 'Clearing since')} ${esc(x.sakums)}${brauc ? ' · ' + L3('ceļā no', 'в пути с', 'on the way since') + ' ' + esc(brauc) : ''}</p>`)
-    + (stp < 3 ? `<button type="button" class="pill" id="vNo" style="width:100%;margin:0 0 10px">Nevar notīrīt?</button>` : '');
-  const s = sheet(head + tools + steps + `<div id="vForm" ${stp < 3 ? 'hidden' : ''}>
-    ${DONE.before ? `<div class="f"><span class="lb">Bilde pirms darba${C.photoBefore ? ' · obligāta' : ''}</span><div class="photos" id="phB"></div></div>` : ''}
-    ${DONE.fields(x, o, od, rd)}
-    ${chkHtml(veidiOf(x, o))}
-    <div class="f"><span class="lb">Bilde pēc darba${C.photoReq ? ' · obligāta' : ''}</span><div class="photos" id="phA"></div></div>
-    <div class="f"><label for="vNote">Piezīme vadītājam</label><input id="vNote" placeholder="Piem. bojāts…" value="${esc(P.note || '')}"></div>
-    <div class="f"><span class="lb">${esc(DONE.cantL || 'Nevar izpildīt? Adrese pārcelsies pati')}</span><div class="chips" id="why">${whys.map(w => `<button type="button" data-w="${w}">${esc(ruS(w))}</button>`).join('')}</div></div>
-    <div class="acts"><button class="btn-rose" id="vCant">Nevar</button><button class="btn-dk" id="vDone">${esc(APP.doneBtn)}</button></div><button type="button" class="btn-lt" id="vBoj" style="width:100%;min-height:48px;margin-top:10px">${tr('Pamanīju bojājumu', 'Заметил повреждение', 'I noticed damage')}</button></div>`);
-  s.parentElement.dataset.keep = '1';   // fona pieskāriens neaizver darba logu
-  DONE.bindTools(s, x); DONE.bind(s, x, o, od, rd); thrBlock(x, s);
-  if (P.why) s.querySelectorAll('#why button').forEach(z => z.classList.toggle('on', z.dataset.w === P.why));
-  if (DONE.before) photoBox(s, '#phB', P.before, 4, sv); photoBox(s, '#phA', P.after, 4, sv);
-  s.querySelector('#vNote').oninput = (e) => { P.note = e.target.value; sv(); };
-  const st = s.querySelector('#vStart'); if (st) st.onclick = async () => { busy(st, '…'); try { await act('start', { id }); x.sakums = nowHM(); toast('Sākām tīrīt'); openVisit(id); } catch (err) { toast(err.message, 'err'); unbusy(st); } };
-  const gb = s.querySelector('#vGo'); if (gb) gb.onclick = async () => { busy(gb, '…'); try { await act('go', { id }); x.dati = JSON.stringify(Object.assign(J(x.dati), { brauc: nowHM() })); toast('Ceļā'); openVisit(id); } catch (err) { toast(err.message, 'err'); unbusy(gb); } };
-  const nb = s.querySelector('#vNo'); if (nb) nb.onclick = () => { s.querySelector('#vForm').hidden = false; nb.remove(); s.querySelector('#why').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-  s.querySelector('#why').onclick = (e) => { const b = e.target.closest('[data-w]'); if (!b) return; P.why = P.why === b.dataset.w ? '' : b.dataset.w; s.querySelectorAll('#why button').forEach(z => z.classList.toggle('on', z.dataset.w === P.why)); sv(); };
-  s.querySelector('#vDone').onclick = async (e) => {
-    if (DONE.before && C.photoBefore && !P.before.length && !x.foto_pirms) return toast('Pievienojiet bildi pirms darba', 'err');
-    if (PH_BUSY) return toast('Bilde vēl apstrādājas — pagaidiet sekundi', 'err');
-    if (C.photoReq && !P.after.length) return toast('Pievienojiet bildi pēc darba', 'err');
-    const iz = DONE.read(s, x); if (iz === false) return;
-    { const miss = chkMiss(s, veidiOf(x, o)); if (miss.length) { s.querySelector('#chkL').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(tr('Atzīmējiet: ', 'Отметьте: ', 'Tick: ') + miss.join(', '), 'err'); } }
-    busy(e.target, 'Augšupielādē…');
-    try { await act('done', { id, checks: chkGet(s), photos: P.after, photosBefore: P.before, izpilde: iz, sakums: x.sakums || '', piezime: s.querySelector('#vNote').value.trim() }); delete S.draft[id]; draftDel(id); closeSheet(); toast(APP.doneL + ' ✓'); await load(); nextSheet(x); } catch (err) { toast(err.message, 'err'); unbusy(e.target); }
-  };
-  s.querySelector('#vBoj').onclick = () => bojSheet(x);
-  s.querySelector('#vCant').onclick = async (e) => {
-    if (!P.why) { s.querySelector('#why').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast('Izvēlieties iemeslu', 'err'); }
-    busy(e.target, '…');
-    try { await act('cant', { id, iemesls: P.why }); delete S.draft[id]; draftDel(id); closeSheet(); toast(ruS(APP.cantDone || 'Pārcelts uz nākamo darba dienu')); await load(); nextSheet(x); } catch (err) { toast(err.message, 'err'); unbusy(e.target); }
-  };
-}
 
 /* ---------- Mēneša atskaite (rēķinam) ---------- */
 async function reportSheet(ym) {
@@ -1052,58 +986,6 @@ const OBJX = { fields: (o) => `<div class="f"><span class="lb">Tehnika pēc nokl
   bind: () => {}, read: (s, o) => { const h = Math.round(Math.max(0, Math.min(48, +String(s.querySelector('#eH').value).replace(',', '.') || 0)) * 4) / 4; return Object.assign(J(o.dati), { stundas: h || undefined }); } };
 
 /* ---------- Objekti ---------- */
-function drawObjs(v) {
-  const D = S.D; $('hdTitle').textContent = 'Objekti';
-  const lastBy = {}; (D.last || []).forEach(l => lastBy[l.anorm] = l.d);
-  const nextBy = {}; D.visits.filter(x => x.statuss === 'plan').forEach(x => { if (!nextBy[x.anorm] || x.datums < nextBy[x.anorm]) nextBy[x.anorm] = x.datums; });
-  const g = (D.groups || []).find(x => x.name === S.grp), inG = g ? new Set(g.adreses) : null;
-  const nq = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const L = D.objects.filter(o => (!inG || inG.has(o.adrese)) && (!S.q || nq(o.adrese + ' ' + (o.vaditajs || '') + ' ' + (o.brigade || '')).includes(nq(S.q))))
-    .sort((a, b) => (active(b) - active(a)) || (SNOW ? String(a.brigade || '').localeCompare(String(b.brigade || ''), 'lv') || (a.seq || 0) - (b.seq || 0) : 0) || a.adrese.localeCompare(b.adrese, 'lv'));
-  const on = D.objects.filter(active);
-  v.innerHTML = `<div class="card ${APP.acc}" style="margin:0 0 12px"><b style="font-size:15px;font-weight:800">${on.length} objekti${SNOW ? '' : ' · ' + qf(on.reduce((s, o) => s + (+o.qty || 0), 0))}</b>
-      <p style="margin:4px 0 0;font-size:13px;font-weight:700;color:var(--ink2)">${can('vaditajs') ? esc(APP.objHelp) : 'Uzspiediet objektu — redzēsiet bildes un vēsturi.'}</p></div>
-    <div class="search"><input id="oq" placeholder="Meklēt adresi${SNOW ? ' vai traktoristu' : ''}…" value="${esc(S.q)}" aria-label="Meklēt"><div class="seg">${['', ...(D.groups || []).map(x => x.name)].map(n => `<button type="button" data-g="${esc(n)}" class="${S.grp === n ? 'on' : ''}">${n ? esc(n.replace('Valsts nekustamie īpašumi', 'VNĪ')) : 'Visi'}</button>`).join('')}</div>
-      ${g && can('vaditajs') ? `<button class="pill dk" id="gAll">Iestatīt visai grupai</button>` : ''}</div>
-    <div class="list">${L.slice(0, 300).map(o => { const act = active(o);
-      const info = SNOW ? (act ? (o.brigade ? esc(o.brigade) + ' · Nr. ' + (o.seq || '—') : 'Bez traktorista') : 'Nav tīrīšanā') : act ? qf(o.qty) + ' · ik ' + intOf(o) + ' d.' + (lastBy[o.anorm] ? ' · pēdējā ' + lvS(lastBy[o.anorm]) : '') + (nextBy[o.anorm] ? ' · nākamā ' + lvS(nextBy[o.anorm]) : '') : 'Nav grafikā';
-      return `<button type="button" class="obj ${act ? '' : 'off'}" data-a="${esc(o.anorm)}"><span class="tx"><b>${esc(o.adrese)}</b><span>${info}${o.vaditajs ? ' · ' + esc(o.vaditajs) : ''}</span></span>
-        <span class="chip">${act ? 'Grafikā' : can('vaditajs') ? '+ Pievienot' : 'Nav'}</span></button>`; }).join('') || '<div class="card empty">Nekas neatbilst</div>'}
-      ${L.length > 300 ? `<p class="copy">Rāda 300 no ${L.length} — sašauriniet meklēšanu</p>` : ''}</div>`;
-  const q = $('oq'); q.oninput = () => { const p = q.selectionStart; S.q = q.value; drawObjs(v); const q2 = $('oq'); q2.focus(); q2.setSelectionRange(p, p); };
-  v.querySelector('.search .seg').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { S.grp = b.dataset.g; drawObjs(v); } };
-  v.querySelector('.list').onclick = (e) => { const b = e.target.closest('[data-a]'); if (b) objCard(S.objBy[b.dataset.a]); };
-  const ga = $('gAll'); if (ga) ga.onclick = () => editGroup(g);
-}
-async function objCard(o) {
-  const D = S.D, act = active(o);
-  const next = D.visits.filter(x => x.anorm === o.anorm && x.statuss === 'plan').map(x => x.datums).sort()[0];
-  const last = ((D.last || []).find(l => l.anorm === o.anorm) || {}).d;
-  const gmaps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.lat ? o.lat + ',' + o.lng : o.adrese.replace(/^\s*(j|vn[iī])\s*\|\s*/i, '') + ', Latvija');
-  const box = (l, val, cls) => `<div class="card ${cls || ''}"><span style="font-size:12px;font-weight:800;color:var(--ink2)">${l}</span><b style="display:block;font-size:20px;font-weight:800">${val}</b></div>`;
-  const s = sheet(`<div class="hd"><h3>${esc(o.adrese)}</h3>${X}</div>
-    <p style="margin:-6px 0 12px;font-weight:700;color:var(--ink3)">${[o.grupa && o.grupa !== 'SH objekti' ? esc(o.grupa) : '', o.vaditajs ? L3('vadītājs ', 'руководитель ', 'manager ') + esc(o.vaditajs) : ''].filter(Boolean).join(' · ')}</p>
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px">
-      ${SNOW ? box('Traktorists', act ? esc(o.brigade || '—') : 'nav tīrīšanā', APP.acc) + box('Secība maršrutā', act ? (o.seq || '—') : '—')
-        : box(esc(APP.qtyL), act ? qf(o.qty) : '—', APP.acc) + box('Intervāls', act ? 'ik ' + intOf(o) + ' dienas' : 'nav grafikā') + box('Nākamā reize', next ? WDA()[dow(next) - 1] + ', ' + lvS(next) : '—')}
-      ${box('Pēdējā', last ? lvS(last) : '—')}</div>
-    ${o.veidi ? `<div class="card f" style="font-weight:700"><span class="lb" style="margin:0 0 4px">Darbi</span>${esc(o.veidi.split(',').join(' · '))}</div>` : ''}
-    ${o.piekluve ? `<div class="card f" style="font-weight:700"><span class="lb" style="margin:0 0 4px">Piekļuve</span>${esc(o.piekluve)}</div>` : ''}
-    ${o.piezime ? `<div class="card f" style="font-weight:700"><span class="lb" style="margin:0 0 4px">Piezīme</span>${esc(o.piezime)}</div>` : ''}
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><a class="pill" href="${gmaps}" target="_blank" rel="noopener">Google Maps</a>${can('vaditajs') ? '<button class="pill dk" id="oEdit">Labot</button>' : ''}</div>
-    <div class="sec" style="margin-top:6px"><h2 style="font-size:18px">Bildes pēc darba</h2></div><div id="oPh" class="thumbs" style="flex-wrap:wrap"><span style="font-weight:700;color:var(--ink3)">Ielādē…</span></div>
-    <div class="sec"><h2 style="font-size:18px">Vēsture</h2></div><div id="oHist" class="card" style="padding:4px 14px"></div>`);
-  const ed = s.querySelector('#oEdit'); if (ed) ed.onclick = () => editObj(o);
-  const oq = s.querySelector('#oReq'); if (oq) oq.onclick = () => reqSheet({ adrese: o.adrese });
-  try {
-    const h = (await api('obj', { anorm: o.anorm })).hist;
-    const ph = h.filter(x => x.foto).flatMap(x => x.foto.split(',').filter(Boolean).map(id => ({ id, d: x.datums })));
-    s.querySelector('#oPh').innerHTML = ph.slice(0, 12).map(p => `<a href="${IMG.replace('w400', 'w1600') + encodeURIComponent(p.id)}" target="_blank" rel="noopener" title="${lvS(p.d)}"><img src="${IMG + encodeURIComponent(p.id)}" loading="lazy" decoding="async" alt="Bilde ${lvS(p.d)}" style="width:96px;height:96px"></a>`).join('') || '<span style="font-weight:700;color:var(--ink3)">Vēl nav bilžu</span>';
-    const SL = { done: [APP.doneL, 'var(--ok)'], plan: ['Ieplānots', 'var(--ink2)'], cant: ['Nevarēja', 'var(--bad)'] };
-    s.querySelector('#oHist').innerHTML = h.map((x, i) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 0;font-size:13.5px;font-weight:700;${i ? 'border-top:1px solid var(--surf2)' : ''}">
-      <span>${WDA()[dow(x.datums) - 1]}, ${lvS(x.datums)}${x.izpilditajs ? ' · ' + esc(x.izpilditajs) : ''}${x.iemesls ? ' · ' + esc(ruS(x.iemesls)) : ''}${chkSum(x.checks)}</span><span style="font-weight:800;color:${(SL[x.statuss] || SL.plan)[1]}">${(SL[x.statuss] || SL.plan)[0]}${x.parcelts ? ' · ' + L3('pārc. ', 'перен. ', 'moved ') + x.parcelts + '×' : ''}</span></div>`).join('') || '<div class="empty" style="padding:14px">Vēl nav izbraukumu</div>';
-  } catch (err) { s.querySelector('#oPh').innerHTML = `<span style="font-weight:700;color:var(--bad)">${esc(err.message)}</span>`; }
-}
 function crewField(val) {
   const L = [...new Set([...(S.D.crews || []), ...S.D.objects.map(o => o.brigade).filter(Boolean)])].sort((a, b) => a.localeCompare(b, 'lv'));
   return `<div class="f"><label for="eBr">${SNOW ? 'Traktorists / SIA' : 'Brigāde vai SIA (nav obligāta)'}</label><input id="eBr" list="crewL" value="${esc(val || '')}" placeholder="${SNOW ? 'Piem. SIA Rīgas Slotas vai Jānis' : 'Piem. 1. brigāde'}"><datalist id="crewL">${L.map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>`;
@@ -1156,70 +1038,476 @@ function roadLine(m, ll, col, w) {
   const tmp = L.polyline(ll, { color: col, weight: 2, opacity: .5, dashArray: '4 6' }).addTo(m);
   api('roads', { pts: ll }).then(r => { const line = r && r.line && r.line.length > 1 ? r.line : ll; RL[key] = line; if (S.map === m) { m.removeLayer(tmp); draw(line); } }).catch(() => {});
 }
+
+
+/* ===== Jaunais izskats (Figma «Portāls v2», sadaļa 10): galva + cilnes augšā, detaļas atsevišķā ekrānā ar «‹ Atpakaļ», viena galvenā poga apakšā.
+   Tikai stāvvietu un brauktuvju tīrīšana; bilde tikai pēc; kaisīšana un kravas paslēptas (dati paliek). Maršruta secība — fiksēta (saliek lietotājs). ===== */
+Object.assign(TX, {
+  'Lietotnes': ['Приложения', 'Apps'], 'Atpakaļ': ['Назад', 'Back'], 'Izvēlne': ['Меню', 'Menu'], 'Braucu': ['Еду', 'Driving'], 'Tīru': ['Убираю', 'Clearing'], 'Jātīra': ['Убрать', 'To clear'],
+  'Skatīt objektā': ['Смотреть', 'View'], 'Ceļš': ['Дорога', 'Directions'], 'Kāpēc nevar notīrīt?': ['Почему нельзя убрать?', 'Why can’t it be cleared?'], 'Iemesls': ['Причина', 'Reason'],
+  'Aizstāvēts ar auto': ['Заставлено машинами', 'Blocked by cars'], 'Piemēram: stāvvietā 6 auto': ['Например: на стоянке 6 машин', 'For example: 6 cars in the car park'],
+  'Atzīmēts': ['Отмечено', 'Marked'], 'Jā, braukt': ['Да, ехать', 'Yes, drive'], 'Uz maršrutu': ['К маршруту', 'To the route'], 'Notīrīti objekti': ['Очищено объектов', 'Properties cleared'], 'Nevarēja': ['Не получилось', 'Could not'],
+  'Atskaite: stundas un objekti': ['Отчёт: часы и объекты', 'Report: hours and properties'], 'Pabeigt izsaukumu': ['Завершить вызов', 'Finish call-out'], 'Apstiprināt': ['Подтвердить', 'Approve'],
+  'Izsaukt tīrīšanu': ['Вызвать уборку', 'Call out clearing'], 'Izsaukt tīrīšanu tagad': ['Вызвать уборку сейчас', 'Call out clearing now'], 'Kad izsaukt un ko prasīt': ['Когда вызывать и что требовать', 'When to call out and what to require'],
+  'Izsaukt, ja sniegs ≥ (cm)': ['Вызывать, если снег ≥ (см)', 'Call out if snow ≥ (cm)'], 'Izsaukumu apstiprina vadītājs': ['Вызов подтверждает руководитель', 'The manager approves the call-out'],
+  'Pēc prognozes vai ar pogu': ['По прогнозу или кнопкой', 'From the forecast or by button'], 'Bilde pēc tīrīšanas obligāta': ['Фото после уборки обязательно', 'Photo after clearing is required'],
+  'Paziņot traktoristiem SMS': ['Сообщать трактористам SMS', 'Notify tractor drivers by SMS'], 'Veidot izsaukumu pēc prognozes': ['Создавать вызов по прогнозу', 'Create a call-out from the forecast'],
+  'Ik 3 stundas pārbauda sniega prognozi': ['Каждые 3 часа проверяет прогноз снега', 'Checks the snow forecast every 3 hours'], 'Secība': ['Порядок', 'Order'], 'Stundas pie 15 cm': ['Часы при 15 см', 'Hours at 15 cm'],
+  'Pēdējā reize': ['Последний раз', 'Last time'], 'Bildes pēc tīrīšanas': ['Фото после уборки', 'Photos after clearing'], 'Rādīt kartē': ['Показать на карте', 'Show on map'], 'Valoda': ['Язык', 'Language'],
+  'Jauns maršruts': ['Новый маршрут', 'New route'], 'Maršrutu tāfele': ['Доска маршрутов', 'Route board'], 'Pārvietot adreses starp maršrutiem': ['Перемещать адреса между маршрутами', 'Move addresses between routes'],
+  'Žurnāls': ['Журнал', 'Log'], 'Pievienot adreses': ['Добавить адреса', 'Add addresses'], 'Optimizēt': ['Оптимизировать', 'Optimise'], 'Izpildītājs (SIA)': ['Исполнитель (SIA)', 'Contractor (SIA)'],
+  'Viss maršruts · Google Maps': ['Весь маршрут · Google Maps', 'Whole route · Google Maps'], 'Riska zona norobežota': ['Опасная зона ограждена', 'Danger zone fenced off'], 'Lente / zīmes, bilde pievienota': ['Лента / знаки, фото добавлено', 'Tape / signs, photo added'],
+  'Bez maršruta': ['Без маршрута', 'No route'], 'Bilde pēc tīrīšanas': ['Фото после уборки', 'Photo after clearing'], 'Pabeidzu tīrīt': ['Закончил уборку', 'Finished clearing'], 'Sāku tīrīt': ['Начинаю уборку', 'Start clearing'],
+  'Braucu uz objektu': ['Еду на объект', 'Driving to the property'], 'Nevar notīrīt': ['Нельзя убрать', 'Can’t clear'], 'Pretenzija — jālabo': ['Претензия — исправить', 'Complaint — to fix'], 'Pretenzija atrisināta ': ['Претензия решена ', 'Complaint resolved '],
+  'Maršrutu nav — pievienojiet objektus cilnē «Objekti».': ['Маршрутов нет — добавьте объекты во вкладке «Объекты».', 'No routes — add properties in the «Properties» tab.'], 'Vēl nav izsaukumu': ['Вызовов ещё нет', 'No call-outs yet'],
+  'Jums vēl nav piešķirts maršruts': ['Вам ещё не назначен маршрут', 'No route assigned to you yet'], 'Fakts': ['Факт', 'Actual'], 'Plāns': ['План', 'Plan'], 'Pabeigts ': ['Закончено ', 'Finished '],
+  'Riska zona': ['Опасная зона', 'Danger zone'], 'norobežota': ['ограждена', 'fenced off'], 'Rādīt maršrutu': ['Показать маршрут', 'Show route'], 'Visi maršruti': ['Все маршруты', 'All routes'], 'Objekti un maršruti': ['Объекты и маршруты', 'Properties and routes'],
+  'Izsaukums · ': ['Вызов · ', 'Call-out · '], 'Grupa': ['Группа', 'Group'], 'Noņemt filtru': ['Снять фильтр', 'Clear filter'], 'Filtrs pēc grupas': ['Фильтр по группе', 'Filter by group'], 'Bez grupas filtra': ['Без фильтра группы', 'No group filter'],
+  'Turpināt': ['Продолжить', 'Continue'], 'Profils': ['Профиль', 'Profile']
+});
+TXR.push([/^Grupa: (.+)$/, 'Группа: $1', 'Group: $1'], [/^Maršruts (\d+)$/, 'Маршрут $1', 'Route $1'], [/^(\d+)\. vietā$/, '$1-е место', 'No. $1'], [/^Bilde pēc tīrīšanas \((\d)\/4\)$/, 'Фото после уборки ($1/4)', 'Photo after clearing ($1/4)']);
+const inFrame = (() => { try { return window.top !== window; } catch (e) { return true; } })();
+const SV = (p, w) => `<svg viewBox="0 0 24 24" width="${w || 22}" height="${w || 22}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const NI = { back: SV('<path d="M15 18l-6-6 6-6"/>', 24), chev: SV('<path d="M9 6l6 6-6 6"/>', 20), check: SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 18), play: SV('<path d="M7 4.5v15l12-7.5z"/>'),
+  x: SV('<path d="M6 6l12 12M18 6 6 18"/>'), info: SV('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/>', 20), cam: SV('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 26),
+  more: SV('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>', 24), search: SV('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>', 20),
+  plus: SV('<path d="M12 5v14M5 12h14"/>'), send: SV('<path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>'), ok: SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), nav: SV('<path d="M3 11l18-8-8 18-2-8z"/>'),
+  doc: SV('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'), map: SV('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>') };
+const TABLV = { today: 'Maršruts', month: 'Izsaukumi', objs: 'Objekti', map: 'Karte' };
+const DAYL = (d) => { const t = S.D.today; return d === t ? L3('Šodien', 'Сегодня', 'Today') : d === addDays(t, 1) ? L3('Rīt', 'Завтра', 'Tomorrow') : d === addDays(t, -1) ? L3('Vakar', 'Вчера', 'Yesterday') : lvS(d); };
+const dayLong = (d) => { const s = new Date(d + 'T12:00:00Z').toLocaleDateString(LOC(), { day: 'numeric', month: 'long', timeZone: 'UTC' }); return s; };
+const nf1 = (v) => (Math.round((+v || 0) * 10) / 10).toLocaleString(LOC());
+const CM = () => L3(' cm', ' см', ' cm');
+const roleL = () => { const r = role(), co = S.D && S.D.me.company; return r === 'admin' ? L3('Administrators', 'Администратор', 'Administrator') : r === 'vaditajs' ? L3('Vadītājs', 'Руководитель', 'Manager') : r === 'izpilditajs' ? L3('Izpildītājs', 'Исполнитель', 'Contractor') + (co ? ' (SIA)' : '') : L3('Skatītājs', 'Наблюдатель', 'Viewer'); };
+const isMgr = () => can('vaditajs') || !can('izpilditajs');   // vadītāja skats (arī skatītājs / viesis — bez pogām)
+const bySeq = (a, b) => (a.seq || 0) - (b.seq || 0) || a.adrese.localeCompare(b.adrese, 'lv');
+const curCall = () => (S.D.calls || []).find(c => c.id === S.call) || null;
+const open_ = (x) => x.statuss !== 'done' && x.statuss !== 'cant';
+const shortA = (a) => String(a || '').split(' / ')[0];
+const OBJN = (n) => PLN(n, ['objekts', 'objekti'], ['объект', 'объекта', 'объектов'], ['property', 'properties']);
+function crewsOf(c) { const m = {}; if (c) S.D.visits.filter(x => x.izs === c.id).forEach(x => { const k = x.brigade || KB; (m[k] = m[k] || []).push(x); }); Object.keys(m).forEach(k => m[k].sort(bySeq)); return m; }
+function myKeys(keys) { const me = S.D.me, own = S.D.own || {}; let k = keys.filter(x => x === me.name || own[x] === me.name); if (!k.length && me.company) k = keys.filter(x => x !== KB); return k; }
+const km = (a, b) => { if (!a || !b || a.lat == null || b.lat == null) return 0; const r = Math.PI / 180, dA = (b.lat - a.lat) * r, dO = (b.lng - a.lng) * r, h = Math.sin(dA / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dO / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
+const kmT = (d) => d ? (Math.round(d * 10) / 10).toLocaleString(LOC(), { maximumFractionDigits: 1 }) + L3(' km', ' км', ' km') : '';
+/* Ko tīrīt: tikai stāvvieta un brauktuve (pieteikumam — tā veidi, bez kaisīšanas/izvešanas) */
+const jat = (x) => { const v = (J(x && x.dati).veidi || []).filter(w => !/Kaisīšana|izvešana/i.test(w)).map(ruS); return v.length ? v.join(', ') : L3('Stāvvieta, brauktuve', 'Стоянка, проезд', 'Parking, driveway'); };
+const badge = (cls, t) => `<span class="u-badge ${cls}">${esc(t)}</span>`;
+const note = (cls, html, id) => id ? `<button type="button" class="u-note ${cls}" id="${id}">${NI.info}<span>${html}</span></button>` : `<div class="u-note ${cls}">${NI.info}<span>${html}</span></div>`;
+const kvR = (l, val) => `<div class="u-kv"><span>${esc(l)}</span><b>${esc(val)}</b></div>`;
+const foot = (h) => h ? `<div class="u-foot">${h}</div>` : '';
+const btn = (id, cls, ic, t) => `<button type="button" class="u-btn ${cls}" id="${id}">${ic || ''}<span>${esc(t)}</span></button>`;
+const empty = (t) => `<div class="u-empty">${esc(t)}</div>`;
+
+/* ---------- Ekrāni (detaļas) un atpakaļ ---------- */
+S.scr = null; S.stk = []; S.hn = 0;
+function go(scr) { if (!scr.bl) scr.bl = S.scr ? S.scr.t : TABLV[S.tab]; S.stk.push(S.scr); S.scr = scr; S.hn++; try { history.pushState({ sn: S.hn }, ''); } catch (e) {} closeSheet(); draw(); scrollTo(0, 0); }
+function swap(scr) { scr.bl = scr.bl || (S.scr && S.scr.bl); S.scr = scr; draw(); scrollTo(0, 0); }
+function popScr() { S.scr = S.stk.pop() || null; if (S.hn > 0) S.hn--; draw(); scrollTo(0, 0); }
+function back() { if (S.hn > 0) { try { history.back(); return; } catch (e) {} } popScr(); }
+addEventListener('popstate', () => { if ($('sheetBg')) closeSheet(); if (S.scr) popScr(); else if (S.hn > 0) S.hn--; });
+const busyScr = () => !!(S.scr && /^(visit|cant)$/.test(S.scr.k));
+function openVisit(id) { go({ k: 'visit', id }); }
+function objCard(o) { if (o) go({ k: 'obj', a: o.anorm }); }
+$('uBack').onclick = () => { if (S.scr) back(); else location.href = 'https://vaitkevix.cloud/sh/'; };
+$('btnMore').onclick = () => (S.scrMenu || mainMenu)();
+$('view').addEventListener('click', (e) => {
+  if (e.target.closest('#clmB')) return claimsOpen();
+  const r = e.target.closest('.u-row'); if (!r || !$('view').contains(r)) return;
+  if (r.dataset.v) return go({ k: 'visit', id: r.dataset.v });
+  if (r.dataset.oa) return go({ k: 'obj', a: r.dataset.oa });
+  if (r.hasAttribute('data-rt')) return go({ k: 'route', rt: r.dataset.rt, call: r.dataset.c || '' });
+  if (r.dataset.call) { if (isMgr()) return go({ k: 'call', id: r.dataset.call }); S.call = r.dataset.call; S.tab = 'today'; drawTabs(); draw(); scrollTo(0, 0); }
+});
+
+function drawTabs() {
+  if (S.tab === 'rules') { S.tab = 'today'; if (can('admin') && !S.scr) S.scr = { k: 'rules', bl: 'Sniega tīrīšana' }; }
+  if (!TABLV[S.tab]) S.tab = 'today';
+  $('tabs').innerHTML = Object.keys(TABLV).map(k => `<button type="button" role="tab" data-t="${k}" aria-selected="${S.tab === k}">${TABLV[k]}</button>`).join('');
+  $('tabs').hidden = false; ruDom($('tabs'));
+}
+$('tabs').onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; S.tab = b.dataset.t; S.scr = null; S.stk = []; drawTabs(); draw(); scrollTo(0, 0); };
+function draw() { const r = draw0(); const t0 = () => ruDom($('vApp')); t0(); if (r && r.then) r.then(t0, () => 0); return r; }
+const SCR = {};
+function draw0() {
+  if (!S.D) return; const v = $('view'), s = S.scr, bk = $('uBack');
+  S.scrMenu = null; $('hdMain').hidden = !!s; $('btnMore').hidden = false;
+  document.documentElement.classList.toggle('scr-w', !!s && /^(visit|cant|next|rules)$/.test(s.k));   // formu ekrāni uz balta fona (Figma 10.2–10.4, 10.9)
+  if (s) { bk.hidden = !!s.nb; bk.querySelector('span').textContent = s.bl || 'Atpakaļ'; if (SCR[s.k]) return SCR[s.k](v, s); S.scr = null; }
+  bk.hidden = inFrame; bk.querySelector('span').textContent = 'Lietotnes'; $('hdMain').hidden = false;
+  if (S.tab === 'month') return drawCalls(v);
+  if (S.tab === 'objs') return drawObjs(v);
+  if (S.tab === 'map') return drawMap(v);
+  return isMgr() ? callBody(v, curCall(), false) : drawMine(v);
+}
+
+/* ---------- ⋯ izvēlne ---------- */
+function menuSheet(title, items, top) {
+  items = items.filter(Boolean);
+  const s = sheet(`<div class="hd"><h3>${esc(title)}</h3>${X}</div>${top || ''}${items.length ? `<div class="u-card mnu">${items.map((it, i) => `<button type="button" class="u-row" data-mi="${i}"><span class="u-t"><b>${esc(it[0])}</b>${it[2] ? `<small>${esc(it[2])}</small>` : ''}</span><span class="u-chev">${NI.chev}</span></button>`).join('')}</div>` : ''}`);
+  const m = s.querySelector('.mnu'); if (m) m.onclick = (e) => { const b = e.target.closest('[data-mi]'); if (!b) return; closeSheet(); items[+b.dataset.mi][1](); };
+  ruDom(s); return s;
+}
+function mainMenu() {
+  const D = S.D, M = can('vaditajs'), dark = document.documentElement.dataset.theme === 'dark', l = LG();
+  const top = `<p class="u-sub" style="margin:-6px 0 12px">${esc(D.me.name)} · ${esc(roleL())}</p>
+    <div class="u-seg" id="mLang" style="margin:0 0 10px">${[['lv', 'LV'], ['ru', 'RU'], ['en', 'EN']].map(([k, t]) => `<button type="button" data-l="${k}" aria-pressed="${l === k}">${t}</button>`).join('')}</div>
+    <div class="u-card" style="margin:0 0 10px"><label class="u-switch"><span class="u-t"><b>Tumšais režīms</b></span><input type="checkbox" id="mDark" ${dark ? 'checked' : ''}></label></div>`;
+  const R = routes(), mine = !M ? myKeys(R.map(r => r.k)) : [];
+  const G = S.tab === 'objs' ? (D.groups || []) : [];
+  const s = menuSheet(L3('Izvēlne', 'Меню', 'Menu'), [
+    mine.length && R.find(r => r.k === (S.rt || mine[0])) ? ['Viss maršruts · Google Maps', () => { const r = R.find(z => z.k === (S.rt || mine[0])); const c = curCall(), xs = (crewsOf(c)[r.k] || []).filter(open_); window.open(routeUrl(xs.length ? xs : r.objs), '_blank', 'noopener'); }] : null,
+    M ? ['Jauns maršruts', () => rtSheet('')] : null,
+    M ? ['Maršrutu tāfele', () => go({ k: 'board' }), 'Pārvietot adreses starp maršrutiem'] : null,
+    M ? ['Atskaite', () => reportSheet()] : null,
+    M ? ['Žurnāls', () => logSheet()] : null,
+    can('admin') ? ['Noteikumi', () => go({ k: 'rules', bl: 'Sniega tīrīšana' }), 'Kad izsaukt un ko prasīt'] : null,
+    ...G.map(g => ['Grupa: ' + g.name.replace('Valsts nekustamie īpašumi', 'VNĪ'), () => { S.grp = g.name; draw(); }, 'Filtrs pēc grupas']),
+    G.length && S.grp ? ['Bez grupas filtra', () => { S.grp = ''; draw(); }] : null,
+    ['Atjaunot', () => load().then(() => toast('Atjaunots')).catch(err => toast(err.message, 'err'))],
+    window.SHXR ? ['Palīdzība un pamācība', () => SHXR.openSheet()] : null,
+    S.pin ? ['Iziet', () => logout()] : null
+  ], top);
+  s.querySelector('#mLang').onclick = (e) => { const b = e.target.closest('[data-l]'); if (!b) return; closeSheet(); if (window.SHI) SHI.set(b.dataset.l); else { ls.set('sh_lang', b.dataset.l); relang(); } };
+  s.querySelector('#mDark').onchange = (e) => { const t = e.target.checked ? 'dark' : 'light'; applyTheme(t); ls.set('sh_theme', t); };
+}
+function logSheet() { sheet(`<div class="hd"><h3>Žurnāls</h3>${X}</div><div class="u-card">${(S.D.logs || []).slice(0, 40).map(l => `<div class="u-kv" style="flex-direction:column;gap:2px"><b style="text-align:left">${esc(l.teksts)}</b><span>${esc(l.laiks)}</span></div>`).join('') || empty('Tukšs')}</div>`); ruDom($('sheetBg')); }
+const routeUrl = (list) => { const L = list.map(x => navQ(S.objBy[x.anorm] || {}, x.adrese)).slice(0, 10); const dst = L.pop() || ''; return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(dst) + (L.length ? '&waypoints=' + encodeURIComponent(L.join('|')) : ''); };
+
+/* ---------- Pretenzijas (paziņojums sarakstā) ---------- */
+function claimNote() {
+  const L = clOpen(); if (!L.length || !can('izpilditajs')) return '';
+  return note('bad', esc(L3('Pretenzijas', 'Претензии', 'Complaints') + ' · ' + L.length + ': ' + (can('vaditajs') ? L3('gaida izpildītāja labojumu', 'ждут исправления исполнителя', 'waiting for the contractor’s fix') : L3('jālabo un jāpievieno bilde', 'исправить и добавить фото', 'fix and add a photo')) + ' — ' + L.slice(0, 3).map(c => c.adrese).join(', ') + (L.length > 3 ? '…' : '')), 'clmB');
+}
+function claimsOpen() { const L = clOpen(); if (L.length === 1) return claimView(L[0]);
+  sheet(`<div class="hd"><h3>Pretenzijas · ${L.length}</h3>${X}</div><div class="list">${L.map(c => `<button type="button" class="card clmc open" data-cl="${esc(c.id)}"><b>${esc(c.adrese)} · ${esc(lvS(c.datums))}</b><span>${esc(c.teksts)}</span></button>`).join('')}</div>`);
+  $('sheetBg').querySelectorAll('[data-cl]').forEach(x => x.onclick = () => claimView(L.find(c => c.id === x.dataset.cl))); ruDom($('sheetBg')); }
+
+/* ---------- Izsaukuma paziņojums ---------- */
+function callNote(c) {
+  const D = S.D;
+  if (!c) return note('', esc(D.cfg.auto ? L3('Izsaukums izveidosies pats, kad prognozēs ≥ ' + nf1(D.cfg.snowCm) + ' cm sniega.', 'Вызов создастся сам, когда прогноз будет ≥ ' + nf1(D.cfg.snowCm) + ' см снега.', 'A call-out will be created when the forecast is ≥ ' + nf1(D.cfg.snowCm) + ' cm of snow.') : L3('Automātiskie izsaukumi izslēgti.', 'Автоматические вызовы выключены.', 'Automatic call-outs are off.')));
+  const day = c.datums === D.today ? '' : DAYL(c.datums) + ' · ';
+  const src = c.avots === 'prognoze' ? (c.veids === 'kaisisana' ? L3('apledojums', 'гололёд', 'icy roads') : L3('pēc prognozes ', 'по прогнозу ', 'forecast ') + nf1(c.cm) + CM()) : (c.apstiprinaja ? L3('izsauca ', 'вызвал ', 'called out by ') + c.apstiprinaja : '');
+  if (c.statuss === 'gaida') return note('warn', esc(day + L3('Izsaukums gaida apstiprinājumu', 'Вызов ждёт подтверждения', 'Call-out awaiting approval') + (src ? ' · ' + src : '')));
+  if (c.statuss === 'aktivs') return note('', esc(day + L3('Izsaukums aktīvs', 'Вызов активен', 'Call-out active') + (src ? ' · ' + src : '')));
+  if (c.statuss === 'atcelts') return note('bad', esc(day + L3('Izsaukums atcelts', 'Вызов отменён', 'Call-out cancelled')));
+  return note('ok', esc(L3('Izsaukums pabeigts', 'Вызов завершён', 'Call-out finished') + ' · ' + lvS(c.datums)));
+}
+const CB = (st) => ({ gaida: [L3('Gaida', 'Ждёт', 'Waiting'), 'warn'], aktivs: [L3('Aktīvs', 'Активен', 'Active'), 'info'], beigts: [L3('Pabeigts', 'Завершён', 'Finished'), 'ok'], atcelts: [L3('Atcelts', 'Отменён', 'Cancelled'), 'bad'] })[st] || ['', ''];
+function rtBadge(c, xs) {
+  if (!xs.length) return '';
+  if (xs.every(x => !open_(x))) return badge('ok', L3('Gatavs', 'Готово', 'Done'));
+  const lg = lagOf(c, xs); if (lg) return badge('warn', L3('Atpaliek ~', 'Отстаёт ~', 'Behind ~') + lg + L3(' min', ' мин', ' min'));
+  if (xs.some(x => x.sakums || J(x.dati).brauc || !open_(x))) return badge('info', L3('Brauc', 'Едет', 'Driving'));
+  if (c && c.statuss === 'beigts') return badge('bad', L3('Nav tīrīts', 'Не убрано', 'Not cleared'));
+  return badge('', L3('Gaida', 'Ждёт', 'Waiting'));
+}
+
+/* ---------- Maršruta adreses (10.1): ✓ notīrītie, «Tagad», attālums līdz nākamajai ---------- */
+function stopRows(c, xs, live) {
+  const cur = live ? xs.find(x => open_(x) && !x.pending) : null, M = isMgr(); let prev = null;
+  return xs.map((x, i) => { const o = S.objBy[x.anorm] || {}, d = J(x.dati), cl = clOf(x.id);
+    let lead = `<span class="u-num">${i + 1}</span>`, sub, bd = '';
+    if (x.statuss === 'done') { lead = `<span class="u-num done">${NI.check}</span>`; sub = x.pending ? L3('Gaida internetu', 'Ждёт интернета', 'Waiting for internet') : L3('Notīrīts ', 'Очищено ', 'Cleared ') + x.laiks + (M && x.izpilditajs ? ' · ' + x.izpilditajs : ''); }
+    else if (x.statuss === 'cant') { lead = `<span class="u-num bad">${i + 1}</span>`; sub = L3('Nevarēja: ', 'Не получилось: ', 'Could not: ') + ruS(String(x.iemesls || '').replace(/ · gaida internetu$/, '')); bd = badge('bad', L3('Nevar', 'Нельзя', 'Can’t')); }
+    else { const k = km(prev, o);
+      sub = x === cur ? jat(x) : x.sakums ? L3('Tīra kopš ', 'Убирает с ', 'Clearing since ') + x.sakums : d.brauc ? L3('Ceļā kopš ', 'В пути с ', 'On the way since ') + d.brauc : k ? kmT(k) : (o.piezime || jat(x));
+      bd = x === cur ? badge('info', L3('Tagad', 'Сейчас', 'Now')) : x.sakums ? badge('warn', L3('Tīra', 'Убирает', 'Clearing')) : d.brauc ? badge('info', L3('Ceļā', 'В пути', 'On the way')) : ''; }
+    if (cl && cl.statuss === 'atverta') bd = badge('bad', L3('Pretenzija', 'Претензия', 'Complaint'));
+    if (o.lat != null) prev = o;
+    return `<button type="button" class="u-row" data-v="${esc(x.id)}">${lead}<span class="u-t"><b>${esc(x.adrese)}</b><small>${esc(sub)}${thrN(x)}</small></span>${bd}</button>`; }).join('');
+}
+const objRows = (objs) => objs.map((o, i) => `<button type="button" class="u-row" data-oa="${esc(o.anorm)}"><span class="u-num">${i + 1}</span><span class="u-t"><b>${esc(o.adrese)}</b><small>${esc([o.piezime, objH(o) ? hTxt(objH(o)) : ''].filter(Boolean).join(' · ') || L3('Stāvvieta, brauktuve', 'Стоянка, проезд', 'Parking, driveway'))}</small></span></button>`).join('');
+const contBtn = (cur) => cur ? btn('goCur', '', NI.play, L3('Turpināt: ', 'Продолжить: ', 'Continue: ') + shortA(cur.adrese)) : '';
+
+/* 10.1 Mans maršruts (traktorists / SIA) */
+function drawMine(v) {
+  const D = S.D, c = curCall(), cr = crewsOf(c), R = routes();
+  const keys = [...new Set(Object.keys(cr).concat(R.filter(r => r.objs.length).map(r => r.k)))], mine = myKeys(keys);
+  if (!mine.length) { $('hdSub').textContent = roleL(); v.innerHTML = callNote(c) + note('warn', esc(L3('Jums vēl nav piešķirts maršruts', 'Вам ещё не назначен маршрут', 'No route assigned to you yet'))); return; }
+  if (mine.indexOf(S.rt) === -1) S.rt = mine[0];
+  const k = S.rt, xs = cr[k] || [], r = R.find(z => z.k === k), live = !!c && c.statuss === 'aktivs', cur = live ? xs.find(x => open_(x) && !x.pending) : null;
+  $('hdSub').textContent = k + ' · ' + roleL();
+  v.innerHTML = `${claimNote()}${callNote(c)}
+    ${mine.length > 1 ? `<div class="u-seg sgx" id="rtSeg">${mine.map(m => `<button type="button" data-rk="${esc(m)}" aria-pressed="${m === k}">${esc(m)}</button>`).join('')}</div>` : ''}
+    <div class="u-card">${xs.length ? stopRows(c, xs, live) : r && r.objs.length ? objRows(r.objs) : empty(L3('Nav adrešu', 'Нет адресов', 'No addresses'))}</div>
+    ${live && xs.length && xs.every(x => !open_(x)) ? note('ok', esc(L3('Maršruts pabeigts', 'Маршрут завершён', 'Route finished'))) : ''}
+    ${foot(contBtn(cur))}`;
+  const sg = $('rtSeg'); if (sg) sg.onclick = (e) => { const b = e.target.closest('[data-rk]'); if (b) { S.rt = b.dataset.rk; draw(); } };
+  const g = $('goCur'); if (g) g.onclick = () => go({ k: 'visit', id: cur.id });
+}
+
+/* 10.6 Izsaukums: rādītāji + maršruti (vadītāja «Maršruts» cilne un izsaukuma ekrāns) */
+function callBody(v, c, scr) {
+  const D = S.D, cr = crewsOf(c), R = routes(), own = D.own || {}, vs = c ? D.visits.filter(x => x.izs === c.id) : [], M = can('vaditajs');
+  const keys = (vs.length ? Object.keys(cr) : R.map(r => r.k)).sort((a, b) => (a === KB) - (b === KB) || a.localeCompare(b, 'lv', { numeric: true }));
+  const dn = vs.filter(x => x.statuss === 'done').length, ct = vs.filter(x => x.statuss === 'cant').length;
+  if (!scr) $('hdSub').textContent = roleL();
+  const rows = keys.map(k => { const xs = cr[k] || [], r = R.find(z => z.k === k) || { objs: [], h: 0 }; let sub, bd = '';
+    if (vs.length) { const d = xs.filter(x => x.statuss === 'done').length, st = xs.some(x => x.sakums || J(x.dati).brauc || !open_(x));
+      sub = OBJN(xs.length) + ' · ' + (d === xs.length ? L3('visi notīrīti', 'все очищены', 'all cleared') : st ? d + ' ' + L3('notīrīti', 'очищено', 'cleared') : L3('nav sācis', 'не начал', 'not started')); bd = rtBadge(c, xs); }
+    else sub = OBJN(r.objs.length) + (r.h ? ' · ' + hTxt(r.h) : '');
+    return `<button type="button" class="u-row" data-rt="${esc(k)}" data-c="${c && vs.length ? esc(c.id) : ''}"><span class="u-t"><b>${esc(ruS(k))}${own[k] ? ' · ' + esc(own[k]) : ''}</b><small>${esc(sub)}</small></span>${bd}</button>`; }).join('');
+  let ft = '';
+  if (M && c && c.statuss === 'gaida') ft = `<div class="u-btns">${btn('cCancel', 'line', NI.x, L3('Atcelt', 'Отменить', 'Cancel'))}${btn('cOk', 'green', NI.ok, L3('Apstiprināt', 'Подтвердить', 'Approve'))}</div>`;
+  else if (M && c && c.statuss === 'aktivs') ft = btn('cFin', '', NI.ok, L3('Pabeigt izsaukumu', 'Завершить вызов', 'Finish call-out'));
+  else if (M && !scr) ft = btn('cNew', '', NI.plus, L3('Izsaukt tīrīšanu', 'Вызвать уборку', 'Call out clearing'));
+  if (M && scr) ft = btn('cRep', 'line', NI.doc, L3('Atskaite: stundas un objekti', 'Отчёт: часы и объекты', 'Report: hours and properties')) + ft;
+  const st = c ? ({ gaida: L3('gaida apstiprinājumu', 'ждёт подтверждения', 'awaiting approval'), aktivs: L3('aktīvs', 'активен', 'active'), beigts: L3('pabeigts', 'завершён', 'finished'), atcelts: L3('atcelts', 'отменён', 'cancelled') })[c.statuss] || '' : '';
+  v.innerHTML = `${scr ? `<div><h1 class="u-h1">${esc(L3('Izsaukums · ', 'Вызов · ', 'Call-out · ') + dayLong(c.datums))}</h1><p class="u-sub">${esc([c.veids === 'kaisisana' ? L3('Kaisīšana', 'Посыпка', 'Gritting') : L3('Tīrīšana', 'Уборка', 'Clearing'), c.cm ? nf1(c.cm) + CM() : '', st].filter(Boolean).join(' · '))}</p></div>` : claimNote() + callNote(c)}
+    ${vs.length ? `<div class="u-kpis"><div class="u-kpi"><small>${esc(L3('Notīrīti objekti', 'Очищено объектов', 'Properties cleared'))}</small><b>${dn} / ${vs.length}</b></div><div class="u-kpi"><small>${esc(L3('Nevarēja', 'Не получилось', 'Could not'))}</small><b class="${ct ? 'warn' : ''}">${ct}</b></div></div>` : ''}
+    <div class="u-card">${rows || empty(L3('Maršrutu nav — pievienojiet objektus cilnē «Objekti».', 'Маршрутов нет — добавьте объекты во вкладке «Объекты».', 'No routes — add properties in the «Properties» tab.'))}</div>
+    ${foot(ft)}`;
+  bindCall(v, c);
+}
+function bindCall(v, c) {
+  const a = (id, ac, msg, conf) => { const b = v.querySelector('#' + id); if (b && c) b.onclick = async () => { if (conf && !confirm(ruS(conf))) return; busy(b, '…'); try { const r = await api(ac, { id: c.id }); toast(msg + (r.added ? ' · ' + r.added + ' adreses' : '')); await load(); } catch (err) { toast(err.message, 'err'); unbusy(b); } }; };
+  a('cOk', 'approve', 'Apstiprināts — traktoristi redz maršrutus'); a('cCancel', 'cancel', 'Izsaukums atcelts', 'Atcelt šo izsaukumu?'); a('cFin', 'finish', 'Izsaukums pabeigts', 'Pabeigt izsaukumu? Nenotīrītās adreses paliks atzīmētas.');
+  const n = v.querySelector('#cNew'); if (n) n.onclick = () => callSheet();
+  const rp = v.querySelector('#cRep'); if (rp) rp.onclick = () => reportSheet(c ? c.datums.slice(0, 7) : '');
+}
+SCR.call = (v, s) => { const c = S.D.calls.find(x => x.id === s.id); if (!c) { S.scr = null; return draw0(); } s.t = 'Izsaukums'; callBody(v, c, true); };
+
+/* 10.5 Izsaukumi */
+function drawCalls(v) {
+  const D = S.D, M = can('vaditajs'); $('hdSub').textContent = roleL();
+  const gd = D.calls.find(c => c.statuss === 'gaida');
+  const rows = D.calls.map(c => { const vs = D.visits.filter(x => x.izs === c.id), nr = new Set(vs.map(x => x.brigade || KB)).size, B = CB(c.statuss);
+    const sub = [c.cm ? nf1(c.cm) + CM() : c.avots === 'poga' ? L3('ar pogu', 'кнопкой', 'by button') : '', nr ? PLN(nr, ['maršruts', 'maršruti'], ['маршрут', 'маршрута', 'маршрутов'], ['route', 'routes']) : '', vs.length ? OBJN(vs.length) : ''].filter(Boolean).join(' · ');
+    return `<button type="button" class="u-row" data-call="${esc(c.id)}"><span class="u-t"><b>${esc(DAYL(c.datums) + ' · ' + (c.veids === 'kaisisana' ? L3('kaisīšana', 'посыпка', 'gritting') : L3('tīrīšana', 'уборка', 'clearing')))}</b><small>${esc(sub || (c.apstiprinaja || ''))}</small></span>${badge(B[1], B[0])}</button>`; }).join('');
+  const gn = gd ? (gd.avots === 'prognoze' && gd.cm ? L3('Prognoze: ', 'Прогноз: ', 'Forecast: ') + DAYL(gd.datums).toLowerCase() + ' ' + nf1(gd.cm) + CM() + L3('. Apstiprini izsaukumu', '. Подтвердите вызов', '. Approve the call-out') : DAYL(gd.datums) + ': ' + L3('izsaukums gaida apstiprinājumu', 'вызов ждёт подтверждения', 'call-out awaiting approval')) : '';
+  v.innerHTML = `${M && gd ? note('warn', esc(gn)) : ''}<div class="u-card">${rows || empty(L3('Vēl nav izsaukumu', 'Вызовов ещё нет', 'No call-outs yet'))}</div>
+    ${M ? foot(btn('cNew', 'line', NI.plus, L3('Izsaukt tīrīšanu tagad', 'Вызвать уборку сейчас', 'Call out clearing now')) + (gd ? `<div class="u-btns">${btn('cCancel', 'line', NI.x, L3('Atcelt', 'Отменить', 'Cancel'))}${btn('cOk', 'green', NI.ok, L3('Apstiprināt', 'Подтвердить', 'Approve'))}</div>` : '')) : ''}`;
+  bindCall(v, gd || null);
+  const n = $('cNew'); if (n) n.onclick = () => callSheet();
+}
+
+/* Maršruta ekrāns (adreses secībā; vadītājam ⋯ — secība, optimizēt, adreses, SIA) */
+SCR.route = (v, s) => {
+  const D = S.D, c = s.call ? D.calls.find(x => x.id === s.call) : curCall(), cr = crewsOf(c), k = s.rt, xs = cr[k] || [], r = routes().find(z => z.k === k) || { objs: [], h: 0 }, own = D.own || {}, M = can('vaditajs');
+  s.t = k; const live = !!c && c.statuss === 'aktivs', lg = lagOf(c, xs), cur = live && can('izpilditajs') && !M ? xs.find(x => open_(x) && !x.pending) : null, n = xs.length || r.objs.length;
+  const pf = xs.reduce((a, x) => a + (x.statuss === 'done' ? planH(x) * 60 : 0), 0), ff = xs.reduce((a, x) => a + factM(x), 0);
+  v.innerHTML = `<div><h1 class="u-h1">${esc(ruS(k))}</h1><p class="u-sub">${esc([own[k], OBJN(n), r.h ? hTxt(r.h) : '', c && xs.length ? DAYL(c.datums) : ''].filter(Boolean).join(' · '))}</p></div>
+    ${lg ? note('warn', esc(L3('Atpaliek no plāna ~', 'Отстаёт от плана ~', 'Behind plan ~') + lg + L3(' min', ' мин', ' min'))) : ''}${ff ? note('', esc(L3('Izdarītais: plāns ', 'Сделано: план ', 'Done: plan ') + hmTxt(pf) + L3(' · fakts ', ' · факт ', ' · actual ') + hmTxt(ff))) : ''}
+    <div class="u-card">${xs.length ? stopRows(c, xs, live) : r.objs.length ? objRows(r.objs) : empty(L3('Nav adrešu', 'Нет адресов', 'No addresses'))}</div>
+    ${foot(contBtn(cur) + btn('rMap', 'line', NI.map, L3('Rādīt kartē', 'Показать на карте', 'Show on map')))}`;
+  const g = $('goCur'); if (g) g.onclick = () => go({ k: 'visit', id: cur.id });
+  $('rMap').onclick = () => { S.mrt = k; S.tab = 'map'; S.scr = null; S.stk = []; drawTabs(); draw(); scrollTo(0, 0); };
+  const L = xs.length ? xs : r.objs;
+  S.scrMenu = () => menuSheet(ruS(k), [
+    M && k !== KB ? ['Pievienot adreses', () => rtSheet(k)] : null,
+    M && L.length > 1 ? ['Secība', () => orderSheet(k, L), L3('Velciet adresi vai ↑ ↓', 'Перетащите адрес или ↑ ↓', 'Drag an address or ↑ ↓')] : null,
+    M && L.length > 1 && k !== KB ? ['Optimizēt', async () => { try { const q = await api('optimize', { brigade: k }); toast(q.after < q.before ? 'Optimizēts · pārbraucieni ' + q.before + ' → ' + q.after + ' min' : 'Secība jau ir īsākā · ' + q.after + ' min pārbraucieni'); await load(); } catch (err) { toast(err.message, 'err'); } }] : null,
+    M && k !== KB && !D.me.company ? ['Izpildītājs (SIA)', () => ownSheet(k), own[k] || L3('— nav piešķirts —', '— не назначен —', '— not assigned —')] : null,
+    L.length ? ['Viss maršruts · Google Maps', () => window.open(routeUrl(xs.length ? xs.filter(open_) : r.objs), '_blank', 'noopener')] : null
+  ]);
+};
+function ownSheet(k) {
+  const s = sheet(`<div class="hd"><h3>${esc(ruS(k))}</h3>${X}</div>${ownSel(k)}`); ruDom(s);
+  const sl = s.querySelector('[data-own]'); if (sl) sl.onchange = async () => { sl.disabled = true; try { const r = await api('setOwner', { brigade: k, sia: sl.value }); S.D.own = r.own; closeSheet(); toast(ruS(k) + ' → ' + (sl.value || L3('bez izpildītāja', 'без исполнителя', 'no contractor'))); await load(); } catch (err) { toast(err.message, 'err'); sl.disabled = false; } };
+}
+SCR.board = (v, s) => { s.t = 'Maršrutu tāfele'; return drawBoard(v); };
+
+/* 10.2 Uz objekta — 3 soļi: Braucu → Tīru → Pabeigts (bilde tikai pēc) */
+function visitMenu(x, o, live) {
+  return () => menuSheet(shortA(x.adrese), [
+    live ? ['Piezīme vadītājam', () => noteSheet(x), (S.draft && S.draft[x.id] && S.draft[x.id].note) || ''] : null,
+    live ? ['Komentāri', () => { const s = sheet(`<div class="hd"><h3>Komentāri</h3>${X}</div>`); thrBlock(x, s); }] : null,
+    can('izpilditajs') ? ['Pamanīju bojājumu', () => bojSheet(x)] : null,
+    ['Objekta kartiņa', () => go({ k: 'obj', a: x.anorm })],
+    o.vaditajs_tel ? ['Zvanīt vadītājam', () => { location.href = telU(o.vaditajs_tel); }, o.vaditajs || ''] : null
+  ]);
+}
+function noteSheet(x) {
+  const P = (S.draft || {})[x.id]; if (!P) return;
+  const s = sheet(`<div class="hd"><h3>Piezīme vadītājam</h3>${X}</div><div class="u-field" style="margin:0 0 12px"><input class="u-input" id="nT" maxlength="300" placeholder="Piem. bojāts…" value="${esc(P.note || '')}"></div>${btn('nSv', '', NI.ok, L3('Saglabāt', 'Сохранить', 'Save'))}`); ruDom(s);
+  s.querySelector('#nSv').onclick = () => { P.note = s.querySelector('#nT').value.trim(); draftSave(x.id, P); closeSheet(); toast('Saglabāts'); };
+}
+function photoTile(host, arr, req, onCh) {
+  const mk = (cap) => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true; if (cap) i.setAttribute('capture', 'environment'); i.hidden = true; host.after(i); return i; };
+  const cam = mk(true), gal = mk(false);
+  const drawP = () => { host.innerHTML = `<button type="button" class="u-photo${arr.length ? ' has' : ''}" id="phCam">${arr.length ? `<img src="${arr[arr.length - 1]}" alt="">` : ''}<span class="phl">${NI.cam}<span>${esc(arr.length ? L3('Bilde pēc tīrīšanas', 'Фото после уборки', 'Photo after clearing') + ' (' + arr.length + '/4)' : L3('Bilde pēc tīrīšanas', 'Фото после уборки', 'Photo after clearing') + (req ? L3(' · obligāti', ' · обязательно', ' · required') : ''))}</span></span></button>
+    <div class="phx">${arr.map((p, i) => `<div class="ph" style="background-image:url('${p}')"><button type="button" data-rm="${i}" aria-label="Noņemt bildi">×</button></div>`).join('')}${arr.length < 4 ? `<button type="button" class="lnk" data-gal>${esc(L3('No galerijas', 'Из галереи', 'From gallery'))}</button>` : ''}</div>`; ruDom(host); };
+  host.onclick = (e) => { const rm = e.target.closest('[data-rm]'); if (rm) { arr.splice(+rm.dataset.rm, 1); drawP(); onCh(); return; } if (e.target.closest('#phCam')) { if (arr.length < 4) cam.click(); return; } if (e.target.closest('[data-gal]')) gal.click(); };
+  const on = async (inp) => { PH_BUSY++; try { for (const f of [...inp.files].slice(0, 4 - arr.length)) { try { arr.push(await shrink(f, 1400)); } catch (err) { toast(err.message, 'err'); } } } finally { PH_BUSY--; } inp.value = ''; drawP(); onCh(); };
+  cam.onchange = () => on(cam); gal.onchange = () => on(gal); drawP();
+}
+SCR.visit = async (v, s) => {
+  const D = S.D, x = D.visits.find(z => z.id === s.id); if (!x) { S.scr = null; return draw0(); }
+  const o = S.objBy[x.anorm] || {}, od = J(o.dati), rd = J(x.dati), C = D.cfg, M = can('vaditajs');
+  const L = D.visits.filter(z => (z.izs || '') === (x.izs || '') && (z.brigade || '') === (x.brigade || '')).sort(bySeq), i = L.findIndex(z => z.id === x.id);
+  s.t = shortA(x.adrese);
+  const hd = `<div><h1 class="u-h1">${esc(x.adrese)}</h1><p class="u-sub">${esc((x.izs ? (i + 1) + '. ' + L3('no', 'из', 'of') + ' ' + L.length : L3('Pieteikums', 'Заявка', 'Request')) + (x.brigade ? ' · ' + ruS(x.brigade) : ''))}</p></div>`;
+  const brauc = rd.brauc || '', stp = x.statuss === 'done' ? 4 : x.sakums ? 3 : brauc ? 2 : 1;
+  const steps = x.statuss === 'cant' ? '' : `<div class="u-steps">${['Braucu', 'Tīru', 'Pabeigts'].map((t, j) => `<div class="${j < stp - 1 ? 'on' : ''}${j === stp - 2 ? ' cur' : ''}">${t}</div>`).join('')}</div>`;
+  const card = `<div class="u-card">${kvR('Sākts', x.sakums || (brauc ? L3('ceļā no ', 'в пути с ', 'on the way since ') + brauc : '—'))}${kvR('Jātīra', jat(x))}
+    <div class="u-kv"><span>Piekļuve</span><b>${o.piekluve ? '<button type="button" class="lnk" id="vAcc">Skatīt objektā</button>' : '—'}</b></div>${o.piekluve ? `<div class="u-kv acc" id="vAccT" hidden><b>${accHtml(o.piekluve)}</b></div>` : ''}
+    ${x.statuss !== 'done' ? `<div class="u-kv"><span>Ceļš</span><b><a class="lnk" href="${wazeU(o, x.adrese)}" target="_blank" rel="noopener">Waze</a> · <a class="lnk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(navQ(o, x.adrese))}" target="_blank" rel="noopener">Google</a></b></div>` : ''}</div>`;
+  const notes = (x.avots === 'pieteikums' ? note('', esc(L3('Pieteikums', 'Заявка', 'Request') + (x.steidzami ? ' · ' + L3('steidzami', 'срочно', 'urgent') : '') + (x.apraksts ? ': ' + x.apraksts : ''))) : '')
+    + (isLast(rd) ? note('warn', esc(L3('Riska zona: ', 'Зона риска: ', 'Danger zone: ') + (rd.zona || L3('lāstekas / jumts', 'сосульки / крыша', 'icicles / roof')) + L3(' — norobežot', ' — оградить', ' — fence it off'))) : '')
+    + (o.piezime ? note('', esc(o.piezime)) : '');
+  const bindAcc = () => { const a = $('vAcc'); if (a) a.onclick = () => { const t = $('vAccT'); t.hidden = !t.hidden; }; };
+  if (x.statuss === 'done') {
+    const iz = J(x.izpilde);
+    v.innerHTML = hd + steps + note('ok', esc(L3('Notīrīts', 'Очищено', 'Cleared') + ' ' + lvS(x.datums) + ' ' + (x.sakums ? x.sakums + '–' : '') + x.laiks + (x.izpilditajs ? ' · ' + x.izpilditajs : '')))
+      + `<div class="u-card">${kvR('Sākts', x.sakums || '—')}${kvR('Pabeigts ', x.laiks || '—')}${factM(x) ? kvR('Fakts', hmTxt(factM(x))) : ''}${planH(x) ? kvR('Plāns', hTxt(planH(x))) : ''}${iz.zona ? kvR('Riska zona', 'norobežota') : ''}</div>${x.piezime ? note('', esc(x.piezime)) : ''}
+      <div class="u-card pad"><p class="u-cap0">${esc(L3('Bilde pēc tīrīšanas', 'Фото после уборки', 'Photo after clearing'))}</p><div class="thumbs">${thumbs(x.foto, 'Bilde pēc darba') || `<span class="u-mut">${esc(L3('Bez bildes', 'Без фото', 'No photo'))}</span>`}</div>${x.foto_pirms ? `<p class="u-cap0" style="margin-top:12px">${esc(L3('Pirms', 'До', 'Before'))}</p><div class="thumbs">${thumbs(x.foto_pirms, 'Bilde pirms darba')}</div>` : ''}</div><div id="vX"></div>`;
+    claimBlock(x, $('vX')); thrBlock(x, $('vX')); S.scrMenu = visitMenu(x, o, false); return;
+  }
+  if (x.statuss === 'cant') {
+    v.innerHTML = hd + note('bad', esc(L3('Nevarēja', 'Не получилось', 'Could not') + ': ' + ruS(x.iemesls) + ' · ' + (x.izpilditajs || '') + ' ' + (x.laiks || ''))) + (x.piezime ? note('', esc(x.piezime)) : '') + card + (M ? foot(btn('vRe', '', NI.back, L3('Atgriezt maršrutā', 'Вернуть в маршрут', 'Return to route'))) : '');
+    bindAcc(); S.scrMenu = visitMenu(x, o, false);
+    const r = $('vRe'); if (r) r.onclick = async () => { busy(r, '…'); try { await api('reopen', { id: x.id }); toast('Atgriezts maršrutā'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(r); } };
+    return;
+  }
+  if (!can('izpilditajs') || !DONE.canNow(x) || x.pending) {
+    v.innerHTML = hd + steps + card + notes + (can('izpilditajs') && !x.pending ? note('warn', esc(ruS(DONE.waitText(x)))) : '') + (!can('izpilditajs') ? note('', esc(L3('Jums ir skatīšanās tiesības.', 'У вас права только на просмотр.', 'You have view-only access.'))) : '') + '<div id="vX"></div>';
+    bindAcc(); S.scrMenu = visitMenu(x, o, false); if (S.pin) thrBlock(x, $('vX')); return;
+  }
+  const P = await draftLoad(x.id, { before: [], after: [], why: '', note: '' }), sv = () => draftSave(x.id, P);
+  if (S.scr !== s) return;
+  const preq = C.photoReq || isLast(rd);
+  v.innerHTML = hd + steps + card + notes
+    + (stp === 3 && isLast(rd) ? `<div class="u-card"><label class="u-switch"><span class="u-t"><b>Riska zona norobežota</b><small>Lente / zīmes, bilde pievienota</small></span><input type="checkbox" id="dZ"></label></div>` : '')
+    + (stp === 3 ? '<div id="vPh" class="vph"></div>' + chkHtml(veidiOf(x, o)) : '')
+    + foot((stp === 1 ? btn('vGo', '', NI.nav, L3('Braucu uz objektu', 'Еду на объект', 'Driving to the property')) : stp === 2 ? btn('vStart', '', NI.play, L3('Sāku tīrīt', 'Начинаю уборку', 'Start clearing')) : btn('vDone', 'green', NI.ok, L3('Pabeidzu tīrīt', 'Закончил уборку', 'Finished clearing')))
+      + btn('vNo', 'line', NI.x, L3('Nevar notīrīt', 'Нельзя убрать', 'Can’t clear')));
+  bindAcc(); S.scrMenu = visitMenu(x, o, true);
+  if (stp === 3) photoTile($('vPh'), P.after, preq, sv);
+  $('vNo').onclick = () => go({ k: 'cant', id: x.id });
+  const gb = $('vGo'); if (gb) gb.onclick = async () => { busy(gb, '…'); try { await act('go', { id: x.id }); x.dati = JSON.stringify(Object.assign(J(x.dati), { brauc: nowHM() })); toast('Ceļā'); draw(); } catch (err) { toast(err.message, 'err'); unbusy(gb); } };
+  const st = $('vStart'); if (st) st.onclick = async () => { busy(st, '…'); try { await act('start', { id: x.id }); x.sakums = nowHM(); draw(); } catch (err) { toast(err.message, 'err'); unbusy(st); } };
+  const db = $('vDone'); if (db) db.onclick = async () => {
+    if (PH_BUSY) return toast('Bilde vēl apstrādājas — pagaidiet sekundi', 'err');
+    if (preq && !P.after.length) { $('vPh').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast('Pievienojiet bildi pēc darba', 'err'); }
+    const z = $('dZ'); if (z && !z.checked) { z.scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast('Lāstekas: atzīmējiet, ka riska zona norobežota', 'err'); }
+    { const miss = chkMiss(v, veidiOf(x, o)); if (miss.length) { $('chkL').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(tr('Atzīmējiet: ', 'Отметьте: ', 'Tick: ') + miss.join(', '), 'err'); } }
+    busy(db, 'Augšupielādē…');
+    try { await act('done', { id: x.id, checks: chkGet(v), photos: P.after, photosBefore: P.before, izpilde: { tehnika: od.tehnika || 'Traktors', kaisits: 'Nav', kg: 0, kravas: 0, zona: !!(z && z.checked) }, sakums: x.sakums || '', piezime: P.note || '' });
+      delete S.draft[x.id]; draftDel(x.id); toast(APP.doneL + ' ✓'); await load().catch(() => 0); swap({ k: 'next', id: x.id }); }
+    catch (err) { toast(err.message, 'err'); unbusy(db); }
+  };
+};
+/* 10.3 Nevar notīrīt */
+const WHY = ['Aizstāvēts ar auto', 'Nav piekļuves', 'Tehnika', 'Cits'];
+SCR.cant = async (v, s) => {
+  const x = S.D.visits.find(z => z.id === s.id); if (!x || !open_(x) || !can('izpilditajs')) { S.scr = null; return draw0(); }
+  s.t = shortA(x.adrese); if (!s.bl || s.bl === 'Maršruts') s.bl = shortA(x.adrese);
+  const P = await draftLoad(x.id, { before: [], after: [], why: '', note: '' }); if (S.scr !== s) return;
+  v.innerHTML = `<h1 class="u-h1">Kāpēc nevar notīrīt?</h1>
+    <div class="u-field"><span>Iemesls</span><div class="u-chips" id="cw">${WHY.map(w => `<button type="button" class="u-chip" data-w="${esc(w)}" aria-pressed="${P.why === w}">${esc(w)}</button>`).join('')}</div></div>
+    <label class="u-field"><span>Komentārs</span><textarea class="u-input" id="cT" rows="3" maxlength="300" placeholder="Piemēram: stāvvietā 6 auto">${esc(P.cnote || '')}</textarea></label>
+    ${foot(btn('cGo', '', NI.send, L3('Nosūtīt vadītājam', 'Отправить руководителю', 'Send to the manager')))}`;
+  $('cw').onclick = (e) => { const b = e.target.closest('[data-w]'); if (!b) return; P.why = P.why === b.dataset.w ? '' : b.dataset.w; v.querySelectorAll('#cw [data-w]').forEach(z => z.setAttribute('aria-pressed', z.dataset.w === P.why)); draftSave(x.id, P); };
+  $('cT').oninput = (e) => { P.cnote = e.target.value; draftSave(x.id, P); };
+  $('cGo').onclick = async (e) => { const b = $('cGo'); if (!P.why) return toast('Izvēlieties iemeslu', 'err');
+    busy(b, '…'); try { await act('cant', { id: x.id, iemesls: P.why, piezime: ($('cT').value || '').trim() }); delete S.draft[x.id]; draftDel(x.id); toast(ruS(APP.cantDone)); await load().catch(() => 0);
+      S.scr = S.stk.pop() || null; swap({ k: 'next', id: x.id }); } catch (err) { toast(err.message, 'err'); unbusy(b); } };
+};
+/* 10.4 Braukt uz nākamo? — Jā / Nē */
+SCR.next = (v, s) => {
+  const D = S.D, x = D.visits.find(z => z.id === s.id); if (!x) { S.scr = null; return draw0(); }
+  s.nb = true; s.t = shortA(x.adrese); $('uBack').hidden = true; $('btnMore').hidden = true;
+  const n = can('izpilditajs') ? nextStop(x) : null, L = D.visits.filter(z => (z.izs || '') === (x.izs || '') && (z.brigade || '') === (x.brigade || '')).sort(bySeq), ni = n ? L.findIndex(z => z.id === n.id) : -1;
+  const d = n ? km(S.objBy[x.anorm], S.objBy[n.anorm]) : 0, cant = x.statuss === 'cant';
+  v.innerHTML = `<div class="nx-sp"></div><div class="u-big nxb"><small>${esc(x.adrese)}</small><b class="${cant ? 'w' : 'g'}">${esc(cant ? L3('Atzīmēts', 'Отмечено', 'Marked') : L3('Notīrīts', 'Очищено', 'Cleared'))}</b><p>${esc(cant ? L3('Vadītājs redzēs', 'Руководитель увидит', 'The manager will see it') : (x.pending ? L3('gaida internetu', 'ждёт интернета', 'waiting for internet') : x.laiks || nowHM()) + ((x.foto || x.pending) ? ' · ' + L3('bilde saglabāta', 'фото сохранено', 'photo saved') : ''))}</p></div>
+    ${n ? `<h2 class="u-h2">${esc(L3('Braukt uz nākamo objektu?', 'Ехать на следующий объект?', 'Drive to the next property?'))}</h2>
+      <div class="u-card"><div class="u-row"><span class="u-num">${ni + 1}</span><span class="u-t"><b>${esc(n.adrese)}</b><small>${esc([(ni + 1) + '. ' + L3('no', 'из', 'of') + ' ' + L.length, kmT(d), d ? '~' + Math.max(2, Math.round(d * 2.4 + 2)) + L3(' min', ' мин', ' min') : ''].filter(Boolean).join(' · '))}</small></span></div></div>
+      <div class="nx-sp"></div>${foot(`<div class="u-btns">${btn('nxNo', 'line', NI.x, L3('Nē', 'Нет', 'No'))}${btn('nxYes', '', NI.map, L3('Jā, braukt', 'Да, ехать', 'Yes, drive'))}</div>`)}`
+    : `${note('ok', esc(L3('Maršruts pabeigts', 'Маршрут завершён', 'Route finished')))}<div class="nx-sp"></div>${foot(btn('nxNo', '', NI.back, L3('Uz maršrutu', 'К маршруту', 'To the route')))}`}`;
+  $('nxNo').onclick = () => back();
+  const y = $('nxYes'); if (y) y.onclick = async () => { busy(y, '…'); try { await act('go', { id: n.id }); const d2 = J(n.dati); if (!d2.brauc) { d2.brauc = nowHM(); n.dati = JSON.stringify(d2); } } catch (err) { toast(err.message, 'err'); } swap({ k: 'visit', id: n.id }); };
+};
+
+/* 10.7 Objekti: meklēt, maršruti, saraksts → objekta ekrāns */
+function drawObjs(v) {
+  const D = S.D, R = routes(); $('hdSub').textContent = L3('Objekti un maršruti', 'Объекты и маршруты', 'Properties and routes');
+  if (S.ort && !R.some(r => r.k === S.ort)) S.ort = '';
+  const g = (D.groups || []).find(x => x.name === S.grp);
+  v.innerHTML = `<label class="u-srch">${NI.search}<input class="u-input" id="oq" placeholder="Meklēt adresi" value="${esc(S.q)}" aria-label="Meklēt adresi" autocomplete="off"></label>
+    ${R.length ? `<div class="u-seg sgx" id="oSeg"><button type="button" data-or="" aria-pressed="${!S.ort}">Visi</button>${R.map(r => `<button type="button" data-or="${esc(r.k)}" aria-pressed="${S.ort === r.k}">${esc(ruS(r.k))}</button>`).join('')}</div>` : ''}
+    ${g ? `<div class="u-note">${NI.info}<span>${esc('Grupa: ' + g.name)}</span>${can('vaditajs') ? '<button type="button" class="lnk" id="gAll">Iestatīt visai grupai</button>' : ''}<button type="button" class="lnk" id="gOff" aria-label="Noņemt filtru">×</button></div>` : ''}
+    <div id="oL"></div>`;
+  const list = () => {
+    const inG = g ? new Set(g.adreses) : null, nq = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const L = D.objects.filter(o => (!inG || inG.has(o.adrese)) && (!S.ort || (active(o) && (o.brigade || KB) === S.ort)) && (!S.q || nq(o.adrese + ' ' + (o.vaditajs || '') + ' ' + (o.brigade || '')).includes(nq(S.q))))
+      .sort((a, b) => (active(b) - active(a)) || (!a.brigade - !b.brigade) || String(a.brigade || '').localeCompare(String(b.brigade || ''), 'lv', { numeric: true }) || (a.seq || 0) - (b.seq || 0) || a.adrese.localeCompare(b.adrese, 'lv'));
+    $('oL').innerHTML = `<div class="u-card">${L.slice(0, 300).map(o => { const ac = active(o);
+      const sub = !ac ? L3('Nav tīrīšanā', 'Не в уборке', 'Not in clearing') : !o.brigade ? L3('Bez maršruta', 'Без маршрута', 'No route') : (o.seq ? o.seq + L3('. vietā', '-е место', '. stop') : '') + (S.ort ? (o.piezime ? ' · ' + o.piezime : '') : ' · ' + ruS(o.brigade));
+      return `<button type="button" class="u-row${ac ? '' : ' off'}" data-oa="${esc(o.anorm)}"><span class="u-num">${ac && o.seq ? o.seq : '–'}</span><span class="u-t"><b>${esc(o.adrese)}</b><small>${esc(sub.replace(/^ · /, ''))}</small></span><span class="u-chev">${NI.chev}</span></button>`; }).join('') || empty(L3('Nekas neatbilst', 'Ничего не найдено', 'Nothing matches'))}</div>
+      ${L.length > 300 ? `<p class="u-copy">${esc(L3('Rāda 300 no ' + L.length + ' — sašauriniet meklēšanu', 'Показано 300 из ' + L.length + ' — уточните поиск', 'Showing 300 of ' + L.length + ' — narrow the search'))}</p>` : ''}`;
+    ruDom($('oL')); };
+  list();
+  $('oq').oninput = (e) => { S.q = e.target.value; list(); };
+  const sg = $('oSeg'); if (sg) sg.onclick = (e) => { const b = e.target.closest('[data-or]'); if (!b) return; S.ort = b.dataset.or; sg.querySelectorAll('[data-or]').forEach(z => z.setAttribute('aria-pressed', z === b)); list(); };
+  const ga = $('gAll'); if (ga) ga.onclick = () => editGroup(g);
+  const go_ = $('gOff'); if (go_) go_.onclick = () => { S.grp = ''; draw(); };
+}
+SCR.obj = async (v, s) => {
+  const D = S.D, o = S.objBy[s.a]; if (!o) { S.scr = null; return draw0(); }
+  s.t = shortA(o.adrese); const ac = active(o), last = ((D.last || []).find(l => l.anorm === o.anorm) || {}).d;
+  const gmaps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.lat ? o.lat + ',' + o.lng : o.adrese.replace(/^\s*(j|vn[iī])\s*\|\s*/i, '') + ', Latvija');
+  v.innerHTML = `<div><h1 class="u-h1">${esc(o.adrese)}</h1><p class="u-sub">${esc([o.grupa && o.grupa !== 'SH objekti' ? o.grupa : '', o.vaditajs ? L3('vadītājs ', 'руководитель ', 'manager ') + o.vaditajs : ''].filter(Boolean).join(' · ') || APP_T())}</p></div>
+    <div class="u-card">${kvR('Maršruts', ac ? ruS(o.brigade || L3('Bez maršruta', 'Без маршрута', 'No route')) : L3('Nav tīrīšanā', 'Не в уборке', 'Not in clearing'))}${kvR('Secība', ac && o.seq ? o.seq + L3('. vietā', '-е место', '. stop') : '—')}${objH(o) ? kvR('Stundas pie 15 cm', hTxt(objH(o))) : ''}${kvR('Pēdējā reize', last ? lvS(last) : '—')}
+      ${o.piekluve ? `<div class="u-kv"><span>Piekļuve</span><b>${accHtml(o.piekluve)}</b></div>` : ''}${o.piezime ? kvR('Piezīme', o.piezime) : ''}</div>
+    <div class="u-card pad"><p class="u-cap0">${esc(L3('Bildes pēc tīrīšanas', 'Фото после уборки', 'Photos after clearing'))}</p><div id="oPh" class="thumbs" style="flex-wrap:wrap"><span class="u-mut">${esc(L3('Ielādē…', 'Загрузка…', 'Loading…'))}</span></div></div>
+    <div class="u-card"><p class="u-cap">${esc(L3('Vēsture', 'История', 'History'))}</p><div id="oHist"></div></div>
+    ${foot((can('vaditajs') ? btn('oEdit', '', '', L3('Labot', 'Изменить', 'Edit')) : '') + `<a class="u-btn line" href="${gmaps}" target="_blank" rel="noopener">${NI.map}<span>Google Maps</span></a>`)}`;
+  const ed = $('oEdit'); if (ed) ed.onclick = () => editObj(o);
+  try {
+    const h = (await api('obj', { anorm: o.anorm })).hist; if (S.scr !== s) return;
+    const ph = h.filter(x => x.foto).flatMap(x => x.foto.split(',').filter(Boolean).map(id => ({ id, d: x.datums })));
+    $('oPh').innerHTML = ph.slice(0, 12).map(p => `<a href="${IMG.replace('w400', 'w1600') + encodeURIComponent(p.id)}" target="_blank" rel="noopener" title="${lvS(p.d)}"><img src="${IMG + encodeURIComponent(p.id)}" loading="lazy" decoding="async" alt="Bilde ${lvS(p.d)}" style="width:88px;height:88px"></a>`).join('') || `<span class="u-mut">${esc(L3('Vēl nav bilžu', 'Фото ещё нет', 'No photos yet'))}</span>`;
+    const SL = { done: [APP.doneL, 'ok'], plan: ['Ieplānots', ''], cant: ['Nevarēja', 'bad'] };
+    $('oHist').innerHTML = h.map(x => `<div class="u-kv"><span>${WDA()[dow(x.datums) - 1]}, ${lvS(x.datums)}${x.izpilditajs ? ' · ' + esc(x.izpilditajs) : ''}${x.iemesls ? ' · ' + esc(ruS(x.iemesls)) : ''}${chkSum(x.checks)}</span>${badge((SL[x.statuss] || SL.plan)[1], ruS((SL[x.statuss] || SL.plan)[0]))}</div>`).join('') || empty(L3('Vēl nav izbraukumu', 'Выездов ещё нет', 'No visits yet'));
+  } catch (err) { $('oPh').innerHTML = `<span class="u-mut">${esc(err.message)}</span>`; }
+};
+
+/* 10.8 Karte */
 async function drawMap(v) {
-  const D = S.D, d = S.day; $('hdTitle').textContent = 'Karte';
-  const day = SNOW ? D.visits.filter(x => x.izs === S.call) : D.visits.filter(x => x.datums === d), byA = {}; day.forEach(x => byA[x.anorm] = x);
-  const objs = D.objects.filter(active), withC = objs.filter(o => o.lat), noC = objs.filter(o => o.lat == null).length;
-  const RR = SNOW ? routes() : [], rcol = {}; RR.forEach(r => rcol[r.k] = r.col); if (S.mrt && !rcol[S.mrt]) S.mrt = '';
-  const rsel = SNOW && RR.length ? `<div class="f" style="margin:0 0 12px;max-width:420px"><label for="mRt">Maršruts</label><select id="mRt"><option value="">${L3('Visi maršruti', 'Все маршруты', 'All routes')} (${RR.length})</option>${RR.map(r => `<option value="${esc(r.k)}" ${S.mrt === r.k ? 'selected' : ''}>${esc(ruS(r.k))} · ${ADRN(r.objs.length)}${r.h ? ' · ' + hTxt(r.h) : ''}</option>`).join('')}</select></div>` : '';
-  const seg = SNOW ? rsel : `<div class="seg" style="margin:0 0 12px">${[0, 1, 2].map(i => addDays(D.today, i)).concat(D.visits.some(x => x.datums === d) && [0, 1, 2].every(i => addDays(D.today, i) !== d) ? [d] : []).map(x => `<button type="button" data-d="${x}" class="${x === d ? 'on' : ''}">${x === D.today ? 'Šodien' : x === addDays(D.today, 1) ? 'Rīt' : WDA()[dow(x) - 1] + ' ' + lvS(x)}</button>`).join('')}</div>`;
-  v.innerHTML = `${seg}<div class="grid2"><div class="main"><div id="map" style="height:min(62vh,620px);border-radius:var(--r-xl,28px);overflow:hidden;background:var(--surf)"></div>
-      <div class="legend"><span><i style="background:#3f7d5a;border-radius:50%"></i>${esc(APP.doneL)}</span><span><i style="background:#17201c;border-radius:50%"></i>${SNOW ? 'Maršrutā' : 'Ieplānots šai dienai'}</span>${SNOW ? '<span><i style="background:#2f6fb3;border-radius:50%"></i>Ceļā</span>' : ''}<span><i style="background:#c98a00;border-radius:50%"></i>${SNOW ? 'Tīra tagad' : 'Pārcelts'}</span><span><i style="background:#b9c2bd;border-radius:50%"></i>Citi objekti</span>${SNOW ? '<span><i style="background:linear-gradient(90deg,#2f6fb5,#c8553d,#2e8b57);height:4px;border-radius:2px"></i>Maršruta līnija (krāsa = maršruts)</span>' : ''}</div></div>
-      <div class="side"><div class="card" style="margin:0 0 8px"><b style="font-weight:800">${day.length} ${SNOW ? 'adreses izsaukumā' : 'izbraukumi · ' + qf(day.reduce((n, x) => n + (+((S.objBy[x.anorm] || {}).qty) || 0), 0))}</b>
-        <p style="margin:4px 0 0;font-size:13px;font-weight:700;color:var(--ink2)">${withC.length} no ${objs.length} objektiem uz kartes${noC ? ' · ' + noC + ' vēl bez koordinātām' + (SNOW ? ' (Mājas lieta tās nosaka pati)' : '') : ''}</p>
-        ${SNOW ? (D.calls.some(c => c.id === S.call && c.statuss === 'aktivs') ? `<p style="margin:6px 0 0;font-size:12.5px;font-weight:800;color:#3f7d5a">Dzīvā karte · atjaunojas ik minūti · ${esc(nowHM())}</p>` : '') + '<p style="margin:6px 0 0;font-size:12.5px;font-weight:700;color:var(--ink2)">Atrašanās vietu labo Mājas lietā: Objekts → Atrašanās vieta.</p>' : noC && can('vaditajs') ? '<button class="pill dk" id="mGeo" style="margin-top:10px">Atrast koordinātas</button>' : ''}</div>
-        <div class="list">${day.filter(x => !S.mrt || (x.brigade || KB) === S.mrt).slice().sort((a, b) => SNOW ? String(a.brigade).localeCompare(String(b.brigade), 'lv') || a.seq - b.seq : 0).map((x, i) => `<button type="button" class="stop s-${x.statuss === 'done' ? 'done' : x.statuss === 'cant' ? 'cant' : x.prio || x.sakums ? 'moved' : 'plan'}" data-v="${x.id}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(x.adrese)}</b><span>${SNOW ? esc(x.brigade || '—') : qf((S.objBy[x.anorm] || {}).qty)}</span></span></button>`).join('') || (SNOW ? RR.filter(r => !S.mrt || r.k === S.mrt).map(r => `<button type="button" class="obj" data-mr="${esc(r.k)}"><span class="tx"><b><i style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${r.col}"></i>${esc(r.k)}</b><span>${r.objs.length} adreses${r.h ? ' · ' + hTxt(r.h) : ''}</span></span><span class="chip">${S.mrt === r.k ? 'Visi' : 'Rādīt'}</span></button>`).join('') : '') || '<div class="card empty">Nav izbraukumu</div>'}</div></div></div>`;
-  const sg = v.querySelector('.seg'); if (sg) sg.onclick = (e) => { const b = e.target.closest('[data-d]'); if (b) { S.day = b.dataset.d; drawMap(v); } };
-  v.querySelector('.list').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) return openVisit(b.dataset.v); const r = e.target.closest('[data-mr]'); if (r) { S.mrt = S.mrt === r.dataset.mr ? '' : r.dataset.mr; drawMap(v); } };
+  const D = S.D, c = curCall(); $('hdSub').textContent = c ? DAYL(c.datums) : L3('Šodien', 'Сегодня', 'Today');
+  const day = D.visits.filter(x => c && x.izs === c.id), byA = {}; day.forEach(x => byA[x.anorm] = x);
+  const objs = D.objects.filter(active), withC = objs.filter(o => o.lat);
+  const RR = routes(), rcol = {}; RR.forEach(r => rcol[r.k] = r.col); if (S.mrt && !rcol[S.mrt]) S.mrt = '';
+  const inR = (o) => !S.mrt || (o.brigade || KB) === S.mrt, dv = day.filter(x => !S.mrt || (x.brigade || KB) === S.mrt);
+  const cap = dv.length ? L3('Notīrīti ', 'Очищено ', 'Cleared ') + dv.filter(x => x.statuss === 'done').length + ' · ' + L3('brauc ', 'едут ', 'driving ') + dv.filter(x => open_(x) && (x.sakums || J(x.dati).brauc)).length + ' · ' + L3('gaida ', 'ждут ', 'waiting ') + dv.filter(x => open_(x) && !x.sakums && !J(x.dati).brauc).length + (dv.some(x => x.statuss === 'cant') ? ' · ' + L3('nevar ', 'нельзя ', 'can’t ') + dv.filter(x => x.statuss === 'cant').length : '')
+    : L3(withC.length + ' no ' + objs.length + ' objektiem uz kartes', withC.length + ' из ' + objs.length + ' объектов на карте', withC.length + ' of ' + objs.length + ' properties on the map');
+  v.innerHTML = `<div id="map" class="mapc"></div><div class="cap"><span>${esc(cap)}${c && c.statuss === 'aktivs' ? ' · ' + esc(L3('atjaunojas ik minūti', 'обновляется каждую минуту', 'updates every minute')) : ''}</span>
+    ${RR.length > 1 ? `<select id="mRt" class="msel" aria-label="Maršruts"><option value="">${esc(L3('Visi maršruti', 'Все маршруты', 'All routes'))}</option>${RR.map(r => `<option value="${esc(r.k)}" ${S.mrt === r.k ? 'selected' : ''}>${esc(ruS(r.k))}</option>`).join('')}</select>` : ''}</div>`;
   const ms = $('mRt'); if (ms) ms.onchange = () => { S.mrt = ms.value; drawMap(v); };
-  const g = $('mGeo'); if (g) g.onclick = async () => { busy(g, 'Meklē… (~15 s)'); try { const r = await api('geo'); toast('Atrastas ' + r.found + (r.left ? ' · vēl ' + r.left + ' — spiediet vēlreiz' : '')); await load(); } catch (err) { toast(err.message, 'err'); unbusy(g); } };
-  try { await loadLeaflet(); } catch (err) { $('map').innerHTML = `<div class="empty">${esc(err.message)}</div>`; return; }
+  try { await loadLeaflet(); } catch (err) { $('map').innerHTML = `<div class="u-empty">${esc(err.message)}</div>`; return; }
+  if (!$('map') || S.tab !== 'map' || S.scr) return;
   const keep = S.map && S.mapLive ? { c: S.map.getCenter(), z: S.map.getZoom() } : null; S.mapLive = false;
   if (S.map) { try { S.map.remove(); } catch (e) {} S.map = null; }
   const m = S.map = L.map('map', { zoomControl: true, attributionControl: true });
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m);
-  const pts = [], inR = (o) => !SNOW || !S.mrt || (o.brigade || KB) === S.mrt, shown = withC.filter(inR);
-  if (SNOW) RR.filter(r => !S.mrt || r.k === S.mrt).forEach(r => { const ll = r.objs.filter(o => o.lat).map(o => [o.lat, o.lng]); if (ll.length > 1) roadLine(m, ll, r.col, S.mrt ? 5 : 3.5); });
-  shown.forEach(o => { const x = byA[o.anorm], rc = SNOW ? rcol[o.brigade || KB] : '', col = !x ? (rc || '#b9c2bd') : x.statuss === 'done' ? '#3f7d5a' : x.prio || x.sakums ? '#c98a00' : x.statuss === 'cant' ? '#b3263e' : J(x.dati).brauc ? '#2f6fb3' : (rc || '#17201c');
+  const pts = [], shown = withC.filter(inR);
+  RR.filter(r => !S.mrt || r.k === S.mrt).forEach(r => { const ll = r.objs.filter(o => o.lat).map(o => [o.lat, o.lng]); if (ll.length > 1) roadLine(m, ll, r.col, S.mrt ? 5 : 3.5); });
+  shown.forEach(o => { const x = byA[o.anorm], rc = rcol[o.brigade || KB], col = !x ? (rc || '#b9c2bd') : x.statuss === 'done' ? '#0f6b5c' : x.sakums ? '#c98a00' : x.statuss === 'cant' ? '#8a3f0e' : J(x.dati).brauc ? '#1f5b93' : (rc || '#59625e');
     const mk = L.circleMarker([o.lat, o.lng], { radius: x || rc ? 9 : 6, color: x && rc ? rc : '#fff', weight: x && rc ? 3 : 2, fillColor: col, fillOpacity: 1 }).addTo(m);
-    if (SNOW && S.mrt && o.seq) mk.bindTooltip(String(o.seq), { permanent: true, direction: 'center', className: 'seqtip' });
-    else mk.bindTooltip(o.adrese + (SNOW ? ' · ' + ruS(o.brigade || KB) + (o.seq ? ' · ' + L3('Nr. ', '№ ', 'No. ') + o.seq : '') : x && x.brigade ? ' · ' + x.brigade : ''));
-    mk.on('click', () => x ? openVisit(x.id) : objCard(o)); if (x || (SNOW && S.mrt)) pts.push([o.lat, o.lng]); });
+    if (S.mrt && o.seq) mk.bindTooltip(String(o.seq), { permanent: true, direction: 'center', className: 'seqtip' });
+    else mk.bindTooltip(o.adrese + ' · ' + ruS(o.brigade || KB) + (o.seq ? ' · ' + L3('Nr. ', '№ ', 'No. ') + o.seq : ''));
+    mk.on('click', () => x ? go({ k: 'visit', id: x.id }) : go({ k: 'obj', a: o.anorm })); if (x || S.mrt) pts.push([o.lat, o.lng]); });
   const all = pts.length ? pts : shown.map(o => [o.lat, o.lng]);
   if (keep) m.setView(keep.c, keep.z, { animate: false }); else if (all.length) m.fitBounds(all, { padding: [30, 30], maxZoom: 15 }); else m.setView([56.95, 24.11], 11);
 }
 
-/* ---------- Noteikumi ---------- */
-function drawRules(v) {
-  const C = S.D.cfg; $('hdTitle').textContent = 'Noteikumi';
-  const fld = (id, l, val, attrs) => `<div class="f"><label for="${id}">${l}</label><input id="${id}" value="${esc(val)}" ${attrs || 'type="number"'}></div>`;
-  const VOPT = [...new Set(['Brauktuve', 'Stāvlaukums', 'Ietves', 'Kaisīts'].concat(C.veidi || []))], von = new Set(C.veidi || []);
-  const veidi = `<div class="card f checks" id="cV"><span class="lb" style="margin:8px 12px 2px">Ko traktorists atzīmē pēc darba</span>${VOPT.map(w => `<label><input type="checkbox" data-v="${esc(w)}" ${von.has(w) ? 'checked' : ''}> ${esc(w)}</label>`).join('')}</div>`;
-  const main = SNOW ? `<div class="card sky" style="margin:0 0 12px"><b style="font-size:15px;font-weight:800">Ik 3 stundas sistēma pārbauda sniega prognozi</b>
-      <p style="margin:4px 0 0;font-size:13px;font-weight:700;color:var(--ink2)">Ja šodien vai rīt prognozē ≥ slieksni, izveidojas izsaukums. Ar apstiprināšanu — vadītājs to apstiprina vai atceļ; bez — traktoristi maršrutus saņem uzreiz. Vadītājs var izsaukt arī ar pogu.</p></div>
-      <div class="card f"><span class="lb">Sniegs</span><div class="row2">${fld('cSn', 'Izsaukt, ja sniegs ≥ (cm/dienā)', C.snowCm, 'type="number" step="0.5" min="0.5"')}</div></div>
-      <div class="card f checks"><label><input type="checkbox" id="cAu" ${C.auto ? 'checked' : ''}> Veidot izsaukumu pēc prognozes</label><label><input type="checkbox" id="cIc" ${C.ice !== false ? 'checked' : ''}> Apledojuma brīdinājums → izsaukums «Kaisīšana» (t° −2…+1 ar nokrišņiem vai lietus → sals)</label><label><input type="checkbox" id="cAp" ${C.approve ? 'checked' : ''}> Vadītājam jāapstiprina</label><label><input type="checkbox" id="cPh" ${C.photoReq ? 'checked' : ''}> Bilde pēc tīrīšanas obligāta</label></div>`
-    : `<div class="card sky" style="margin:0 0 12px"><b style="font-size:15px;font-weight:800">Katru rītu 05:00 grafiks sakārtojas pats</b>
-      <p style="margin:4px 0 0;font-size:13px;font-weight:700;color:var(--ink2)">1) objekti, kam pienācis intervāls · 2) nepaspētie — pirmie · ${APP.weather.length ? '3) ' + esc(APP.wxL) + ' dienas izlaistas · ' : ''}4) dienā ne vairāk par slodzi · 5) brīvdienas izlaistas${APP.notice ? ' · 6) ne agrāk kā pēc paziņošanas termiņa' : ''}.</p></div>
-      ${APP.weather.indexOf('rain') !== -1 ? `<div class="card f"><span class="lb">Lietus</span><div class="row2">${fld('cR', 'Pārcelt, ja lietus ≥ (mm)', C.rainMm, 'type="number" step="0.5" min="0"')}${fld('cW', 'Vēl dienas pēc lietus', C.wetDays, 'type="number" min="0" max="3"')}</div></div>` : ''}
-      ${APP.weather.indexOf('frost') !== -1 ? `<div class="card f"><span class="lb">Sals</span><div class="row2">${fld('cF', 'Nestrādāt, ja t° min zem (°C)', C.frostC, 'type="number" step="1"')}</div></div>` : ''}
-      ${APP.notice ? `<div class="card f"><span class="lb">Iedzīvotāju paziņošana</span><div class="row2">${fld('cN', 'Paziņot dienas iepriekš', C.noticeDays, 'type="number" min="0" max="30"')}</div></div>` : ''}
-      <div class="card f"><span class="lb">Slodze un intervāls</span><div class="row2">${fld('cM', 'Maks. ' + esc(APP.unit) + ' dienā', C.maxQty, 'type="number" min="1"')}${fld('cI', 'Intervāls pēc noklusējuma (dienas)', C.interval, 'type="number" min="1" max="' + APP.maxInt + '"')}</div></div>
-      <div class="card f"><span class="lb">Sezona un darba dienas</span><div class="row2">${fld('cS1', 'No (MM-DD)', C.season[0], '')}${fld('cS2', 'Līdz (MM-DD)', C.season[1], '')}</div>
-        <div class="chips" id="cWd">${WDA().map((w, i) => `<button type="button" data-w="${i + 1}" class="${C.workdays.indexOf(i + 1) !== -1 ? 'on' : ''}">${w}</button>`).join('')}</div></div>
-      <div class="card f checks"><label><input type="checkbox" id="cPh" ${C.photoReq ? 'checked' : ''}> Bilde pēc darba obligāta</label></div>`;
-  const wxs = Object.keys(S.D.wx || {}).sort();
-  v.innerHTML = `<div class="grid2"><div class="main">${main}${veidi}<div id="chkHost"></div><button class="pill dk big" id="cSave" style="width:100%">Saglabāt${SNOW ? '' : ' un pārplānot'}</button></div>
-    <div class="side"><div class="card"><b style="font-weight:800">Prognoze (Rīga)</b><div class="log" style="margin-top:8px">${wxs.map(d => { const w = wx(d); return `<div><b>${WDA()[dow(d) - 1]} ${lvS(d)} · ${(+w.r || 0).toFixed(1)} ${L3('mm', 'мм', 'mm')}${w.s ? ' · ' + L3('sniegs ', 'снег ', 'snow ') + (+w.s).toFixed(1) + L3(' cm', ' см', ' cm') : ''}${w.t != null ? ' · ' + Math.round(w.t) + ' °C' : ''}</b></div>`; }).join('') || '<div><span>Prognoze tiks ielādēta drīzumā</span></div>'}</div></div></div></div>`;
+/* 10.9 Noteikumi (admin) */
+SCR.rules = (v, s) => {
+  if (!can('admin')) { S.scr = null; return draw0(); }
+  s.t = 'Noteikumi'; const C = S.D.cfg, wxs = Object.keys(S.D.wx || {}).sort();
+  const sw = (id, on, t, sub) => `<label class="u-switch"><span class="u-t"><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" id="${id}" ${on ? 'checked' : ''}></label>`;
+  v.innerHTML = `<div><h1 class="u-h1">Noteikumi</h1><p class="u-sub">Kad izsaukt un ko prasīt</p></div>
+    <label class="u-field"><span>Izsaukt, ja sniegs ≥ (cm)</span><input class="u-input" id="cSn" type="number" step="0.5" min="0.5" inputmode="decimal" value="${esc(C.snowCm)}"></label>
+    <div class="u-card">${sw('cAp', C.approve, 'Izsaukumu apstiprina vadītājs', 'Pēc prognozes vai ar pogu')}${sw('cPh', C.photoReq, 'Bilde pēc tīrīšanas obligāta')}${C.sms != null ? sw('cSms', C.sms !== false, 'Paziņot traktoristiem SMS') : ''}${sw('cAu', C.auto, 'Veidot izsaukumu pēc prognozes', 'Ik 3 stundas pārbauda sniega prognozi')}</div>
+    <div id="chkHost"></div>
+    <details class="u-card pad"><summary class="u-cap0" style="cursor:pointer">${esc(L3('Prognoze (Rīga)', 'Прогноз (Рига)', 'Forecast (Riga)'))}</summary>${wxs.map(d => { const w = wx(d); return `<div class="u-kv"><span>${WDA()[dow(d) - 1]} ${lvS(d)}</span><b>${w.s ? nf1(w.s) + CM() : '0' + CM()}${w.t != null ? ' · ' + Math.round(w.t) + ' °C' : ''}</b></div>`; }).join('') || empty(L3('Prognoze tiks ielādēta drīzumā', 'Прогноз скоро загрузится', 'The forecast will load soon'))}</details>
+    ${foot(btn('cSave', 'green', NI.ok, L3('Saglabāt', 'Сохранить', 'Save')))}`;
   chkEditor($('chkHost'));
-  const wd = $('cWd'); if (wd) wd.onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) b.classList.toggle('on'); };
-  $('cSave').onclick = async (e) => { busy(e.target, '…');
-    const val = (id) => { const el = $(id); return el ? el.value.trim() : undefined; }, chk = (id) => { const el = $(id); return el ? el.checked : undefined; };
-    try { const cfg = { rainMm: val('cR'), wetDays: val('cW'), frostC: val('cF'), noticeDays: val('cN'), maxQty: val('cM'), interval: val('cI'), snowCm: val('cSn'), photoReq: chk('cPh'), auto: chk('cAu'), approve: chk('cAp'), ice: chk('cIc'),
-        veidi: [...document.querySelectorAll('#cV input:checked')].map(i => i.dataset.v) };
-      if (!SNOW) { cfg.season = [val('cS1'), val('cS2')]; cfg.workdays = [...wd.querySelectorAll('.on')].map(b => +b.dataset.w); }
-      const r = await api('saveCfg', { cfg }); toast('Saglabāts' + (SNOW ? '' : ' · +' + r.added + ' jauni, ' + r.moved + ' pārcelti')); await load(); } catch (err) { toast(err.message, 'err'); } finally { unbusy(e.target); } };
-}
+  $('cSave').onclick = async () => { const b = $('cSave'); busy(b, '…');
+    const cfg = { snowCm: $('cSn').value.trim(), approve: $('cAp').checked, photoReq: $('cPh').checked, auto: $('cAu').checked }; if ($('cSms')) cfg.sms = $('cSms').checked;
+    try { await api('saveCfg', { cfg }); toast('Saglabāts'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(b); } };
+};
 
 /* ---------- start ---------- */
 (function () { applyTheme(ls.get('sh_theme'));
@@ -1230,7 +1518,7 @@ function drawRules(v) {
     else showGate(err.message); });
   first().then(() => flushQ()).catch(() => 0);
   /* Atjaunojas pati: atgriežoties lietotnē (>60 s) un ik 2 min, kamēr nav atvērts logs */
-  let last = Date.now(); const auto = () => { if (!S.D || $('sheetBg') || $('tourOv') || document.hidden || Date.now() - last < 60000) return; last = Date.now(); load().catch(() => 0); };
+  let last = Date.now(); const auto = () => { if (!S.D || $('sheetBg') || busyScr() || $('tourOv') || document.hidden || Date.now() - last < 60000) return; last = Date.now(); load().catch(() => 0); };
   document.addEventListener('visibilitychange', auto); setInterval(auto, 120000);
   addEventListener('online', () => { last = 0; flushQ(); auto(); }); setInterval(() => { if (S.qn) flushQ(); }, 60000);
 })();
@@ -1242,47 +1530,42 @@ function drawRules(v) {
 window.SHX = { app: 'sniegs', external: true, a2hs: true,
   getUser: function () { return S.D && S.D.me ? { name: S.D.me.name, kind: S.D.me.role } : null; },
   homeTab: function () { return 'today'; },
-  switchTab: function (t) { if (S.tab !== t) { S.tab = t; drawTabs(); draw(); scrollTo(0, 0); } },
+  switchTab: function (t) { if (S.tab !== t || S.scr) { S.tab = t; S.scr = null; S.stk = []; drawTabs(); draw(); scrollTo(0, 0); } },
   tours: {
     izpilditajs: [
       {"title": ["Sveiki!", "Здравствуйте!", "Hello!"], "text": ["Īsa pamācība traktoristam. Aizņems pusminūti.", "Короткая инструкция для тракториста. Займёт полминуты.", "A short guide for the tractor driver. Takes half a minute."]},
-      {"sel": "#view .wxrow", "tab": "today", "title": ["Prognoze", "Прогноз", "Forecast"], "text": ["Sniegs nākamajās dienās. Iekrāsotās dienas — gaidāma tīrīšana.", "Снег в ближайшие дни. Выделенные дни — ожидается уборка.", "Snow in the coming days. Highlighted days — clearing expected."]},
-      {"sel": "#view .call", "tab": "today", "title": ["Izsaukums", "Вызов", "Call-out"], "text": ["Kad vadītājs apstiprina izsaukumu, šeit parādās jūsu maršruts.", "Когда руководитель подтвердит вызов, здесь появится ваш маршрут.", "When the manager approves the call-out, your route appears here."]},
-      {"sel": "#view .crew .stop, #view .crew", "tab": "today", "title": ["Jūsu maršruts", "Ваш маршрут", "Your route"], "text": ["Uzspiediet adresi un «Sākt tīrīt». Kad gatavs — bilde un «Notīrīts».", "Нажмите на адрес и «Начать уборку». Когда готово — фото и «Очищено».", "Tap an address and «Start clearing». When done — a photo and «Cleared»."]},
+            {"sel": "#view .u-note", "tab": "today", "title": ["Izsaukums", "Вызов", "Call-out"], "text": ["Kad vadītājs apstiprina izsaukumu, šeit parādās jūsu maršruts.", "Когда руководитель подтвердит вызов, здесь появится ваш маршрут.", "When the manager approves the call-out, your route appears here."]},
+      {"sel": "#view .u-card .u-row, #view .u-card", "tab": "today", "title": ["Jūsu maršruts", "Ваш маршрут", "Your route"], "text": ["Adreses tieši tādā secībā, kā braucat. «Turpināt» atver nākamo: Braucu → Tīru → bilde pēc un «Pabeidzu tīrīt».", "Адреса в том порядке, как вы едете. «Продолжить» открывает следующий: Еду → Убираю → фото после и «Закончил уборку».", "Addresses in the order you drive. «Continue» opens the next one: Driving → Clearing → photo after and «Finished clearing»."]},
       {"sel": "#tabs [data-t=\"map\"]", "title": ["Karte", "Карта", "Map"], "text": ["Maršruta adreses kartē.", "Адреса маршрута на карте.", "Route addresses on the map."]},
-      {"sel": "#btnHelp", "title": ["Palīdzība", "Помощь", "Help"], "text": ["Šeit atkal atradīsiet pamācību un pievienošanu sākuma ekrānam. Veiksmīgu darbu!", "Здесь снова найдёте инструкцию и добавление на главный экран. Удачной работы!", "Here you will find the guide and add-to-home-screen again. Have a good day!"]}
+      {"sel": "#btnMore", "title": ["Izvēlne", "Меню", "Menu"], "text": ["Izvēlnē ⋯ — valoda, tumšais režīms, pamācība un pievienošana sākuma ekrānam. Veiksmīgu darbu!", "В меню ⋯ — язык, тёмный режим, инструкция и добавление на главный экран. Удачной работы!", "In the ⋯ menu — language, dark mode, the guide and add-to-home-screen. Have a good day!"]}
     ],
     vaditajs: [
       {"title": ["Sveiki!", "Здравствуйте!", "Hello!"], "text": ["Īsa pamācība vadītājam. Aizņems pusminūti.", "Короткая инструкция для руководителя. Займёт полминуты.", "A short guide for the manager. Takes half a minute."]},
-      {"sel": "#view .wxrow", "tab": "today", "title": ["Prognoze", "Прогноз", "Forecast"], "text": ["Sniegs nākamajās dienās. Iekrāsotās dienas — gaidāma tīrīšana.", "Снег в ближайшие дни. Выделенные дни — ожидается уборка.", "Snow in the coming days. Highlighted days — clearing expected."]},
-      {"sel": "#cOk, #view .call", "tab": "today", "title": ["Izsaukums", "Вызов", "Call-out"], "text": ["Pēc prognozes izsaukums izveidojas pats. Apstipriniet vai atceliet — tikai tad traktoristi saņem maršrutus.", "По прогнозу вызов создаётся сам. Подтвердите или отмените — только тогда трактористы получат маршруты.", "A call-out is created from the forecast. Approve or cancel it — only then do tractor drivers get routes."]},
-      {"sel": "#cNew", "tab": "today", "title": ["Izsaukt", "Вызвать", "Call out"], "text": ["Izvēlieties dienu un maršrutus — traktoristi saņem paziņojumu.", "Выберите день и маршруты — трактористы получат уведомление.", "Choose a day and routes — tractor drivers get a notification."]},
-      {"sel": "#tabs [data-t=\"month\"]", "title": ["Izsaukumi", "Вызовы", "Call-outs"], "text": ["Visi izsaukumi un atskaite: stundas, kaisīšana, kravas.", "Все вызовы и отчёт: часы, посыпка, грузы.", "All call-outs and the report: hours, gritting, loads."]},
-      {"sel": "#btnHelp", "title": ["Palīdzība", "Помощь", "Help"], "text": ["Šeit atkal atradīsiet pamācību un pievienošanu sākuma ekrānam. Veiksmīgu darbu!", "Здесь снова найдёте инструкцию и добавление на главный экран. Удачной работы!", "Here you will find the guide and add-to-home-screen again. Have a good day!"]}
+            {"sel": "#cOk, #view .u-note", "tab": "today", "title": ["Izsaukums", "Вызов", "Call-out"], "text": ["Pēc prognozes izsaukums izveidojas pats. Apstipriniet vai atceliet — tikai tad traktoristi saņem maršrutus.", "По прогнозу вызов создаётся сам. Подтвердите или отмените — только тогда трактористы получат маршруты.", "A call-out is created from the forecast. Approve or cancel it — only then do tractor drivers get routes."]},
+      {"sel": "#cNew, #view .u-foot", "tab": "today", "title": ["Izsaukt", "Вызвать", "Call out"], "text": ["Izvēlieties dienu un maršrutus — traktoristi saņem paziņojumu.", "Выберите день и маршруты — трактористы получат уведомление.", "Choose a day and routes — tractor drivers get a notification."]},
+      {"sel": "#tabs [data-t=\"month\"]", "title": ["Izsaukumi", "Вызовы", "Call-outs"], "text": ["Visi izsaukumi; atverot izsaukumu — atskaite: stundas un objekti.", "Все вызовы; открыв вызов — отчёт: часы и объекты.", "All call-outs; open one for the report: hours and properties."]},
+      {"sel": "#btnMore", "title": ["Izvēlne", "Меню", "Menu"], "text": ["Izvēlnē ⋯ — valoda, tumšais režīms, pamācība un pievienošana sākuma ekrānam. Veiksmīgu darbu!", "В меню ⋯ — язык, тёмный режим, инструкция и добавление на главный экран. Удачной работы!", "In the ⋯ menu — language, dark mode, the guide and add-to-home-screen. Have a good day!"]}
     ],
     admin: [
       {"title": ["Sveiki!", "Здравствуйте!", "Hello!"], "text": ["Īsa pamācība administratoram. Aizņems pusminūti.", "Короткая инструкция для администратора. Займёт полминуты.", "A short guide for the administrator. Takes half a minute."]},
-      {"sel": "#view .wxrow", "tab": "today", "title": ["Prognoze", "Прогноз", "Forecast"], "text": ["Sniegs nākamajās dienās. Iekrāsotās dienas — gaidāma tīrīšana.", "Снег в ближайшие дни. Выделенные дни — ожидается уборка.", "Snow in the coming days. Highlighted days — clearing expected."]},
-      {"sel": "#cOk, #view .call", "tab": "today", "title": ["Izsaukums", "Вызов", "Call-out"], "text": ["Pēc prognozes izsaukums izveidojas pats. Apstipriniet vai atceliet — tikai tad traktoristi saņem maršrutus.", "По прогнозу вызов создаётся сам. Подтвердите или отмените — только тогда трактористы получат маршруты.", "A call-out is created from the forecast. Approve or cancel it — only then do tractor drivers get routes."]},
-      {"sel": "#cNew", "tab": "today", "title": ["Izsaukt", "Вызвать", "Call out"], "text": ["Izvēlieties dienu un maršrutus — traktoristi saņem paziņojumu.", "Выберите день и маршруты — трактористы получат уведомление.", "Choose a day and routes — tractor drivers get a notification."]},
+            {"sel": "#cOk, #view .u-note", "tab": "today", "title": ["Izsaukums", "Вызов", "Call-out"], "text": ["Pēc prognozes izsaukums izveidojas pats. Apstipriniet vai atceliet — tikai tad traktoristi saņem maršrutus.", "По прогнозу вызов создаётся сам. Подтвердите или отмените — только тогда трактористы получат маршруты.", "A call-out is created from the forecast. Approve or cancel it — only then do tractor drivers get routes."]},
+      {"sel": "#cNew, #view .u-foot", "tab": "today", "title": ["Izsaukt", "Вызвать", "Call out"], "text": ["Izvēlieties dienu un maršrutus — traktoristi saņem paziņojumu.", "Выберите день и маршруты — трактористы получат уведомление.", "Choose a day and routes — tractor drivers get a notification."]},
       {"sel": "#tabs [data-t=\"objs\"]", "title": ["Objekti", "Объекты", "Properties"], "text": ["Katram objektam traktorists un secība maršrutā.", "Для каждого объекта — тракторист и порядок в маршруте.", "Each property has a tractor driver and a route order."]},
-      {"sel": "#tabs [data-t=\"rules\"]", "title": ["Noteikumi", "Правила", "Rules"], "text": ["Cik cm sniega izsaukt, automātiskie izsaukumi un apstiprināšana.", "При скольких см снега вызывать, автоматические вызовы и подтверждение.", "How many cm of snow to call out at, automatic call-outs and approval."]},
-      {"sel": "#btnHelp", "title": ["Palīdzība", "Помощь", "Help"], "text": ["Šeit atkal atradīsiet pamācību un pievienošanu sākuma ekrānam. Veiksmīgu darbu!", "Здесь снова найдёте инструкцию и добавление на главный экран. Удачной работы!", "Here you will find the guide and add-to-home-screen again. Have a good day!"]}
+      {"sel": "#btnMore", "title": ["Noteikumi", "Правила", "Rules"], "text": ["Izvēlnē ⋯ → Noteikumi: cik cm sniega izsaukt, automātiskie izsaukumi un apstiprināšana.", "Меню ⋯ → Правила: при скольких см снега вызывать, автоматические вызовы и подтверждение.", "Menu ⋯ → Rules: how many cm of snow to call out at, automatic call-outs and approval."]},
+      {"sel": "#btnMore", "title": ["Izvēlne", "Меню", "Menu"], "text": ["Izvēlnē ⋯ — valoda, tumšais režīms, pamācība un pievienošana sākuma ekrānam. Veiksmīgu darbu!", "В меню ⋯ — язык, тёмный режим, инструкция и добавление на главный экран. Удачной работы!", "In the ⋯ menu — language, dark mode, the guide and add-to-home-screen. Have a good day!"]}
     ],
     skatitajs: [
       {"title": ["Sveiki!", "Здравствуйте!", "Hello!"], "text": ["Īsa pamācība par sniega tīrīšanu. Aizņems pusminūti.", "Короткая инструкция по уборке снега. Займёт полминуты.", "A short guide to snow clearing. Takes half a minute."]},
-      {"sel": "#view .wxrow", "tab": "today", "title": ["Prognoze", "Прогноз", "Forecast"], "text": ["Sniegs nākamajās dienās. Iekrāsotās dienas — gaidāma tīrīšana.", "Снег в ближайшие дни. Выделенные дни — ожидается уборка.", "Snow in the coming days. Highlighted days — clearing expected."]},
-      {"sel": "#view .call", "tab": "today", "title": ["Izsaukums", "Вызов", "Call-out"], "text": ["Pašreizējais izsaukums un cik adreses jau notīrītas.", "Текущий вызов и сколько адресов уже очищено.", "The current call-out and how many addresses are cleared."]},
-      {"sel": "#view .crew .stop, #view .crew", "tab": "today", "title": ["Maršruti", "Маршруты", "Routes"], "text": ["Adreses pa traktoristiem. Uzspiediet, lai redzētu bildes.", "Адреса по трактористам. Нажмите, чтобы увидеть фото.", "Addresses by tractor driver. Tap to see photos."]},
+            {"sel": "#view .u-note", "tab": "today", "title": ["Izsaukums", "Вызов", "Call-out"], "text": ["Pašreizējais izsaukums un cik adreses jau notīrītas.", "Текущий вызов и сколько адресов уже очищено.", "The current call-out and how many addresses are cleared."]},
+      {"sel": "#view .u-card .u-row, #view .u-card", "tab": "today", "title": ["Maršruti", "Маршруты", "Routes"], "text": ["Maršruti un cik notīrīts. Uzspiediet maršrutu — adreses un bildes.", "Маршруты и сколько очищено. Нажмите на маршрут — адреса и фото.", "Routes and how much is cleared. Tap a route for addresses and photos."]},
       {"sel": "#tabs [data-t=\"month\"]", "title": ["Izsaukumi", "Вызовы", "Call-outs"], "text": ["Visi izsaukumi pēc kārtas.", "Все вызовы по порядку.", "All call-outs in order."]},
-      {"sel": "#btnHelp", "title": ["Palīdzība", "Помощь", "Help"], "text": ["Šeit atkal atradīsiet pamācību un pievienošanu sākuma ekrānam. Veiksmīgu darbu!", "Здесь снова найдёте инструкцию и добавление на главный экран. Удачной работы!", "Here you will find the guide and add-to-home-screen again. Have a good day!"]}
+      {"sel": "#btnMore", "title": ["Izvēlne", "Меню", "Menu"], "text": ["Izvēlnē ⋯ — valoda, tumšais režīms, pamācība un pievienošana sākuma ekrānam. Veiksmīgu darbu!", "В меню ⋯ — язык, тёмный режим, инструкция и добавление на главный экран. Удачной работы!", "In the ⋯ menu — language, dark mode, the guide and add-to-home-screen. Have a good day!"]}
     ]
   }
 };
 </script>
 <script src="sh-addon.js?v=4"></script>
 <script>
-document.getElementById('btnHelp').onclick = function () { if (window.SHXR) SHXR.openSheet(); };
 if (S.D) { if (window.SHXR && !S.tq) { S.tq = 1; SHXR.maybeTour(); } }
 </script>
 <script src="https://vaitkevix.cloud/sh/api/apv.js" defer></script><!-- apvienotie objekti → «Apvienots» (no Mājas lietas) -->
