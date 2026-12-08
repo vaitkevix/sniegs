@@ -545,9 +545,6 @@ function drawRoute(v) {
         return `<button type="button" class="stop s-${st}" data-v="${x.id}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(x.adrese)}</b><span>${o.piezime ? esc(o.piezime) : o.piekluve ? 'piekļuve' : esc(x.izpilditajs || '')}${thrN(x)}</span></span><span class="st">${chip}</span></button>`; }).join('')}</div></div>`; }).join('');
       const r = routes().find(x => x.k === k); if (!r) return '';
       return `<div class="crew"><h3><span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${r.col}"></i>${esc(k)}</span><span style="display:flex;gap:6px;align-items:center">${can('vaditajs') && k !== KB ? `<button type="button" class="pill dk" data-radd="${esc(k)}">+ Adreses</button>` : ''}${can('vaditajs') && r.objs.length > 1 ? `<button type="button" class="pill" data-ord="${esc(k)}">Secība</button>` : ''}<button type="button" class="pill" data-rmap="${esc(k)}">Kartē</button><span class="chip">${r.objs.length}${r.h ? ' · ' + hTxt(r.h) : ''}</span></span></h3><div class="list" data-objl="1">${r.objs.map((o, i) => `<button type="button" class="stop s-plan" data-oa="${esc(o.anorm)}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(o.adrese)}</b><span>${esc(o.piezime || '')}</span></span><span class="st"><span class="chip">${c ? 'Nav izsaukumā' : 'Plānā'}</span></span></button>`).join('')}</div></div>`; })() : ''}
-    ${reqs.length || can('vaditajs') ? `<div class="crew"><h3><span>Pieteikumi</span>${can('vaditajs') ? '<button class="pill dk" id="btnReq">+ Pieteikums</button>' : `<span class="chip">${reqs.length}</span>`}</h3><div class="list">${reqs.map((x, i) => {
-        const st = x.statuss === 'done' ? 'done' : x.statuss === 'cant' ? 'cant' : x.sakums ? 'moved' : 'plan', d = J(x.dati);
-        return `<button type="button" class="stop s-${st}" data-v="${x.id}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(x.adrese)}</b><span>${[(d.veidi || []).join(', '), x.brigade].filter(Boolean).map(esc).join(' · ')}${d.zona ? ' · ⚠ riska zona' : ''}${thrN(x)}</span></span><span class="st">${x.steidzami ? '<span class="chip bad">Steidzami</span>' : ''}<span class="chip ${x.statuss === 'done' ? 'ok' : ''}">${x.statuss === 'done' ? esc(x.laiks) : x.statuss === 'cant' ? 'Nevar' : x.sakums ? 'Tīra' : lvS(x.datums)}</span></span></button>`; }).join('') || '<div class="card empty">Nav pieteikumu</div>'}</div></div>` : ''}
     ${c && !vs.length && c.statuss !== 'gaida' ? '<div class="card empty">Nav objektu sniega tīrīšanā — pievienojiet tos cilnē «Objekti».</div>' : ''}`;
   const sg = v.querySelector('.seg'); if (sg) sg.onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { S.call = b.dataset.c; draw(); } };
   const rq = $('btnReq'); if (rq) rq.onclick = () => reqSheet();
@@ -888,7 +885,7 @@ async function objCard(o) {
     ${o.veidi ? `<div class="card f" style="font-weight:700"><span class="lb" style="margin:0 0 4px">Darbi</span>${esc(o.veidi.split(',').join(' · '))}</div>` : ''}
     ${o.piekluve ? `<div class="card f" style="font-weight:700"><span class="lb" style="margin:0 0 4px">Piekļuve</span>${esc(o.piekluve)}</div>` : ''}
     ${o.piezime ? `<div class="card f" style="font-weight:700"><span class="lb" style="margin:0 0 4px">Piezīme</span>${esc(o.piezime)}</div>` : ''}
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><a class="pill" href="${gmaps}" target="_blank" rel="noopener">Google Maps</a>${can('vaditajs') ? '<button class="pill dk" id="oEdit">Labot</button><button class="pill" id="oReq">+ Pieteikums</button>' : ''}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><a class="pill" href="${gmaps}" target="_blank" rel="noopener">Google Maps</a>${can('vaditajs') ? '<button class="pill dk" id="oEdit">Labot</button>' : ''}</div>
     <div class="sec" style="margin-top:6px"><h2 style="font-size:18px">Bildes pēc darba</h2></div><div id="oPh" class="thumbs" style="flex-wrap:wrap"><span style="font-weight:700;color:var(--ink3)">Ielādē…</span></div>
     <div class="sec"><h2 style="font-size:18px">Vēsture</h2></div><div id="oHist" class="card" style="padding:4px 14px"></div>`);
   const ed = s.querySelector('#oEdit'); if (ed) ed.onclick = () => editObj(o);
@@ -1045,7 +1042,6 @@ window.SHX = { app: 'sniegs', external: true, a2hs: true,
       {"sel": "#view .wxrow", "tab": "today", "title": "Prognoze", "text": "Sniegs nākamajās dienās. Iekrāsotās dienas — gaidāma tīrīšana."},
       {"sel": "#cOk, #view .call", "tab": "today", "title": "Izsaukums", "text": "Pēc prognozes izsaukums izveidojas pats. Apstipriniet vai atceliet — tikai tad traktoristi saņem maršrutus."},
       {"sel": "#cNow", "tab": "today", "title": "Izsaukt ar pogu", "text": "Uzsniga negaidīti? Izsauciet tīrīšanu šodien visiem objektiem."},
-      {"sel": "#btnReq", "tab": "today", "title": "Pieteikums", "text": "Vienai adresei — ietves, jumts, lāstekas. Atzīmējiet, ja steidzami."},
       {"sel": "#tabs [data-t=\"month\"]", "title": "Izsaukumi", "text": "Visi izsaukumi un atskaite: stundas, kaisīšana, kravas."},
       {"sel": "#btnHelp", "title": "Palīdzība", "text": "Šeit atkal atradīsiet pamācību un pievienošanu sākuma ekrānam. Veiksmīgu darbu!"}
     ],
