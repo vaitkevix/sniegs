@@ -820,8 +820,8 @@ const DONE = { before: false, start: true, startL: 'Sākt tīrīt', cantL: 'Neva
 const REPORT = (rows) => { const m = rows.reduce((a, r) => a + mins(r.sakums, r.laiks), 0), K = {}, kr = rows.reduce((a, r) => a + (+r.iz.kravas || 0), 0);
   rows.forEach(r => { if (r.iz.kaisits && r.iz.kaisits !== 'Nav') K[r.iz.kaisits] = (K[r.iz.kaisits] || 0) + (+r.iz.kg || 0); });
   return rows.length + ' adreses · ' + hf(m) + Object.keys(K).map(k => ' · ' + k + ' ' + K[k].toLocaleString('lv-LV') + ' kg').join('') + (kr ? ' · ' + kr + ' kravas' : ''); };
-const OBJX = { fields: (o) => `<div class="f"><span class="lb">Tehnika pēc noklusējuma</span>${chipSel('eTe', S_TEH, J(o.dati).tehnika || 'Traktors')}</div>`,
-  bind: (s) => chipBind(s, 'eTe'), read: (s) => ({ tehnika: chipVal(s, 'eTe') || 'Traktors' }) };
+const OBJX = { fields: (o) => `<div class="f"><span class="lb">Tehnika pēc noklusējuma</span><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:36px"><span class="chip" style="background:var(--surf)">${esc(J(o.dati).tehnika || 'Traktors')}</span><a href="/sh/#ml" target="_top" style="font-size:13px">Labot Mājas lietā</a></div></div>`,
+  bind: () => {}, read: (s, o) => J(o.dati) };
 
 /* ---------- Objekti ---------- */
 function drawObjs(v) {
@@ -891,7 +891,7 @@ function editObj(o) {
       : `<div class="row2"><div class="f"><label for="eQ">${esc(APP.qtyL)}</label><input id="eQ" type="number" min="0" step="1" inputmode="numeric" value="${o.qty || ''}" placeholder="${esc(APP.qtyPh)}"></div>
       <div class="f"><label for="eInt">Ik cik dienām</label><input id="eInt" type="number" min="1" max="${APP.maxInt}" inputmode="numeric" value="${intOf(o)}"></div></div>`}
     ${crewField(o.brigade)}${veidiField(o.veidi)}${OBJX.fields(o)}
-    <div class="f"><label for="eNote">${SNOW ? 'Sniega piezīme (laiks, tehnika)' : 'Piezīme izpildītājam'}</label><input id="eNote" value="${esc(o.piezime || '')}" placeholder="${esc(APP.notePh)}"></div>
+    <div class="f"><label for="eNote">${SNOW ? 'Sniega piezīme (laiks)' : 'Piezīme izpildītājam'}</label><input id="eNote" value="${esc(o.piezime || '')}" placeholder="${esc(APP.notePh)}"></div>
     <div class="checks f"><label><input type="checkbox" id="eAct" ${o.aktivs === 0 || (o.aktivs == null && SNOW) ? '' : 'checked'}> ${esc(APP.actL)}</label></div>
     <p style="margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink2)">Adrese, vadītājs, piekļuve un pakalpojumi tiek laboti tikai Mājas lietā.</p>
     <div class="acts" style="grid-template-columns:1fr"><button class="btn-dk" id="eSave">Saglabāt</button></div>`);
