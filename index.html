@@ -273,7 +273,7 @@ const qTx = async (mode, fn) => { const d = await idb(); return new Promise((res
 const qAll = async () => { try { return ((await qTx('readonly', st => st.getAll())) || []).filter(x => x.app === OK_ && x.pin === S.pin).sort((a, b) => a.ts - b.ts); } catch (e) { return []; } };
 const qPut = (x) => qTx('readwrite', st => st.put(x)), qDel = (k) => qTx('readwrite', st => st.delete(k));
 const RU_APP = {"Kaisīts": "Посыпано", "Kaisīts, kg": "Посыпано, кг", "Izvestas kravas": "Вывезено грузов", "Traktors": "Трактор", "Frontālais iekrāvējs": "Фронтальный погрузчик", "Mini traktors": "Мини-трактор", "Ar rokām": "Вручную", "Nav": "Нет", "Sāls": "Соль", "Smiltis": "Песок", "Sāls/smilts mix": "Соль/песок микс", "Ierakstiet, cik kg kaisīts": "Впишите, сколько кг посыпано", "Sniega tīrīšana": "Уборка снега", "Brauktuve": "Проезжая часть", "Ietves": "Тротуары", "Lāstekas / jumts": "Сосульки / крыша", "Sniega izvešana": "Вывоз снега", "Kaisīšana": "Посыпка"};
-Object.assign(RU_APP, {"Komentāri": "Комментарии", "Vēl nav komentāru": "Комментариев пока нет", "Rakstīt komentāru…": "Написать комментарий…", "Komentārs": "Комментарий", "Sūtīt": "Отправить", "Pievienot bildi": "Добавить фото", "Ielādē…": "Загрузка…", "Kontrolsaraksts": "Чек-лист", "Stundas": "Часы", "Piem. 1,5": "Напр. 1,5", "⚡ Steidzami": "⚡ Срочно", "pieteikums": "заявка", "Komentāra bilde": "Фото комментария", "Secība": "Порядок", "Saglabāt secību": "Сохранить порядок", "🧊 Kaisīšana": "🧊 Посыпка", "Izsaukt kaisīšanu": "Вызвать посыпку", "Apledojuma brīdinājums": "Предупреждение о гололёде", "⚠ Lāstekas / jumts — riska zona": "⚠ Сосульки / крыша — зона риска", "Riska zona norobežota (lente / zīmes), bilde pievienota": "Зона риска огорожена (лента / знаки), фото добавлено", "⚠ riska zona": "⚠ зона риска", "⚠ riska zona norobežota": "⚠ зона риска огорожена"});   // F/G kārta
+Object.assign(RU_APP, {"Komentāri": "Комментарии", "Vēl nav komentāru": "Комментариев пока нет", "Rakstīt komentāru…": "Написать комментарий…", "Komentārs": "Комментарий", "Sūtīt": "Отправить", "Pievienot bildi": "Добавить фото", "Ielādē…": "Загрузка…", "Kontrolsaraksts": "Чек-лист", "Stundas": "Часы", "Piem. 1,5": "Напр. 1,5", "⚡ Steidzami": "⚡ Срочно", "pieteikums": "заявка", "Komentāra bilde": "Фото комментария", "Secība": "Порядок", "Saglabāt secību": "Сохранить порядок", "Izsaukt kaisīšanu": "Вызвать посыпку", "Apledojuma brīdinājums": "Предупреждение о гололёде", "⚠ Lāstekas / jumts — riska zona": "⚠ Сосульки / крыша — зона риска", "Riska zona norobežota (lente / zīmes), bilde pievienota": "Зона риска огорожена (лента / знаки), фото добавлено", "⚠ riska zona": "⚠ зона риска", "⚠ riska zona norobežota": "⚠ зона риска огорожена"});   // F/G kārta
 /* ---------- Valoda izpildītāja skatam: LV / RU (B1). Atceras localStorage sh_lang. Iemeslu vērtības serverim paliek latviski. ---------- */
 function LANG() { return ls.get('sh_lang') === 'ru' ? 'ru' : 'lv'; }
 function tr(lv, ru) { return LANG() === 'ru' ? ru : lv; }
@@ -517,7 +517,7 @@ function draw0() {
 const CALL_L = { gaida: ['Gaida apstiprinājumu', 'w'], aktivs: ['Aktīvs', 'ok'], beigts: ['Pabeigts', ''], atcelts: ['Atcelts', 'bad'] };
 function wxStrip() {
   const D = S.D, days = Object.keys(D.wx || {}).sort().filter(d => d >= addDays(D.today, -1)).slice(0, 6);
-  return days.length ? `<div class="wxrow">${days.map(d => { const w = wx(d), hi = (w.s || 0) >= D.cfg.snowCm; return `<div class="${hi ? 'hi' : ''}"><b>${d === D.today ? 'Šodien' : WD[dow(d) - 1] + ' ' + lvS(d)}</b>${(+w.s || 0).toFixed(1)} cm${w.t != null ? ' · ' + Math.round(w.t) + '°' : ''}${D.ice && D.ice[d] ? ' · 🧊' : ''}</div>`; }).join('')}</div>` : '';
+  return days.length ? `<div class="wxrow">${days.map(d => { const w = wx(d), hi = (w.s || 0) >= D.cfg.snowCm; return `<div class="${hi ? 'hi' : ''}"><b>${d === D.today ? 'Šodien' : WD[dow(d) - 1] + ' ' + lvS(d)}</b>${(+w.s || 0).toFixed(1)} cm${w.t != null ? ' · ' + Math.round(w.t) + '°' : ''}${D.ice && D.ice[d] ? ' · ledus' : ''}</div>`; }).join('')}</div>` : '';
 }
 /* Maršruti: objekti pa traktoristiem / maršrutiem (brigade), krāsa kartei, stundas no piezīmes «~X h» */
 const RT_COL = ['#2f6fb5', '#c8553d', '#2e8b57', '#8e44ad', '#c99400', '#16a2a8', '#b8487a', '#5d6d1e', '#e07b28', '#3c4fa0', '#7a4a2a', '#1f9e6e', '#a83246', '#6b8ec2', '#8f7a00', '#4a7d8c', '#c06fb0'];
@@ -551,12 +551,12 @@ function drawRoute(v) {
   const doneN = vs.filter(x => x.statuss === 'done').length, L = c ? CALL_L[c.statuss] || ['', ''] : null;
   v.innerHTML = `${wxStrip()}
     ${D.calls.length > 1 ? `<div class="seg" style="margin:0 0 12px">${D.calls.slice(0, 5).map(x => `<button type="button" data-c="${x.id}" class="${x.id === S.call ? 'on' : ''}">${x.datums === D.today ? 'Šodien' : WD[dow(x.datums) - 1] + ' ' + lvS(x.datums)}</button>`).join('')}</div>` : ''}
-    ${c ? `<div class="card ${c.statuss === 'gaida' ? 'sand' : APP.acc} call" style="margin:0 0 12px"><div class="tx"><b>${c.veids === 'kaisisana' ? '🧊 Kaisīšana' : 'Izsaukums'} ${esc(lvS(c.datums))} · ${esc(L[0])}</b>
+    ${c ? `<div class="card ${c.statuss === 'gaida' ? 'sand' : APP.acc} call" style="margin:0 0 12px"><div class="tx"><b>${c.veids === 'kaisisana' ? 'Kaisīšana' : 'Izsaukums'} ${esc(lvS(c.datums))} · ${esc(L[0])}</b>
         <span>${c.avots === 'prognoze' ? (c.veids === 'kaisisana' ? 'Apledojuma brīdinājums' + (D.ice && D.ice[c.datums] ? ': ' + esc(D.ice[c.datums]) : '') : 'Pēc prognozes ' + (+c.cm).toFixed(1) + ' cm') : 'Izsauca ' + esc(c.apstiprinaja)}${c.apstiprinaja && c.avots === 'prognoze' ? ' · apstiprināja ' + esc(c.apstiprinaja) : ''}${vs.length ? ' · ' + doneN + ' / ' + vs.length + ' notīrīti' : ''}</span></div>
         ${can('vaditajs') && c.statuss === 'gaida' ? '<button class="pill" id="cCancel">Atcelt</button><button class="pill dk" id="cOk">Apstiprināt</button>' : ''}
         ${can('vaditajs') && c.statuss === 'aktivs' ? '<button class="pill" id="cFin">Pabeigt</button>' : ''}</div>`
       : `<div class="card empty">${D.cfg.auto ? 'Izsaukums izveidosies pats, kad prognozēs ≥ ' + D.cfg.snowCm + ' cm sniega.' : 'Automātiskie izsaukumi izslēgti.'}</div>`}
-    ${can('vaditajs') && !(c && c.datums === D.today && (c.statuss === 'aktivs' || c.statuss === 'gaida')) ? '<div class="row2" style="margin:0 0 12px"><button class="pill dk big" id="cNow">Izsaukt tīrīšanu šodien</button><button class="pill big" id="cIce">Izsaukt kaisīšanu</button></div>' : ''}
+    ${can('vaditajs') && !(c && c.datums === D.today && (c.statuss === 'aktivs' || c.statuss === 'gaida')) ? '<button class="pill dk big" id="cNew" style="width:100%;margin:0 0 12px">Izsaukt tīrīšanu</button>' : ''}
     ${c && c.statuss === 'gaida' ? `<p class="copy" style="margin:0 0 12px;font-size:13px">Maršruti traktoristiem parādīsies pēc apstiprināšanas.</p>` : ''}
     ${(() => { const R = routes(), byK = {}; R.forEach(r => byK[r.k] = r);
       keys.forEach(k => { if (!byK[k]) { const r = { k, objs: [], col: RT_COL[R.length % RT_COL.length], h: 0 }; R.push(r); byK[k] = r; } });
@@ -593,13 +593,12 @@ function drawRoute(v) {
   v.querySelectorAll('[data-rmap]').forEach(b => b.onclick = () => { S.mrt = b.dataset.rmap; S.tab = 'map'; drawTabs(); draw(); scrollTo(0, 0); });
   const act = (id, a, msg, conf) => { const b = $(id); if (b) b.onclick = async () => { if (conf && !confirm(conf)) return; busy(b, '…'); try { const r = await api(a, { id: S.call }); toast(msg + (r.added ? ' · ' + r.added + ' adreses' : '')); await load(); } catch (err) { toast(err.message, 'err'); unbusy(b); } }; };
   act('cOk', 'approve', 'Apstiprināts — traktoristi redz maršrutus'); act('cCancel', 'cancel', 'Izsaukums atcelts', 'Atcelt šo izsaukumu?'); act('cFin', 'finish', 'Izsaukums pabeigts', 'Pabeigt izsaukumu? Nenotīrītās adreses paliks atzīmētas.');
-  const ci = $('cIce'); if (ci) ci.onclick = async () => { if (!confirm('Izsaukt kaisīšanu (apledojums) šodien visiem objektiem?')) return; busy(ci, '…'); try { const r = await api('callNow', { veids: 'kaisisana' }); S.call = ''; toast('Kaisīšana izsaukta · ' + r.added + ' adreses'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(ci); } };
   v.querySelectorAll('[data-ord]').forEach(b => b.onclick = () => orderSheet(b.dataset.ord, crews[b.dataset.ord] || ((routes().find(r => r.k === b.dataset.ord) || {}).objs || [])));
   const rn = $('rtNew'); if (rn) rn.onclick = () => rtSheet('');
+  const cn = $('cNew'); if (cn) cn.onclick = () => callSheet();
   v.querySelectorAll('[data-radd]').forEach(b => b.onclick = () => rtSheet(b.dataset.radd));
   v.querySelectorAll('[data-own]').forEach(sl => sl.onchange = async () => { sl.disabled = true; try { const r = await api('setOwner', { brigade: sl.dataset.own, sia: sl.value }); S.D.own = r.own; toast(sl.dataset.own + ' → ' + (sl.value || 'bez izpildītāja')); await load(); } catch (err) { toast(err.message, 'err'); sl.disabled = false; } });
   v.querySelectorAll('[data-opt]').forEach(b => b.onclick = async () => { busy(b, 'Optimizē…'); try { const r = await api('optimize', { brigade: b.dataset.opt }); toast(r.after < r.before ? 'Optimizēts · pārbraucieni ' + r.before + ' → ' + r.after + ' min' : 'Secība jau ir īsākā · ' + r.after + ' min pārbraucieni'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(b); } });
-  const n = $('cNow'); if (n) n.onclick = async () => { if (!confirm('Izsaukt sniega tīrīšanu šodien visiem objektiem?')) return; busy(n, '…'); try { const r = await api('callNow', {}); S.call = ''; toast('Izsaukts · ' + r.added + ' adreses'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(n); } };
 }
 /* Maršruta izpildītājs (SIA) — redz tikai savus maršrutus; piešķir vadītājs */
 function ownSel(k) {
@@ -681,11 +680,38 @@ function orderSheet(k, xs) {
 }
 function drawCalls(v) {
   const D = S.D; $('hdTitle').textContent = 'Izsaukumi';
-  v.innerHTML = `${wxStrip()}${can('vaditajs') ? '<button class="pill dk" id="btnRep" style="margin:0 0 12px">Atskaite: stundas, kaisīšana, kravas</button>' : ''}<div class="list">${D.calls.map(c => { const L = CALL_L[c.statuss] || ['', ''];
-      return `<button type="button" class="obj" data-c="${c.id}"><span class="tx"><b>${WD[dow(c.datums) - 1]}, ${lvS(c.datums)} · ${c.veids === 'kaisisana' ? '🧊 kaisīšana · ' : ''}${c.avots === 'prognoze' ? (c.veids === 'kaisisana' ? 'apledojums' : 'prognoze ' + (+c.cm).toFixed(1) + ' cm') : 'izsauca vadītājs'}</b><span>${esc(c.izveidots)}${c.apstiprinaja ? ' · ' + esc(c.apstiprinaja) : ''}${c.beigts ? ' · beigts ' + esc(c.beigts.slice(11)) : ''}</span></span><span class="chip ${L[1]}">${L[0]}</span></button>`; }).join('') || '<div class="card empty">Vēl nav izsaukumu</div>'}</div>
+  const prog = (c) => { const vs = D.visits.filter(x => x.izs === c.id), dn = vs.filter(x => x.statuss === 'done').length; return vs.length ? dn + ' / ' + vs.length : ''; };
+  const row = (c) => { const L = CALL_L[c.statuss] || ['', ''], rts = [...new Set(D.visits.filter(x => x.izs === c.id).map(x => x.brigade || KB))];
+    return `<button type="button" class="obj" data-c="${c.id}"><span class="tx"><b>${c.datums === D.today ? 'Šodien' : WD[dow(c.datums) - 1] + ', ' + lvS(c.datums)} · ${c.veids === 'kaisisana' ? 'Kaisīšana' : 'Tīrīšana'}</b><span>${esc([rts.length ? rts.length + ' maršruti' : '', c.avots === 'prognoze' ? 'pēc prognozes' : c.apstiprinaja ? 'izsauca ' + c.apstiprinaja : ''].filter(Boolean).join(' · '))}</span></span><span class="st">${prog(c) ? `<span class="chip">${prog(c)}</span>` : ''}<span class="chip ${L[1]}">${esc(L[0])}</span></span></button>`; };
+  const now = D.calls.filter(c => c.statuss === 'aktivs' || c.statuss === 'gaida' || c.datums >= D.today), old = D.calls.filter(c => now.indexOf(c) === -1);
+  v.innerHTML = `${wxStrip()}${can('vaditajs') ? '<button class="pill dk big" id="cNew2" style="width:100%;margin:0 0 12px">Izsaukt tīrīšanu</button>' : ''}
+    <div class="list">${now.map(row).join('') || '<div class="card empty">Nav aktīvu izsaukumu</div>'}</div>
+    ${old.length ? `<details class="card" style="margin:12px 0;padding:12px 16px"><summary style="cursor:pointer;font-weight:800">Iepriekšējie (${old.length})</summary><div class="list" style="margin-top:10px">${old.map(row).join('')}</div></details>` : ''}
+    ${can('vaditajs') ? '<button class="pill" id="btnRep" style="margin:0 0 12px">Atskaite: stundas, kaisīšana, kravas</button>' : ''}
     ${can('vaditajs') ? `<div class="sec"><h2>Žurnāls</h2></div><div class="log">${(D.logs || []).slice(0, 15).map(l => `<div><b>${esc(l.teksts)}</b><span>${esc(l.laiks)}</span></div>`).join('') || '<div><span>Tukšs</span></div>'}</div>` : ''}`;
   const rb = $('btnRep'); if (rb) rb.onclick = () => reportSheet();
-  v.querySelector('.list').onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { S.call = b.dataset.c; S.tab = 'today'; drawTabs(); draw(); scrollTo(0, 0); } };
+  const cn = $('cNew2'); if (cn) cn.onclick = () => callSheet();
+  v.querySelectorAll('.list').forEach(l => l.onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { S.call = b.dataset.c; S.tab = 'today'; drawTabs(); draw(); scrollTo(0, 0); } });
+}
+/* Izsaukt: datums, veids un maršruti (visi vai atzīmētie) → traktoristiem push + SMS */
+function callSheet() {
+  const D = S.D, R = routes().filter(r => r.k !== KB && r.objs.length), own = D.own || {}, dd = [0, 1, 2].map(i => addDays(D.today, i));
+  let day = D.today, veids = 'sniegs';
+  const s = sheet(`<div class="hd"><h3>Izsaukt</h3>${X}</div>
+    <div class="f"><span class="lb">Kad</span><div class="seg" id="clD">${dd.map((d, i) => `<button type="button" data-d="${d}" class="${i ? '' : 'on'}">${i === 0 ? 'Šodien' : i === 1 ? 'Rīt' : WD[dow(d) - 1] + ' ' + lvS(d)}</button>`).join('')}</div>
+      <input type="date" id="clDt" value="${D.today}" min="${D.today}" max="${addDays(D.today, 14)}" style="margin-top:8px"></div>
+    <div class="f"><span class="lb">Ko</span><div class="seg" id="clV"><button type="button" data-v="sniegs" class="on">Tīrīšana</button><button type="button" data-v="kaisisana">Kaisīšana</button></div></div>
+    <div class="f checks" id="clR"><label style="font-weight:900"><input type="checkbox" id="clAll" checked> Visi maršruti (${R.length})</label>${R.map(r => `<label><input type="checkbox" data-r="${esc(r.k)}" checked> <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:${r.col}"></i>${esc(r.k)}<small style="color:var(--ink2);font-weight:700"> · ${own[r.k] ? esc(own[r.k]) + ' · ' : ''}${r.objs.length} adr.${r.h ? ' · ' + hTxt(r.h) : ''}</small></span></label>`).join('')}</div>
+    <div class="acts"><button class="btn-lt" data-x>Atcelt</button><button class="btn-dk" id="clGo">Izsaukt</button></div>`);
+  const sel = () => [...s.querySelectorAll('#clR [data-r]:checked')].map(i => i.dataset.r);
+  const upd = () => { const n = sel().length; s.querySelector('#clGo').textContent = n ? 'Izsaukt · ' + n + (n === 1 ? ' maršruts' : ' maršruti') : 'Izvēlieties maršrutu'; s.querySelector('#clAll').checked = n === R.length; ruDom(s); };
+  s.querySelector('#clD').onclick = (e) => { const b = e.target.closest('[data-d]'); if (!b) return; day = b.dataset.d; s.querySelector('#clDt').value = day; s.querySelectorAll('#clD button').forEach(x => x.classList.toggle('on', x === b)); };
+  s.querySelector('#clDt').onchange = (e) => { day = e.target.value || D.today; s.querySelectorAll('#clD button').forEach(x => x.classList.toggle('on', x.dataset.d === day)); };
+  s.querySelector('#clV').onclick = (e) => { const b = e.target.closest('[data-v]'); if (!b) return; veids = b.dataset.v; s.querySelectorAll('#clV button').forEach(x => x.classList.toggle('on', x === b)); };
+  s.querySelector('#clAll').onchange = (e) => { s.querySelectorAll('#clR [data-r]').forEach(i => i.checked = e.target.checked); upd(); };
+  s.querySelectorAll('#clR [data-r]').forEach(i => i.onchange = upd); upd();
+  s.querySelector('#clGo').onclick = async (e) => { const L = sel(); if (!L.length) return toast('Izvēlieties vismaz vienu maršrutu', 'err');
+    busy(e.target, '…'); try { const r = await api('callNow', { datums: day, veids, brigades: L }); closeSheet(); S.call = ''; S.tab = 'today'; drawTabs(); toast('Izsaukts ' + (day === D.today ? 'šodien' : lvS(day)) + ' · ' + r.added + ' adreses'); await load(); } catch (err) { toast(err.message, 'err'); unbusy(e.target); } };
 }
 
 /* ---------- Izpilde ---------- */
@@ -1115,7 +1141,7 @@ window.SHX = { app: 'sniegs', external: true, a2hs: true,
       {"title": "Sveiki!", "text": "Īsa pamācība vadītājam. Aizņems pusminūti."},
       {"sel": "#view .wxrow", "tab": "today", "title": "Prognoze", "text": "Sniegs nākamajās dienās. Iekrāsotās dienas — gaidāma tīrīšana."},
       {"sel": "#cOk, #view .call", "tab": "today", "title": "Izsaukums", "text": "Pēc prognozes izsaukums izveidojas pats. Apstipriniet vai atceliet — tikai tad traktoristi saņem maršrutus."},
-      {"sel": "#cNow", "tab": "today", "title": "Izsaukt ar pogu", "text": "Uzsniga negaidīti? Izsauciet tīrīšanu šodien visiem objektiem."},
+      {"sel": "#cNew", "tab": "today", "title": "Izsaukt", "text": "Izvēlieties dienu un maršrutus — traktoristi saņem paziņojumu."},
       {"sel": "#tabs [data-t=\"month\"]", "title": "Izsaukumi", "text": "Visi izsaukumi un atskaite: stundas, kaisīšana, kravas."},
       {"sel": "#btnHelp", "title": "Palīdzība", "text": "Šeit atkal atradīsiet pamācību un pievienošanu sākuma ekrānam. Veiksmīgu darbu!"}
     ],
@@ -1123,7 +1149,7 @@ window.SHX = { app: 'sniegs', external: true, a2hs: true,
       {"title": "Sveiki!", "text": "Īsa pamācība administratoram. Aizņems pusminūti."},
       {"sel": "#view .wxrow", "tab": "today", "title": "Prognoze", "text": "Sniegs nākamajās dienās. Iekrāsotās dienas — gaidāma tīrīšana."},
       {"sel": "#cOk, #view .call", "tab": "today", "title": "Izsaukums", "text": "Pēc prognozes izsaukums izveidojas pats. Apstipriniet vai atceliet — tikai tad traktoristi saņem maršrutus."},
-      {"sel": "#cNow", "tab": "today", "title": "Izsaukt ar pogu", "text": "Uzsniga negaidīti? Izsauciet tīrīšanu šodien visiem objektiem."},
+      {"sel": "#cNew", "tab": "today", "title": "Izsaukt", "text": "Izvēlieties dienu un maršrutus — traktoristi saņem paziņojumu."},
       {"sel": "#tabs [data-t=\"objs\"]", "title": "Objekti", "text": "Katram objektam traktorists un secība maršrutā."},
       {"sel": "#tabs [data-t=\"rules\"]", "title": "Noteikumi", "text": "Cik cm sniega izsaukt, automātiskie izsaukumi un apstiprināšana."},
       {"sel": "#btnHelp", "title": "Palīdzība", "text": "Šeit atkal atradīsiet pamācību un pievienošanu sākuma ekrānam. Veiksmīgu darbu!"}
