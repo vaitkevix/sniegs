@@ -107,6 +107,7 @@ button{cursor:pointer}
 .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;margin-top:14px}
 .acts button{min-height:56px;border:0;border-radius:var(--r-pill,999px);font-size:16px;font-weight:800}
 .btn-dk{background:var(--dark);color:var(--ondark)}.btn-rose{background:var(--rose)}.btn-lt{background:var(--surf)}
+.btn-rose,.btn-dk,.btn-lt{border:0;border-radius:var(--r-pill,999px);min-height:52px;font-size:15px;font-weight:800;color:var(--ink)}.btn-dk{color:var(--ondark)}
 .thr .thrL{display:grid;gap:8px;margin:0 0 8px}.thrM{background:var(--surf);border-radius:var(--r-lg,20px);padding:10px 14px;font-weight:700;font-size:14px;overflow-wrap:anywhere}.thrM.v{background:var(--sky)}.thrM small{display:block;font-size:12px;color:var(--ink2);font-weight:800}
 .thrF{display:flex;gap:8px;align-items:center}.thrF input{flex:1;min-width:0;height:48px;border:0;border-radius:var(--r-lg,20px);background:var(--surf);padding:0 14px;font-size:16px;font-weight:700}.mut{font-weight:700;color:var(--ink3)}
 .ord{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}.ord li{display:flex;align-items:center;gap:10px;background:var(--surf);border-radius:var(--r-lg,20px);padding:6px 8px 6px 12px;touch-action:pan-y;cursor:grab}
@@ -791,7 +792,7 @@ const chkSum = (L) => L && L.length ? ' · ✓ ' + L.filter(p => p.ok).length + 
 async function thrBlock(x, host) {
   if (!host || !S.pin || !x) return;
   const w = document.createElement('div'); w.className = 'thr f';
-  w.innerHTML = `<span class="lb">Komentāri</span><div class="thrL"><span class="mut">Ielādē…</span></div>${can('izpilditajs') ? `<div class="thrF"><input id="thrT" maxlength="1000" placeholder="Rakstīt komentāru…" aria-label="Komentārs"><button type="button" class="ib" id="thrP" aria-label="Pievienot bildi">📷</button><input type="file" id="thrIn" accept="image/*" hidden><button type="button" class="pill dk" id="thrS">Sūtīt</button></div>` : ''}`;
+  w.innerHTML = `<span class="lb">Komentāri</span><div class="thrL"><span class="mut">Ielādē…</span></div>${can('izpilditajs') ? `<div class="thrF"><input id="thrT" maxlength="1000" placeholder="Rakstīt komentāru…" aria-label="Komentārs"><button type="button" class="ib" id="thrP" aria-label="Pievienot bildi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" id="thrIn" accept="image/*" hidden><button type="button" class="pill dk" id="thrS">Sūtīt</button></div>` : ''}`;
   host.appendChild(w);
   const draw = (L) => { w.querySelector('.thrL').innerHTML = L.map(c => `<div class="thrM ${c.loma === 'vaditajs' ? 'v' : 'i'}"><small>${esc(c.kas)} · ${esc(String(c.laiks).slice(8, 10) + '.' + String(c.laiks).slice(5, 7) + '. ' + String(c.laiks).slice(11, 16))}</small>${c.teksts ? `<div>${esc(c.teksts)}</div>` : ''}${c.foto ? `<div class="thumbs">${thumbs(c.foto, 'Komentāra bilde')}</div>` : ''}</div>`).join('') || '<span class="mut">Vēl nav komentāru</span>'; ruDom(w);
     (S.D.threadN = S.D.threadN || {})[x.id] = L.length; };
@@ -928,7 +929,7 @@ const DONE = { before: false, start: true, startL: 'Sākt tīrīt', cantL: 'Neva
   read: (s, x) => { const k = chipVal(s, 'dK') || 'Nav', kg = +val(s, 'dKg') || 0; if (k !== 'Nav' && !kg) { toast('Ierakstiet, cik kg kaisīts', 'err'); return false; }
     const z = s.querySelector('#dZ'); if (z && !z.checked) { z.closest('.card').scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('Lāstekas: atzīmējiet, ka riska zona norobežota', 'err'); return false; }
     return { tehnika: chipVal(s, 'dT') || '', kaisits: k, kg, kravas: +val(s, 'dKr') || 0, zona: !!(z && z.checked) }; },
-  show: (iz) => [iz.zona ? '⚠ riska zona norobežota' : '', iz.tehnika ? esc(iz.tehnika) : '', iz.kaisits && iz.kaisits !== 'Nav' ? esc(iz.kaisits) + ' ' + (iz.kg || 0) + ' kg' : '', iz.kravas ? iz.kravas + ' kravas izvestas' : ''].filter(Boolean).join(' · ') };
+  show: (iz, x) => [iz.zona ? '⚠ riska zona norobežota' : '', (J((x || {}).dati).veidi || []).length ? esc(J(x.dati).veidi.join(', ')) : '', iz.tehnika ? esc(iz.tehnika) : '', iz.kaisits && iz.kaisits !== 'Nav' ? esc(iz.kaisits) + ' ' + (iz.kg || 0) + ' kg' : '', iz.kravas ? iz.kravas + ' kravas izvestas' : ''].filter(Boolean).join(' · ') };
 const REPORT = (rows) => { const m = rows.reduce((a, r) => a + mins(r.sakums, r.laiks), 0), K = {}, kr = rows.reduce((a, r) => a + (+r.iz.kravas || 0), 0);
   rows.forEach(r => { if (r.iz.kaisits && r.iz.kaisits !== 'Nav') K[r.iz.kaisits] = (K[r.iz.kaisits] || 0) + (+r.iz.kg || 0); });
   return rows.length + ' adreses · ' + hf(m) + Object.keys(K).map(k => ' · ' + k + ' ' + K[k].toLocaleString('lv-LV') + ' kg').join('') + (kr ? ' · ' + kr + ' kravas' : ''); };
