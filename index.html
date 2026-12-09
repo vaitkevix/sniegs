@@ -798,7 +798,7 @@ function rtSheet(k) {
   const s = sheet(`<div class="hd"><h3>${k ? 'Pievienot adreses · ' + esc(k) : 'Jauns maršruts'}</h3>${X}</div>
     ${k ? '' : `<div class="f"><label for="rtNm">Nosaukums</label><input id="rtNm" value="${esc(def)}" maxlength="80"></div>`}
     <p style="margin:4px 0 8px;font-weight:700;color:var(--ink2)">Atzīmējiet adreses${k ? '' : ' (var arī vēlāk — ievelkot)'}:</p>
-    <div class="checks" style="max-height:46vh;overflow:auto">${all.map(o => `<label><input type="checkbox" value="${esc(o.anorm)}"> ${esc(o.adrese)}${o.brigade ? ` <small style="color:var(--ink2)">· ${esc(o.brigade)}</small>` : ''}</label>`).join('') || '<div class="card empty">Nav adrešu</div>'}</div>
+    <div class="checks" style="max-height:calc(46 * var(--spa-vh,1vh));overflow:auto">${all.map(o => `<label><input type="checkbox" value="${esc(o.anorm)}"> ${esc(o.adrese)}${o.brigade ? ` <small style="color:var(--ink2)">· ${esc(o.brigade)}</small>` : ''}</label>`).join('') || '<div class="card empty">Nav adrešu</div>'}</div>
     <div class="acts"><button class="btn-lt" data-x>Atcelt</button><button class="btn-dk" id="rtSv">${k ? 'Pievienot' : 'Izveidot'}</button></div>`);
   s.querySelector('#rtSv').onclick = async (e) => {
     const nm = k || (s.querySelector('#rtNm').value || '').trim().slice(0, 80);
@@ -824,10 +824,11 @@ async function moveObj(an, to) {
 (function boardDnD() {
   let st = null;
   const end = () => { if (!st) return; clearTimeout(st.timer); if (st.ghost) st.ghost.remove(); st.el.classList.remove('src'); const bd = $('board'); if (bd) { bd.classList.remove('dragging'); bd.querySelectorAll('.src').forEach(x => x.classList.remove('src')); bd.querySelectorAll('.over').forEach(x => x.classList.remove('over')); } cancelAnimationFrame(st.raf); st = null; };
-  const place = () => { st.ghost.style.left = st.x + 'px'; st.ghost.style.top = st.y + 'px'; };
+  const eo = () => window.SHEMBED ? SHEMBED.rect() : { left: 0, top: 0 };   // portālā bez iframe fixed ir attiecībā pret rāmi
+  const place = () => { const o = eo(); st.ghost.style.left = (st.x - o.left) + 'px'; st.ghost.style.top = (st.y - o.top) + 'px'; };
   const hit = () => { const t = document.elementFromPoint(st.x, st.y)?.closest('#board [data-drop]'); if (t !== st.over) { if (st.over) st.over.classList.remove('over'); st.over = t || null; if (t && t.dataset.drop !== st.from) t.classList.add('over'); } };
   const startDrag = () => { st.drag = true; st.el.classList.add('src'); $('board').classList.add('dragging'); const g = st.el.cloneNode(true); g.classList.add('bghost'); g.classList.remove('src'); document.body.appendChild(g); st.ghost = g; place(); if (navigator.vibrate) navigator.vibrate(15);
-    const scroll = () => { if (!st) return; const h = innerHeight; if (st.y < 90) scrollBy(0, -Math.ceil((90 - st.y) / 6)); else if (st.y > h - 110) scrollBy(0, Math.ceil((st.y - h + 110) / 6)); hit(); st.raf = requestAnimationFrame(scroll); }; st.raf = requestAnimationFrame(scroll); };
+    const scroll = () => { if (!st) return; const h = innerHeight, y = st.y - eo().top; if (y < 90) scrollBy(0, -Math.ceil((90 - y) / 6)); else if (y > h - 110) scrollBy(0, Math.ceil((y - h + 110) / 6)); hit(); st.raf = requestAnimationFrame(scroll); }; st.raf = requestAnimationFrame(scroll); };
   document.addEventListener('pointerdown', (e) => { const el = e.target.closest('#board .bj, #board.rbe .rbi'); if (!el || e.button > 0 || !can('vaditajs')) return; if (el.dataset.v) { const x = S.D.visits.find(y => y.id === el.dataset.v); if (!x || x.statuss !== 'plan' || x.sakums) return; }
     end(); st = { el, an: el.dataset.ba, from: el.dataset.from, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, pid: e.pointerId, drag: false }; st.timer = setTimeout(() => st && startDrag(), e.pointerType === 'mouse' ? 150 : 300); });
   document.addEventListener('pointermove', (e) => { if (!st || e.pointerId !== st.pid) return; st.x = e.clientX; st.y = e.clientY;
@@ -1672,7 +1673,7 @@ window.SHX = { app: 'sniegs', external: true, a2hs: true,
   }
 };
 </script>
-<script src="sh-addon.js?v=4"></script>
+<script src="sh-addon.js?v=72cea312"></script>
 <script>
 if (S.D) { if (window.SHXR && !S.tq) { S.tq = 1; SHXR.maybeTour(); } }
 </script>
