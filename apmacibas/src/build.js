@@ -83,7 +83,7 @@ phoneSlide(6, 'Izbraucat — spiediet «Braucu uz objektu»', 'go', [{ i: 0, kin
   'Tieši tad, kad izbraucat uz nākamo objektu. Vadītājs redz, ka esat ceļā.', 'Nespiediet iepriekš, kamēr vēl stāvat. Nespiediet arī objektā.');
 /* 7 */
 phoneSlide(7, 'Garš pārbrauciens — dzeltens lodziņš', 'route', [{ key: 'trl', kind: 'warn', text: 'AR TREILERI' }],
-  'No 3 km rakstīts «ar treileri». Bobkatu uzceļ uz treilera un pārved. Līdz 3 km bobkats brauc pats.', 'Nebrauciet ar bobkatu pašam tālāk par 3 km, ja lodziņš ir dzeltens.', 'KAD ES TO REDZU', 'NEDARIET');
+  'No 1,5 km rakstīts «ar treileri». Bobkatu uzceļ uz treilera un pārved. Līdz 1,5 km bobkats brauc pats.', 'Nebrauciet ar bobkatu pašam tālāk par 1,5 km, ja lodziņš ir dzeltens.', 'KAD ES TO REDZU', 'NEDARIET');
 /* 8 */
 phoneSlide(8, 'Ieradāties — spiediet «Sāku tīrīt»', 'start', [{ i: 0, kind: 'go', text: 'SPIEDIET ŠO' }],
   'Kad esat objektā un sākat darbu. Lietotne atceras sākuma laiku.', 'Nespiediet, kamēr neesat objektā un vēl nesākat tīrīt.');
