@@ -1209,7 +1209,16 @@ function barNow() {
   bar.innerHTML = items.map((m, i) => `<button type="button" class="rt-chip" data-mi="${i}"><b>${esc(m[0])}</b>${m[2] ? `<small>${esc(m[2])}</small>` : ''}</button>`).join('');
   h.parentElement.after(bar); bar.onclick = (e) => { const b = e.target.closest('[data-mi]'); if (b) items[+b.dataset.mi][1](); };
 }
-function draw() { S.scrItems = null; const r = draw0(); const t0 = () => { barNow(); ruDom($('vApp')); }; t0(); if (r && r.then) r.then(t0, () => 0); return r; }
+/* galvenā izvēlne uz ekrāna: biežākās darbības redzamas uzreiz (nav jāspiež ⋯) */
+function mainBar() {
+  const v = $('view'); if (S.scr || !S.D || !can('vaditajs') || v.querySelector('.rt-act.main')) return;
+  const it = [['Jauns maršruts', () => rtSheet('')], ['Atskaite', () => reportSheet()], ['Žurnāls', () => logSheet()], can('admin') ? ['Noteikumi', () => go({ k: 'rules', bl: 'Sniega tīrīšana' })] : null].filter(Boolean);
+  const bar = document.createElement('div'); bar.className = 'rt-act main';
+  bar.innerHTML = it.map((m, i) => `<button type="button" class="rt-chip" data-mi="${i}"><b>${esc(m[0])}</b></button>`).join('');
+  bar.onclick = (e) => { const b = e.target.closest('[data-mi]'); if (b) it[+b.dataset.mi][1](); };
+  v.prepend(bar);
+}
+function draw() { S.scrItems = null; const r = draw0(); const t0 = () => { barNow(); mainBar(); ruDom($('vApp')); }; t0(); if (r && r.then) r.then(t0, () => 0); return r; }
 const SCR = {};
 function draw0() {
   if (!S.D) return; const v = $('view'), s = S.scr, bk = $('uBack');
