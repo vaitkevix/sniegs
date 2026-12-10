@@ -53,7 +53,7 @@ function sideTags(tags, colL, colR) {
 const card = (k, label, text) => `<div class="cd ${k}"><span class="cl">${k === 'go' ? ICON.check : ICON.x}${label}</span><p>${text}</p></div>`;
 function slide(n, title, body, cards, ct) {
   n = S.length + 1;
-  return `<section class="slide"><div class="hd"><small>${n} / ${TOTAL} · SNIEGA TĪRĪŠANA</small><h1>${title}</h1></div>${body}${cards ? `<div class="cards" style="top:${ct || 1300}px">${cards}</div>` : ''}<div class="ft">© VAITKEVIX</div></section>`;
+  return `<section class="slide"><div class="hd"><small>${n} / ${TOTAL} · SNIEGA TĪRĪŠANA</small><h1>${title}</h1></div>${body}${cards ? `<div class="cards" style="top:${ct || 1300}px">${cards}</div>` : ''}<div class="ft">© VAITKEVIX · Visas digitālās tiesības pieder VAITKEVIX</div></section>`;
 }
 const S = [];
 function phoneSlide(n, title, name, rings, go, no, kadL, noL) {
@@ -61,7 +61,7 @@ function phoneSlide(n, title, name, rings, go, no, kadL, noL) {
   S.push(slide(n, title, p.html + sideTags(p.tags, 60, 540), (go ? card('go', kadL || 'KAD SPIEST', go) : '') + (no ? card('no', noL || 'NESPIEDIET', no) : ''), p.bottom + 28));
 }
 /* 1 */
-S.push(`<section class="slide title"><div class="tcirc"><div class="snow">${ICON.snow}</div></div><h1>Sniega tīrīšana</h1><h2>Apmācība traktoristam un operatoram</h2><div class="tl"><p>Viss tālrunī.</p><p>Soli pa solim.</p><p>Spiediet tikai zaļās pogas.</p></div><div class="ft">© VAITKEVIX</div></section>`);
+S.push(`<section class="slide title"><div class="tcirc"><div class="snow">${ICON.snow}</div></div><h1>Sniega tīrīšana</h1><h2>Apmācība traktoristam un operatoram</h2><div class="tl"><p>Viss tālrunī.</p><p>Soli pa solim.</p><p>Spiediet tikai zaļās pogas.</p></div><div class="ft">© VAITKEVIX · Visas digitālās tiesības pieder VAITKEVIX</div></section>`);
 /* 2 */
 S.push(slide(2, 'Kā atvērt lietotni', `<div class="rows">
  <div class="row"><b class="rn">1</b><div class="rt"><h3>Atveriet portālu</h3><div class="bar">vaitkevix.cloud/sh</div></div></div>
