@@ -3,11 +3,22 @@ const fs = require('fs'), path = require('path');
 const DIR = process.env.HOME + '/sh-deploy/sniegs/apmacibas/';
 const meta = JSON.parse(fs.readFileSync(DIR + 'meta.json', 'utf8'));
 const COL = { go: ['#17a34a', '#0f6b5c'], no: ['#dc2f2f', '#b91c1c'], warn: ['#e7a600', '#9a6b00'], info: ['#2b7bd6', '#1f5fae'] };
+function snowSvg() {
+  const f = n => +n.toFixed(2); let d = '';
+  for (let k = 0; k < 6; k++) {
+    const a = (k * 60 - 90) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    const P = (r, off) => { const b = a + off; return [f(12 + r * Math.cos(b)), f(12 + r * Math.sin(b))]; };
+    const e = P(10, 0), m = P(6.4, 0), L = [f(m[0] + 3 * Math.cos(a + Math.PI - .75 + Math.PI * 0)), 0];
+    d += `M12 12L${e[0]} ${e[1]}`;
+    [-1, 1].forEach(sg => { const t = a + sg * 0.62; d += `M${m[0]} ${m[1]}L${f(m[0] + 3.2 * Math.cos(t))} ${f(m[1] + 3.2 * Math.sin(t))}`; });
+  }
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+}
 const ICON = {
   check: '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   x: '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   info: '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6h.01"/></svg>',
-  snow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.2 10.2l3.3.9-.9 3.3M20.8 13.8l-3.3-.9.9-3.3M3.2 13.8l3.3-.9-.9-3.3M20.8 10.2l-3.3.9.9 3.3"/></svg>',
+  snow: snowSvg(),
   share: '<svg viewBox="0 0 24 24" width="84" height="84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>',
   dots: '<svg viewBox="0 0 24 24" width="84" height="84" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
   tractor: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V9h9l2 4h5v4"/><path d="M7 9V5h4v4"/><circle cx="7" cy="17.5" r="2.6"/><circle cx="17" cy="17.5" r="2.6"/><path d="M1 12h2M1 15h2"/></svg>'
@@ -34,7 +45,9 @@ function sideTags(tags, colL, colR) {
   t.forEach(z => { let cy = Math.max(z.cy, last + 120); last = cy; const icon = z.kind === 'no' ? ICON.x : z.kind === 'go' ? ICON.check : ICON.info;
     out += `<div class="tg" style="left:${colL}px;top:${cy - 48}px;width:${colR - colL}px">${pill(z.kind, z.text, icon)}</div>`;
     const x1 = colR - 6, x2 = z.rx - 12, c = COL[z.kind][0];
-    arrows += `<path d="M${x1} ${cy} L${x2 - 14} ${z.cy}" stroke="${c}" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M${x2 - 30} ${z.cy - 22} L${x2} ${z.cy} L${x2 - 30} ${z.cy + 22}" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`; });
+    const ang = Math.atan2(z.cy - cy, x2 - x1), L = 30, hx = x2 - 10 * Math.cos(ang), hy = z.cy - 10 * Math.sin(ang);
+    const p1 = [hx - L * Math.cos(ang - .5), hy - L * Math.sin(ang - .5)], p2 = [hx - L * Math.cos(ang + .5), hy - L * Math.sin(ang + .5)];
+    arrows += `<path d="M${x1} ${cy} L${hx} ${hy}" stroke="${c}" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M${p1[0]} ${p1[1]} L${hx} ${hy} L${p2[0]} ${p2[1]}" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`; });
   return out + `<svg class="arr" width="1080" height="1920" viewBox="0 0 1080 1920">${arrows}</svg>`;
 }
 const card = (k, label, text) => `<div class="cd ${k}"><span class="cl">${k === 'go' ? ICON.check : ICON.x}${label}</span><p>${text}</p></div>`;
