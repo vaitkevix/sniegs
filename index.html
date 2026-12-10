@@ -1163,7 +1163,7 @@ const kmT = (d) => d ? (Math.round(d * 10) / 10).toLocaleString(LOC(), { maximum
 S.legs = S.legs || {};
 const legOf = (a, b) => { if (!a || !b || a.lat == null || b.lat == null) return null; const l = S.legs[a.anorm + '|' + b.anorm]; return l ? { km: l.km, min: l.min, road: 1 } : { km: Math.round(km(a, b) * 13) / 10, min: 0, road: 0 }; };
 const trMin = (l) => !l ? 0 : l.km > 2 ? 60 : Math.max(3, Math.round((l.min || l.km / 20 * 60) + 3));
-const trTxt = (l) => !l ? '' : L3('pārbrauciens ', 'переезд ', 'transfer ') + (l.road ? '' : '~') + kmT(l.km) + ' · ' + (l.km > 2 ? '1 h' : trMin(l) + L3(' min', ' мин', ' min'));
+const trTxt = (l) => !l ? '' : L3('pārbrauciens ', 'переезд ', 'transfer ') + (l.road ? '' : '~') + kmT(l.km) + ' · ' + (l.km > 2 ? L3('ar treileri · 1 h', 'на трале · 1 ч', 'by trailer · 1 h') : trMin(l) + L3(' min', ' мин', ' min'));
 const trSum = (L) => { let p = null, t = 0; (L || []).forEach(x => { const o = S.objBy[x.anorm] || x; if (o && o.lat != null) { t += trMin(legOf(p, o)); p = o; } }); return t; };
 /* ielādē ceļu attālumus visiem maršrutiem (vienu reizi katrai secībai), tad pārzīmē */
 function needLegs() {
