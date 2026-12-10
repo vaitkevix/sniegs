@@ -1325,6 +1325,7 @@ function mainMenu() {
     ...G.map(g => ['Grupa: ' + g.name.replace('Valsts nekustamie īpašumi', 'VNĪ'), () => { S.grp = g.name; draw(); }, 'Filtrs pēc grupas']),
     G.length && S.grp ? ['Bez grupas filtra', () => { S.grp = ''; draw(); }] : null,
     ['Atjaunot', () => load().then(() => toast('Atjaunots')).catch(err => toast(err.message, 'err'))],
+    ['Apmācība: kā strādāt', () => window.open('https://vaitkevix.github.io/sniegs/apmacibas.html', '_blank', 'noopener'), 'Soli pa solim traktoristam'],
     window.SHXR ? ['Palīdzība un pamācība', () => SHXR.openSheet()] : null,
     S.pin ? ['Iziet', () => logout()] : null
   ], top);
