@@ -825,7 +825,7 @@ function rtSheet(k) {
     let seq = Math.max(0, ...S.D.objects.filter(x => active(x) && x.brigade === nm).map(x => +x.seq || 0));
     if (!ch.length) { const L = newRts(); L.push(nm); localStorage.setItem('sn_newrt', JSON.stringify(L)); closeSheet(); S.rt = nm; draw(); return toast(nm + ' izveidots — ievelciet adreses'); }
     busy(e.target, '…');
-    try { await api('saveObj', { objs: ch.map(o => ({ adrese: o.adrese, qty: 1, intervals: 0, seq: ++seq, brigade: nm, piezime: o.piezime || '', veidi: o.veidi || '', dati: J(o.dati), aktivs: true })) });
+    try { await api('saveObj', { opt: true, objs: ch.map(o => ({ adrese: o.adrese, qty: 1, intervals: 0, seq: ++seq, brigade: nm, piezime: o.piezime || '', veidi: o.veidi || '', dati: J(o.dati), aktivs: true })) });
       closeSheet(); S.rt = nm; toast(nm + ' · ' + ch.length + ' adreses'); await load(); }
     catch (err) { toast(err.message, 'err'); unbusy(e.target); }
   };
@@ -835,7 +835,7 @@ async function moveObj(an, to) {
   const o = S.objBy[an]; if (!o || (o.brigade || KB) === to) return;
   const seq = Math.max(0, ...S.D.objects.filter(x => active(x) && (x.brigade || KB) === to).map(x => +x.seq || 0)) + 1;
   const nb = to === KB ? '' : to, old = [o.brigade, o.seq]; o.brigade = nb; o.seq = seq; S.D.visits.forEach(x => { if (x.anorm === an && x.statuss === 'plan' && !x.sakums) { x.brigade = nb; x.seq = seq; } }); draw();
-  try { await api('saveObj', { adrese: o.adrese, aktivs: true, brigade: nb, piezime: o.piezime || '', seq, dati: J(o.dati) }); toast(o.adrese + ' → ' + ruS(to)); await load(); }
+  try { await api('saveObj', { opt: nb !== '', adrese: o.adrese, aktivs: true, brigade: nb, piezime: o.piezime || '', seq, dati: J(o.dati) }); toast(o.adrese + ' → ' + ruS(to)); await load(); }
   catch (err) { o.brigade = old[0]; o.seq = old[1]; toast(err.message, 'err'); await load(); }
 }
 (function boardDnD() {
@@ -1692,7 +1692,8 @@ async function drawMap(v) {
     else mk.bindTooltip(o.adrese + ' · ' + ruS(o.brigade || KB) + (o.seq ? ' · ' + L3('Nr. ', '№ ', 'No. ') + o.seq : ''));
     mk.on('click', () => x ? go({ k: 'visit', id: x.id }) : go({ k: 'obj', a: o.anorm })); if (x || S.mrt) pts.push([o.lat, o.lng]); });
   const all = pts.length ? pts : shown.map(o => [o.lat, o.lng]);
-  if (keep) m.setView(keep.c, keep.z, { animate: false }); else if (all.length) m.fitBounds(all, { padding: [30, 30], maxZoom: 15 }); else m.setView([56.95, 24.11], 11);
+  const key = S.mrt + '|' + shown.map(o => o.anorm + o.brigade).join(), changed = S.mapKey !== key; S.mapKey = key;   // mainījušies punkti → pārzīmē skatu
+  if (keep && !changed) m.setView(keep.c, keep.z, { animate: false }); else if (all.length) m.fitBounds(all, { padding: [30, 30], maxZoom: 15 }); else m.setView([56.95, 24.11], 11);
 }
 
 /* 10.9 Noteikumi (admin) */
