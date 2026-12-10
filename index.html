@@ -1159,11 +1159,11 @@ function crewsOf(c) { const m = {}; if (c) S.D.visits.filter(x => x.izs === c.id
 function myKeys(keys) { const me = S.D.me, own = S.D.own || {}; let k = keys.filter(x => x === me.name || own[x] === me.name); if (!k.length && me.company) k = keys.filter(x => x !== KB); return k; }
 const km = (a, b) => { if (!a || !b || a.lat == null || b.lat == null) return 0; const r = Math.PI / 180, dA = (b.lat - a.lat) * r, dO = (b.lng - a.lng) * r, h = Math.sin(dA / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dO / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
 const kmT = (d) => d ? (Math.round(d * 10) / 10).toLocaleString(LOC(), { maximumFractionDigits: 1 }) + L3(' km', ' км', ' km') : '';
-/* Pārbraucieni PA CEĻIEM (OSRM caur Worker 'legs'); kamēr nav ielādēts — aptuveni (taisnā ×1,3). Līdz 2 km: braukšanas laiks + 3 min (min. 3); virs 2 km — 1 stunda */
+/* Pārbraucieni PA CEĻIEM (OSRM caur Worker 'legs'); kamēr nav ielādēts — aptuveni (taisnā ×1,3). Līdz 3 km bobkats brauc pats (25 km/h) + 3 min; no 3 km — treilers */
 S.legs = S.legs || {};
 const legOf = (a, b) => { if (!a || !b || a.lat == null || b.lat == null) return null; const l = S.legs[a.anorm + '|' + b.anorm]; return l ? { km: l.km, min: l.min, road: 1 } : { km: Math.round(km(a, b) * 13) / 10, min: 0, road: 0 }; };
-const trMin = (l) => !l ? 0 : l.km > 2 ? 60 : Math.max(3, Math.round((l.min || l.km / 20 * 60) + 3));
-const trTxt = (l) => !l ? '' : L3('pārbrauciens ', 'переезд ', 'transfer ') + (l.road ? '' : '~') + kmT(l.km) + ' · ' + (l.km > 2 ? L3('ar treileri · 1 h', 'на трале · 1 ч', 'by trailer · 1 h') : trMin(l) + L3(' min', ' мин', ' min'));
+const trMin = (l) => !l ? 0 : l.km >= 3 ? 30 + Math.round(l.min || l.km / 40 * 60) : Math.max(3, Math.round(l.km / 25 * 60 + 3));   // bobkats pats ≤25 km/h; no 3 km — treilers: 30 min uzcelt/nocelt + braukšana
+const trTxt = (l) => !l ? '' : L3('pārbrauciens ', 'переезд ', 'transfer ') + (l.road ? '' : '~') + kmT(l.km) + ' · ' + (l.km >= 3 ? L3('ar treileri · ', 'на трале · ', 'by trailer · ') + trMin(l) + L3(' min', ' мин', ' min') : trMin(l) + L3(' min', ' мин', ' min'));
 const trSum = (L) => { let p = null, t = 0; (L || []).forEach(x => { const o = S.objBy[x.anorm] || x; if (o && o.lat != null) { t += trMin(legOf(p, o)); p = o; } }); return t; };
 /* ielādē ceļu attālumus visiem maršrutiem (vienu reizi katrai secībai), tad pārzīmē */
 function needLegs() {
