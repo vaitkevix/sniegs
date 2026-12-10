@@ -1263,13 +1263,13 @@ function drawRb(v) {
   const col = {}; R.forEach(r => col[r.k] = r.col);
   S.rbOpen = S.rbOpen || {};
   const cols = keys.map(k => {
-    const xs = useV ? (cr[k] || []) : [], objs = (R.find(r => r.k === k) || { objs: [] }).objs, items = xs.length ? xs : objs;
+    const xs = useV ? (cr[k] || []) : [], objs = (R.find(r => r.k === k) || { objs: [] }).objs, items = xs.length ? xs.concat(objs.filter(o => !xs.some(x => x.anorm === o.anorm))) : objs;   // pēc izsaukuma pievienotās adreses arī redzamas
     const dn = xs.filter(x => x.statuss === 'done').length, ct = xs.filter(x => x.statuss === 'cant').length, cl = xs.filter(x => { const q = clOf(x.id); return q && q.statuss === 'atverta'; }).length;
     const started = xs.some(x => x.sakums || J(x.dati).brauc || !open_(x)), allDone = xs.length && xs.every(x => !open_(x));
     const cur = live && started && !allDone ? xs.find(x => open_(x) && !x.pending) : null, lg = lagOf(c, xs);
     const open = !ph || S.rbOpen[k] !== false;   // visas adreses redzamas uzreiz (kā vecajā tāfelē); sakļaut — tikai pēc izvēles
     const prob = ct + cl, st = !xs.length ? '' : allDone ? badge('ok', L3('Gatavs', 'Готово', 'Done')) : lg ? badge('warn', L3('Atpaliek ~', 'Отстаёт ~', 'Behind ~') + lg + L3(' min', ' мин', ' min')) : started ? badge('info', L3('Notiek', 'Идёт', 'In progress')) : badge('', L3('Nav sācis', 'Не начал', 'Not started'));
-    const rows = items.map((it, i) => { const x = xs.length ? it : null, o = x ? (S.objBy[x.anorm] || {}) : it, [t, bc, sk, foto] = rbStage(x, c, cur);
+    const rows = items.map((it, i) => { const x = xs.indexOf(it) >= 0 ? it : null, o = x ? (S.objBy[x.anorm] || {}) : it, [t, bc, sk, foto] = rbStage(x, c, cur);
       return `<button type="button" class="rbi s-${sk || 'n'}${x && x === cur ? ' cur' : ''}" ${x ? `data-v="${esc(x.id)}"` : `data-oa="${esc(o.anorm)}"`} data-ba="${esc(o.anorm)}" data-from="${esc(k)}"><span class="u-num${sk === 'done' ? ' done' : sk === 'cant' ? ' bad' : ''}">${sk === 'done' ? NI.check : i + 1}</span><span class="rbt"><b>${esc(o.adrese)}</b>${x && x === cur ? `<small>${esc(L3('Tagad', 'Сейчас', 'Now'))}</small>` : ''}</span><span class="u-badge ${bc}">${foto ? CAMI : ''}${esc(t)}</span></button>`; }).join('');
     return `<section class="rbc${open ? '' : ' shut'}" data-drop="${esc(k)}" style="--rc:${col[k] || '#8a948f'}">
       <div class="rbh"><button type="button" class="rbhb" data-tg="${esc(k)}" aria-expanded="${open}"><span class="rbn"><i></i><b>${esc(ruS(k))}</b></span><small>${esc([own[k], xs.length ? '' : OBJN(objs.length)].filter(Boolean).join(' · ') || '')}</small>
