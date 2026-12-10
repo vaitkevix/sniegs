@@ -104,6 +104,7 @@ button{cursor:pointer}
 .copy{text-align:center;font-size:11px;font-weight:700;color:var(--ink3);margin:24px 0 0}
 .clm{margin-top:12px}.clmc{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;border:0;font:inherit;cursor:pointer;margin:0 0 8px}.clmc b{font-weight:800}.clmc span{font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}.clmc small{font-size:12.5px;font-weight:700;color:var(--ink3)}
 .clmc.open{background:var(--rose);color:var(--ink)}.clmc.open b{color:var(--bad)}.clmc.fixed{background:var(--mint);color:var(--ink)}.clmc.fixed b{color:var(--ok)}
+.rt-act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.rt-chip{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:8px 14px;border:1px solid var(--line,#dfe5e1);border-radius:14px;background:var(--surface,#fff);color:inherit;font:inherit;font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}.rt-chip b{font-weight:700}.rt-chip small{font-size:12px;color:var(--ink3,#6b7a73)}.rt-chip:active{transform:scale(.97)}
 </style>
 <style>
 .top .lg{background:var(--frost)}
@@ -1453,13 +1454,21 @@ SCR.route = (v, s) => {
   const g = $('goCur'); if (g) g.onclick = () => go({ k: 'visit', id: cur.id });
   $('rMap').onclick = () => { S.mrt = k; S.tab = 'map'; S.scr = null; S.stk = []; drawTabs(); draw(); scrollTo(0, 0); };
   const L = xs.length ? xs : r.objs;
-  S.scrMenu = () => menuSheet(ruS(k), [
+  const MI = [
     M && k !== KB ? ['Pievienot adreses', () => rtSheet(k)] : null,
     M && L.length > 1 ? ['Secība', () => orderSheet(k, L), L3('Velciet adresi vai ↑ ↓', 'Перетащите адрес или ↑ ↓', 'Drag an address or ↑ ↓')] : null,
     M && L.length > 1 && k !== KB ? ['Optimizēt', async () => { try { const q = await api('optimize', { brigade: k }); toast(q.after < q.before ? 'Optimizēts · pārbraucieni ' + q.before + ' → ' + q.after + ' min' : 'Secība jau ir īsākā · ' + q.after + ' min pārbraucieni'); await load(); } catch (err) { toast(err.message, 'err'); } }] : null,
     M && k !== KB && !D.me.company ? ['Izpildītājs (SIA)', () => ownSheet(k), own[k] || L3('— nav piešķirts —', '— не назначен —', '— not assigned —')] : null,
     L.length ? ['Viss maršruts · Google Maps', () => window.open(routeUrl(xs.length ? xs.filter(open_) : r.objs), '_blank', 'noopener')] : null
-  ]);
+  ].filter(Boolean);
+  S.scrMenu = () => menuSheet(ruS(k), MI);
+  /* darbības redzamas uzreiz (nav jāspiež ⋯) */
+  if (MI.length) {
+    const bar = document.createElement('div'); bar.className = 'rt-act';
+    bar.innerHTML = MI.map((m, i) => `<button type="button" class="rt-chip" data-mi="${i}"><b>${esc(m[0] === 'Viss maršruts · Google Maps' ? 'Google Maps' : m[0])}</b>${m[2] && m[0].startsWith('Izpild') ? `<small>${esc(m[2])}</small>` : ''}</button>`).join('');
+    v.querySelector('.u-h1').parentElement.after(bar);
+    bar.onclick = (e) => { const b = e.target.closest('[data-mi]'); if (b) MI[+b.dataset.mi][1](); };
+  }
 };
 function ownSheet(k) {
   const s = sheet(`<div class="hd"><h3>${esc(ruS(k))}</h3>${X}</div>${ownSel(k)}`); ruDom(s);
