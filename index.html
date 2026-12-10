@@ -771,7 +771,7 @@ function drawBoard(v) {
         const sub = x ? (x.statuss === 'done' ? (x.sakums ? x.sakums + '–' : '') + x.laiks : x.statuss === 'cant' ? x.iemesls : x.sakums ? 'tīra no ' + x.sakums : String((o && o.piezime) || '').split(' · ').slice(-1)[0]) : [o && o.piezime, o && objH(o) ? hTxt(objH(o)) : ''].filter(Boolean).join(' · ');
         const oo = x ? (S.objBy[x.anorm] || {}) : o, hh = oo && objH(oo) ? hTxt(objH(oo)) : '', sub2 = [sub, x && x.statuss === 'done' ? '' : hh, tr].filter(Boolean).join(' · ');
         return `<div class="bj" data-${x ? 'v' : 'oa'}="${esc(x ? x.id : o.anorm)}" data-ba="${esc((x || o).anorm)}" data-from="${esc(from)}" style="--mc:${S.rtCol[from] || 'transparent'}"><i class="bd ${d}"></i><span>${esc((x || o).adrese)}<small>${esc(sub2)}</small></span></div>`; };
-      const obs = (arr, k, isX) => { let p = null; return arr.map(z => { const o = isX ? (S.objBy[z.anorm] || {}) : z, t = p && o.lat != null ? trTxt(km(p, o)) : ''; if (o.lat != null) p = o; return isX ? ob(z, null, k, t) : ob(null, z, k, t); }).join(''); };
+      const obs = (arr, k, isX) => { let p = null; return arr.map(z => { const o = isX ? (S.objBy[z.anorm] || {}) : z, t = p && o.lat != null ? trTxt(legOf(p, o)) : ''; if (o.lat != null) p = o; return isX ? ob(z, null, k, t) : ob(null, z, k, t); }).join(''); };
       const cards = R.map((r, i) => { const xs = (crews[r.k] || []).slice().sort((a, b) => a.seq - b.seq || a.adrese.localeCompare(b.adrese, 'lv')), dn = xs.filter(x => x.statuss === 'done').length, n = xs.length || r.objs.length;
         return `<div class="bc ${S.rt === r.k ? 'on' : ''}" data-drop="${esc(r.k)}"><button type="button" class="bc-h" data-rt="${esc(r.k)}" aria-pressed="${S.rt === r.k}"><span style="min-width:0"><b><i style="background:${r.col}"></i>${esc(r.k)}${r.k === D.me.name ? ' · jūsu' : ''}</b><small>${D.own && D.own[r.k] ? esc(D.own[r.k]) + ' · ' : ''}${esc(st[i][0])}${r.h ? ' · ' + hTxt(r.h) : ''}${(() => { const lg = lagOf(c, crews[r.k] || []); return lg ? ` · <b style="color:#b3263e">atpaliek ~${lg} min</b>` : ''; })()}</small></span><span class="bc-n ${st[i][1]}">${xs.length ? dn + '/' + xs.length : n}</span></button>
           ${xs.length ? `<div class="bar"><i style="width:${Math.round(dn / xs.length * 100)}%"></i></div>` : ''}
@@ -1159,10 +1159,20 @@ function crewsOf(c) { const m = {}; if (c) S.D.visits.filter(x => x.izs === c.id
 function myKeys(keys) { const me = S.D.me, own = S.D.own || {}; let k = keys.filter(x => x === me.name || own[x] === me.name); if (!k.length && me.company) k = keys.filter(x => x !== KB); return k; }
 const km = (a, b) => { if (!a || !b || a.lat == null || b.lat == null) return 0; const r = Math.PI / 180, dA = (b.lat - a.lat) * r, dO = (b.lng - a.lng) * r, h = Math.sin(dA / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dO / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
 const kmT = (d) => d ? (Math.round(d * 10) / 10).toLocaleString(LOC(), { maximumFractionDigits: 1 }) + L3(' km', ' км', ' km') : '';
-/* Pārbrauciens: līdz 2 km ~ 20 km/h + 3 min (min. 3 min); virs 2 km — 1 stunda */
-const trMin = (d) => !d ? 0 : d > 2 ? 60 : Math.max(3, Math.round(d / 20 * 60 + 3));
-const trTxt = (d) => !d ? '' : L3('pārbrauciens ', 'переезд ', 'transfer ') + kmT(d) + ' · ' + (d > 2 ? '1 h' : trMin(d) + L3(' min', ' мин', ' min'));
-const trSum = (L) => { let p = null, t = 0; (L || []).forEach(x => { const o = S.objBy[x.anorm] || x; if (o && o.lat != null) { t += trMin(km(p, o)); p = o; } }); return t; };
+/* Pārbraucieni PA CEĻIEM (OSRM caur Worker 'legs'); kamēr nav ielādēts — aptuveni (taisnā ×1,3). Līdz 2 km: braukšanas laiks + 3 min (min. 3); virs 2 km — 1 stunda */
+S.legs = S.legs || {};
+const legOf = (a, b) => { if (!a || !b || a.lat == null || b.lat == null) return null; const l = S.legs[a.anorm + '|' + b.anorm]; return l ? { km: l.km, min: l.min, road: 1 } : { km: Math.round(km(a, b) * 13) / 10, min: 0, road: 0 }; };
+const trMin = (l) => !l ? 0 : l.km > 2 ? 60 : Math.max(3, Math.round((l.min || l.km / 20 * 60) + 3));
+const trTxt = (l) => !l ? '' : L3('pārbrauciens ', 'переезд ', 'transfer ') + (l.road ? '' : '~') + kmT(l.km) + ' · ' + (l.km > 2 ? '1 h' : trMin(l) + L3(' min', ' мин', ' min'));
+const trSum = (L) => { let p = null, t = 0; (L || []).forEach(x => { const o = S.objBy[x.anorm] || x; if (o && o.lat != null) { t += trMin(legOf(p, o)); p = o; } }); return t; };
+/* ielādē ceļu attālumus visiem maršrutiem (vienu reizi katrai secībai), tad pārzīmē */
+function needLegs() {
+  const D = S.D; if (!D || S.scr) return;
+  const seqs = [], put = (arr) => { const q = arr.map(x => x.anorm).filter(Boolean); if (q.length > 1) seqs.push(q); };
+  try { routes().forEach(r => put(r.objs)); const g = {}; D.visits.forEach(x => { const k = (x.izs || '') + '|' + (x.brigade || ''); (g[k] = g[k] || []).push(x); }); Object.values(g).forEach(a => put(a.slice().sort((x, y) => x.seq - y.seq))); } catch (e) { return; }
+  const h = JSON.stringify(seqs); if (!seqs.length || h === S.legH) return; S.legH = h;
+  api('legs', { seqs }).then(r => { const n = Object.keys(r.legs || {}); if (n.length) { Object.assign(S.legs, r.legs); draw(); } }).catch(() => {});
+}
 /* Ko tīrīt: tikai stāvvieta un brauktuve (pieteikumam — tā veidi, bez kaisīšanas/izvešanas) */
 const jat = (x) => { const v = (J(x && x.dati).veidi || []).filter(w => !/Kaisīšana|izvešana/i.test(w)).map(ruS); return v.length ? v.join(', ') : L3('Stāvvieta, brauktuve', 'Стоянка, проезд', 'Parking, driveway'); };
 const badge = (cls, t) => `<span class="u-badge ${cls}">${esc(t)}</span>`;
@@ -1218,7 +1228,7 @@ function mainBar() {
   bar.onclick = (e) => { const b = e.target.closest('[data-mi]'); if (b) it[+b.dataset.mi][1](); };
   v.prepend(bar);
 }
-function draw() { S.scrItems = null; const r = draw0(); const t0 = () => { barNow(); mainBar(); ruDom($('vApp')); }; t0(); if (r && r.then) r.then(t0, () => 0); return r; }
+function draw() { S.scrItems = null; const r = draw0(); const t0 = () => { barNow(); mainBar(); ruDom($('vApp')); needLegs(); }; t0(); if (r && r.then) r.then(t0, () => 0); return r; }
 const SCR = {};
 function draw0() {
   if (!S.D) return; const v = $('view'), s = S.scr, bk = $('uBack');
